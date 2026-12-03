@@ -1,0 +1,33 @@
+{
+  "income": {
+    "intervalSeconds": 5,
+    "defaultWorkPerSecond": 1,
+    "samePeriodInRoom": {
+      "minimumWorks": 2,
+      "factor": 1.2
+    },
+    "crowdingInRoom": {
+      "maximumWorksWithoutPenalty": 4,
+      "factor": 0.8
+    },
+    "inventionSequence": {
+      "factor": 1.15
+    },
+    "completePeriod": {
+      "factor": 1.25
+    },
+    "stacking": {
+      "method": "multiply",
+      "maxPeriodBonusesPerRoom": 1,
+      "maxSequenceBonuses": 1,
+      "maxCompletePeriodBonuses": 1
+    }
+  },
+  "inspection": {
+    "targetDistinctPeriods": 3,
+    "targetActiveMultipliers": 4,
+    "targetAccessibleWorks": 12,
+    "targetCompleteSets": 3,
+    "targetPurchasedTiles": 25
+  }
+}
