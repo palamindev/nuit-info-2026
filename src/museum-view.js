@@ -263,7 +263,7 @@ function pingu({ state, automaticInspection, evaluation, pingu: raid }) {
   return `<aside class="npc" id="pingu" data-region="pingu" data-inspection
       ${report ? `data-inspected-at="${report.performedAt ?? ''}"` : ''} aria-label="Pingu, contrôleur du musée"
       ${state.balance === null ? '' : `data-raid="${escapeHtml(JSON.stringify(raid.config))}"`}
-      ${raid.attack ? `data-attack-token="${raid.attack}"` : ''}>
+      ${raid.attack ? `data-attack-token="${raid.attack}"` : ''} data-inventions="${(state.unlocked ?? []).length}">
     <button type="button" class="npc-portrait" data-npc-toggle title="Parler à Pingu · pendant qu’il parle, un clic le met en colère" aria-label="Parler à Pingu">
       ${sprite('pnj-pingu.png')}<span class="npc-alert" hidden>!</span></button>
     <div class="npc-panel">

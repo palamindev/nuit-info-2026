@@ -10,12 +10,16 @@ import { entrance, exhibitions, footprint, key, layout } from './grid.js';
 //   comme toute œuvre devenue inaccessible ;
 // - l’horloge et le revenu sont seulement bloqués, sans autre effet ;
 // - le zoom imposé dure le temps du blocage, puis l’écran revient au zoom choisi par le joueur.
+//
+// Demande de l’équipe du 4 décembre 2026 : Pingu ne s’arrête pas de lui-même. L’attaque continue
+// jusqu’au clic du joueur, ou jusqu’à ce qu’il ne reste qu’une invention, que Pingu ne prend jamais.
 
 const statusTargets = ['balance', 'clock', 'income', 'zoom'];
 
 export function attackActive(state, time, config) {
   const attack = state.pinguAttack;
-  return Boolean(attack && attack.endedAt === undefined && time < attack.startedAt + config.attackSeconds * 1000);
+  return Boolean(attack && attack.endedAt === undefined &&
+    time < (attack.lastStrikeAt ?? attack.startedAt) + config.idleSeconds * 1000);
 }
 
 export function activeBlocks(state, time) {
@@ -53,6 +57,7 @@ const effects = {
   income: state => state.balance === null ? null : { cells: [] },
   zoom: () => ({ cells: [] }),
   work(state, { id }, catalogue) {
+    if (state.unlocked.length <= 1) return null;
     const placement = state.placements.find(work => work.id === id);
     const entry = catalogue.byId.get(id);
     if (!placement || !entry) return null;
@@ -91,12 +96,14 @@ export function pinguAction(state, { action, token, target }, { config, catalogu
   }
   if (action !== 'strike' || typeof target !== 'string') return false;
   const parsed = parseTarget(target);
-  if (!parsed || attack.strikes.includes(target) || attack.strikes.length >= config.maxStrikes) return false;
+  if (!parsed) return false;
   if (activeBlocks(state, time).some(block => block.target === target)) return false;
   const effect = effects[parsed.kind](state, parsed, catalogue);
   if (!effect) return false;
   attack.strikes.push(target);
-  if (attack.strikes.length >= config.maxStrikes) attack.endedAt = time;
+  attack.lastStrikeAt = time;
+  // Il ne reste qu’une invention : Pingu se calme de lui-même.
+  if (state.unlocked.length <= 1) attack.endedAt = time;
   state.pinguBlocks = [...activeBlocks(state, time),
     { target, until: time + config.blockSeconds * 1000, ...(effect.cells.length ? { cells: effect.cells } : {}) }];
   return true;

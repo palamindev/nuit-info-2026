@@ -20,9 +20,10 @@ export function loadEnquiry(config = read('enquete')) {
 
 // Mini-jeu de Pingu : valeurs provisoires en attendant l’arbitrage H4 (cadence, blocage, zoom imposé).
 export function loadPingu(config = read('pingu')) {
-  const { walkSpeed, strikeSeconds, maxStrikes, attackSeconds, blockSeconds, forcedZoom } = config ?? {};
-  if (!integer(walkSpeed) || !integer(strikeSeconds) || !integer(maxStrikes) || !integer(blockSeconds) ||
-      !integer(forcedZoom, 97) || !integer(attackSeconds, maxStrikes * (strikeSeconds + 2))) {
+  const { walkSpeed, strikeSeconds, idleSeconds, blockSeconds, forcedZoom } = config ?? {};
+  // Une attaque sans coup pendant idleSeconds est abandonnée : le délai doit couvrir un blocage et un coup.
+  if (!integer(walkSpeed) || !integer(strikeSeconds) || !integer(blockSeconds) ||
+      !integer(forcedZoom, 97) || !integer(idleSeconds, blockSeconds + strikeSeconds + 5)) {
     throw new Error('Configuration du mini-jeu de Pingu invalide.');
   }
   return config;

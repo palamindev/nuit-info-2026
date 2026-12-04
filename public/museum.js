@@ -886,14 +886,15 @@ function visible(element) {
 
 function pickTarget() {
   const kinds = {
-    work: $$('.museum-grid .work').map(work => `work:${work.dataset.work}`),
+    // Pingu ne prend jamais la dernière invention du joueur.
+    work: raid.inventions > 1 ? $$('.museum-grid .work').map(work => `work:${work.dataset.work}`) : [],
     cell: $$('.museum-grid .cell.floor[data-purchased]:not([data-occupant])').map(cell => `cell:${cell.dataset.x},${cell.dataset.y}`),
     zoom: ['zoom'], balance: ['balance'], clock: ['clock'], income: ['income']
   };
   const blocked = new Set(blocks.map(block => block.target));
   const options = Object.values(kinds).map(list => list.filter(target => {
     const element = targetElement(target);
-    return element && !raid.struck.includes(target) && !blocked.has(target) && visible(element);
+    return element && !blocked.has(target) && visible(element);
   })).filter(list => list.length);
   if (!options.length) return null;
   const list = options[Math.floor(Math.random() * options.length)];
@@ -1060,10 +1061,10 @@ function createRaider() {
   return el;
 }
 
-async function runRaid(token) {
+async function runRaid(token, inventions) {
   const npc = chat.npc;
   const portrait = $('.npc-portrait', npc);
-  raid = { token, struck: [], stopped: false, current: null, config: JSON.parse(npc.dataset.raid) };
+  raid = { token, inventions, stopped: false, calmed: false, current: null, config: JSON.parse(npc.dataset.raid) };
   npc.classList.remove('open');
   npc.classList.add('away');
   raid.el = createRaider();
@@ -1071,34 +1072,46 @@ async function runRaid(token) {
   raid.el.focus({ preventScroll: true });
   toast('Pingu est furieux ! Cliquez sur lui pour l’arrêter.', 'error');
   await raidSleep(400);
-  while (!raid.stopped && raid.struck.length < raid.config.maxStrikes) {
+  // Pingu ne s’arrête que sur un clic, ou quand il ne reste qu’une invention au joueur.
+  while (!raid.stopped) {
     const target = pickTarget();
-    if (!target) break;
+    if (!target) {
+      // Tout est déjà cassé : il trépigne en attendant la fin d’un blocage.
+      await raidSleep(300);
+      continue;
+    }
     if (!await walkTo(() => { const element = targetElement(target); return element && besideTarget(element); })) break;
     raid.current = target;
     renderBreaks();
     const landed = await hammer(target);
     if (!landed) break;
-    raid.struck.push(target);
     const doc = await send('/musee/pingu', { action: 'strike', tour: raid.token, cible: target });
     raid.current = null;
     if (!doc) break;
     // Le coup est encaissé : le serveur a renvoyé le blocage et l’état pénalisé.
     toast(strikeMessage(target), 'error');
-    await raidSleep(350);
+    const npcState = $('[data-region="pingu"]', doc);
+    raid.inventions = Number(npcState?.dataset.inventions ?? raid.inventions);
+    if (!npcState?.dataset.attackToken) {
+      raid.calmed = true;
+      break;
+    }
+    await raidSleep(200);
   }
   const stopped = raid.stopped;
   raid.current = null;
   renderBreaks();
-  // Après le dernier coup permis, le serveur a déjà clos l’attaque.
-  if (!raid.ended && raid.struck.length < raid.config.maxStrikes) send('/musee/pingu', { action: 'stop', tour: raid.token });
+  // Quand il ne reste qu’une invention, le serveur a déjà clos l’attaque.
+  const calmed = raid.calmed;
+  if (!raid.ended && !calmed) send('/musee/pingu', { action: 'stop', tour: raid.token });
   raid.stopped = false;
   raid.el.classList.add('leaving');
   await walkTo(() => raiderAt(portrait));
   raid.el.remove();
   raid = null;
   npc.classList.remove('away');
-  toast(stopped ? 'Pingu se calme et retourne à sa place.' : 'Pingu a fini sa colère et retourne à sa place.');
+  toast(calmed ? 'Il ne vous reste qu’une invention : Pingu se calme et retourne à sa place.'
+    : stopped ? 'Pingu se calme et retourne à sa place.' : 'Pingu retourne à sa place.');
   portrait.focus({ preventScroll: true });
 }
 
@@ -1117,8 +1130,8 @@ async function startRaid() {
   if (raid) return;
   closeMenus();
   const doc = await send('/musee/pingu', { action: 'start' });
-  const token = doc && $('[data-region="pingu"]', doc)?.dataset.attackToken;
-  if (token) runRaid(token);
+  const npcState = doc && $('[data-region="pingu"]', doc);
+  if (npcState?.dataset.attackToken) runRaid(npcState.dataset.attackToken, Number(npcState.dataset.inventions));
 }
 
 function stopRaid() {
