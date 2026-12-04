@@ -2662,3 +2662,155 @@ img.silhouette {
     margin-left: -20px;
   }
 }
+
+/* ------------------------------------------------------------------------
+   Mini-jeu de Pingu : Pingu en colère et éléments cassés en balises HTML.
+   ------------------------------------------------------------------------ */
+.npc.away .npc-portrait {
+  visibility: hidden;
+}
+
+.pingu-raider {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 0 rgb(0 0 0 / 35%));
+}
+
+.game .pingu-raider:hover:not(:disabled) {
+  transform: none;
+}
+
+.pingu-raider img {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 3px #c63c2f) drop-shadow(0 0 6px #c63c2f) saturate(1.4);
+  animation: stomp .28s steps(2) infinite;
+}
+
+.pingu-raider.facing-left img {
+  scale: -1 1;
+}
+
+.pingu-raider:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.pingu-anger {
+  position: absolute;
+  top: -10px;
+  right: -6px;
+  padding: 0 5px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #c63c2f;
+  color: #fff;
+  font: 800 .9rem system-ui, sans-serif;
+  animation: pop .5s ease-in-out infinite alternate;
+}
+
+.pingu-timer {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: -10px;
+  height: 7px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: #fbefc8;
+  opacity: 0;
+}
+
+.pingu-raider.hitting .pingu-timer {
+  opacity: 1;
+  background: linear-gradient(#c63c2f, #c63c2f) left / 100% 100% no-repeat, #fbefc8;
+  animation: countdown var(--strike, 4s) linear forwards;
+}
+
+.pingu-raider.hitting img {
+  animation: hammer .22s ease-in-out infinite alternate;
+}
+
+.pingu-raider.calmed img, .pingu-raider.leaving img {
+  filter: none;
+  animation: stomp .5s steps(2) infinite;
+}
+
+.pingu-raider.calmed .pingu-anger, .pingu-raider.leaving .pingu-anger {
+  display: none;
+}
+
+/* Un élément cassé ne montre plus que sa vraie balise, avec ses classes. */
+[data-pingu-broken] {
+  display: grid !important;
+  place-items: center;
+  overflow: hidden;
+  outline: 2px dashed #c63c2f;
+  outline-offset: -2px;
+  background: #1e1a1d !important;
+  color: #7dff9a !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+[data-pingu-broken] > * {
+  display: none !important;
+}
+
+[data-pingu-broken]::before {
+  content: attr(data-pingu-tag);
+  padding: 2px 4px;
+  font: 700 .72rem/1.15 ui-monospace, Consolas, monospace;
+  text-align: center;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.hud-pill[data-pingu-broken], .zoom[data-pingu-broken] {
+  min-width: 9rem;
+  border-radius: 6px;
+}
+
+.zoom[data-pingu-broken] {
+  width: 9rem;
+  min-height: 150px;
+}
+
+.pingu-cracking {
+  animation: rattle .2s linear infinite;
+  outline-style: solid !important;
+}
+
+.pingu-debris {
+  z-index: 3;
+}
+
+@keyframes stomp {
+  50% { translate: 0 -4px; }
+}
+
+@keyframes hammer {
+  from { rotate: -12deg; }
+  to { rotate: 14deg; }
+}
+
+@keyframes countdown {
+  from { background-size: 100% 100%, auto; }
+  to { background-size: 0% 100%, auto; }
+}
+
+@keyframes rattle {
+  25% { translate: -2px 1px; }
+  75% { translate: 2px -1px; }
+}

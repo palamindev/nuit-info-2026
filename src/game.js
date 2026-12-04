@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { createEconomy, accrue } from './economy.js';
 import { entrance, exhibitions, footprint, key, layout } from './grid.js';
-import { loadBalance, loadCasino, loadEnquiry } from './game-config.js';
+import { loadBalance, loadCasino, loadEnquiry, loadPingu } from './game-config.js';
+import { activeBlocks, attackActive, blockedCells, pinguAction } from './pingu.js';
 import { applyWheelEvent, spinWheel, wheelChoices } from './wheel.js';
 import { advanceBlackjack, createBlackjack, newOffer } from './blackjack.js';
 import { activeAnomaly } from './enquiry.js';
@@ -10,11 +11,12 @@ import { startDate } from './clock.js';
 export function createGame({
   catalogue, store, startingBalance = null, tileOffer, tilePrice = null, initialWork = false,
   inspectionDelay = null, now = Date.now, random = Math.random,
-  inspectionRandom = Math.random, blackjackRandom = Math.random, balanceConfig, casinoConfig, enquiryConfig
+  inspectionRandom = Math.random, blackjackRandom = Math.random, balanceConfig, casinoConfig, enquiryConfig, pinguConfig
 }) {
   const config = loadBalance(balanceConfig);
   const casino = loadCasino(casinoConfig);
   const enquiry = loadEnquiry(enquiryConfig);
+  const raid = loadPingu(pinguConfig);
   const economy = createEconomy(catalogue, config);
   const interval = config.income.intervalSeconds * 1000;
   const automaticInspection = Boolean(inspectionDelay);
@@ -72,7 +74,9 @@ export function createGame({
       priceFor, automaticInspection, interval, chestOffers, enquiry, now: time,
       clock: { startedAt: state.clockStartedAt ?? time, startDate: state.clockStartDate ?? startDate(time), config: config.clock },
       anomaly: activeAnomaly(state, exhibition, time, enquiry),
-      wheel: { ...casino.wheel, choices: wheelChoices(state, catalogue) }, blackjack: casino.blackjack };
+      wheel: { ...casino.wheel, choices: wheelChoices(state, catalogue) }, blackjack: casino.blackjack,
+      pingu: { config: raid, blocks: activeBlocks(state, time),
+        attack: attackActive(state, time, raid) ? state.pinguAttack.token : null } };
   }
 
   function update(id, apply) {
@@ -91,6 +95,10 @@ export function createGame({
       state.clockStartDate ??= startDate(state.clockStartedAt);
       if (enquiry && state.balance !== null) state.enquiryStartedAt ??= time;
       if (state.balance !== null) state.blackjack ??= createBlackjack(blackjackRandom);
+      if (state.pinguBlocks) {
+        state.pinguBlocks = activeBlocks(state, time);
+        if (!state.pinguBlocks.length) delete state.pinguBlocks;
+      }
       if (needsStarterWork(state)) {
         // Une ancienne sauvegarde a pu recevoir le coffre de départ avant l’ajout du drapeau.
         if (!state.chests.length && !state.lastOpening && !state.unlocked.length) {
@@ -142,6 +150,7 @@ export function createGame({
     if (cell.y < entrance.y) return 400;
     return update(id, (state, current) => {
       const price = current.priceFor(cell);
+      if (blockedCells(state, current.now).has(key(cell))) return false;
       if (price === null || state.balance === null || state.balance < price) return false;
       const next = { ...state, purchasedTiles: [...state.purchasedTiles, cell] };
       const { works, accessible } = exhibitions(layout(next), next.placements, catalogue);
@@ -164,13 +173,15 @@ export function createGame({
   function place(id, workId, anchor) {
     const entry = catalogue.byId.get(workId);
     if (!entry || !anchor) return 400;
-    return update(id, (state, { map }) => {
+    return update(id, (state, { map, now: time }) => {
       if (!state.unlocked.includes(workId)) return false;
+      const blocked = blockedCells(state, time);
       const placements = state.placements.filter(work => work.id !== workId);
       const { occupied } = exhibitions(map, placements, catalogue);
       const room = map.roomByTile.get(key(anchor));
       if (room === undefined || footprint(entry, anchor).some(cell =>
-        map.roomByTile.get(key(cell)) !== room || occupied.has(key(cell)) || key(cell) === key(entrance))) return false;
+        map.roomByTile.get(key(cell)) !== room || occupied.has(key(cell)) || blocked.has(key(cell)) ||
+        key(cell) === key(entrance))) return false;
       placements.push({ id: workId, ...anchor });
       if (exhibitions(map, placements, catalogue).accessible.length !== placements.length) return false;
       state.placements = placements;
@@ -234,11 +245,18 @@ export function createGame({
     }) ? 303 : 409;
   }
 
+  // Mini-jeu de Pingu : démarrer l’attaque, encaisser un coup abouti ou l’arrêter.
+  function pingu(id, action, token, target) {
+    if (!['start', 'strike', 'stop'].includes(action)) return 400;
+    return update(id, (state, current, time) =>
+      pinguAction(state, { action, token, target }, { config: raid, catalogue, time })) ? 303 : 409;
+  }
+
   // Recommence la partie : la sauvegarde est effacée, la prochaine lecture repart de zéro.
   function reset(id) {
     store.remove(id);
     return 303;
   }
 
-  return { catalogue, read, buy, buyChest, place, spin, chooseWork, reportAnomaly, reset, playBlackjack };
+  return { catalogue, read, buy, buyChest, place, spin, chooseWork, reportAnomaly, reset, playBlackjack, pingu };
 }

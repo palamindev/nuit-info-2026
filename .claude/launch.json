@@ -17,6 +17,24 @@
         "import('./src/server.js').then(m => m.startServer({ port: 3101, databasePath: ':memory:', startingBalance: 1000 })).then(s => console.log('port', s.address().port))"
       ],
       "port": 3101
+    },
+    {
+      "name": "pingu-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "import('./src/server.js').then(m => m.startServer({ port: 3102, databasePath: ':memory:', startingBalance: 1000 })).then(s => console.log('port', s.address().port))"
+      ],
+      "port": 3102
+    },
+    {
+      "name": "pingu-lent",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "import('./src/server.js').then(m => m.startServer({ port: 3104, databasePath: ':memory:', startingBalance: 1000, pinguConfig: { walkSpeed: 420, strikeSeconds: 25, maxStrikes: 4, attackSeconds: 120, blockSeconds: 30, forcedZoom: 192 } })).then(s => console.log('port', s.address().port))"
+      ],
+      "port": 3104
     }
   ]
 }

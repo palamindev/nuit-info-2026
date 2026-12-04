@@ -1,0 +1,8 @@
+{
+  "walkSpeed": 420,
+  "strikeSeconds": 4,
+  "maxStrikes": 4,
+  "attackSeconds": 90,
+  "blockSeconds": 30,
+  "forcedZoom": 192
+}

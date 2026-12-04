@@ -35,6 +35,7 @@ export function openStore(path) {
       ON CONFLICT(museum_id) DO UPDATE SET progress = excluded.progress`);
     const setBalance = db.prepare('UPDATE museums SET balance = ? WHERE id = ?');
     const addTile = db.prepare('INSERT INTO purchased_tiles VALUES (?, ?, ?)');
+    const deleteTiles = db.prepare('DELETE FROM purchased_tiles WHERE museum_id = ?');
     const removeRows = ['museum_progress', 'purchased_tiles'].map(table =>
       db.prepare(`DELETE FROM ${table} WHERE museum_id = ?`)).concat(db.prepare('DELETE FROM museums WHERE id = ?'));
 
@@ -52,6 +53,7 @@ export function openStore(path) {
           createMuseum.run(id, startingBalance, initialSize);
           const state = read(id, startingBalance);
           const tileCount = state.purchasedTiles.length;
+          const oldTiles = state.purchasedTiles.map(tile => ({ ...tile }));
           const oldBalance = state.balance;
           const oldProgress = readProgress.get(id)?.progress;
           const result = apply(state);
@@ -63,7 +65,11 @@ export function openStore(path) {
           const serialized = JSON.stringify(progress);
           if (oldProgress !== serialized) writeProgress.run(id, serialized);
           if (balance !== oldBalance) setBalance.run(balance, id);
-          for (const { x, y } of purchasedTiles.slice(tileCount)) addTile.run(id, x, y);
+          // Pingu peut reverrouiller une case : la liste est alors réécrite en entier.
+          const kept = purchasedTiles.length >= tileCount && oldTiles.every((tile, index) =>
+            tile.x === purchasedTiles[index].x && tile.y === purchasedTiles[index].y);
+          if (!kept) deleteTiles.run(id);
+          for (const { x, y } of purchasedTiles.slice(kept ? tileCount : 0)) addTile.run(id, x, y);
           db.exec('COMMIT');
           return state;
         } catch (error) {

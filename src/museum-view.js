@@ -64,7 +64,8 @@ function hud(view) {
   </div>`;
 }
 
-function mapGrid({ map, exhibition, priceFor }) {
+function mapGrid({ state, map, exhibition, priceFor }) {
+  const purchased = new Set(state.purchasedTiles.map(key));
   const cells = [...map.tiles.values(), ...map.locked.values()];
   const box = bounds([...cells, { ...entrance, y: -1 }]);
   const column = x => x - box.left + 1;
@@ -107,7 +108,7 @@ function mapGrid({ map, exhibition, priceFor }) {
     const label = `${corridor ? 'Couloir' : `Salle ${room + 1}`} · ${cellLabel(cell)}`;
     const work = occupant.get(id);
     return `<div class="cell ${corridor ? 'corridor' : 'floor'}${id === key(entrance) ? ' threshold' : ''}" ${coords}
-      ${corridor ? '' : `data-room="${room}"`}${work ? ` data-occupant="${work}"` : ''} style="${place(cell)}" title="${label}"></div>`;
+      ${corridor ? '' : `data-room="${room}"`}${purchased.has(id) ? ' data-purchased' : ''}${work ? ` data-occupant="${work}"` : ''} style="${place(cell)}" title="${label}"></div>`;
   });
 
   const accessible = new Set(exhibition.accessible.map(work => work.entry.id));
@@ -246,7 +247,7 @@ function helpWindow(withWheel, withEnquiry) {
   </section>`;
 }
 
-function pingu({ state, automaticInspection, evaluation }) {
+function pingu({ state, automaticInspection, evaluation, pingu: raid }) {
   const { report } = state;
   const lines = [`<li class="speech">Bonjour ! Je suis Pingu, le contrôleur du musée.${report ? ' Voici mon rapport.' : ''}</li>`];
   if (!report) {
@@ -260,8 +261,10 @@ function pingu({ state, automaticInspection, evaluation }) {
   lines.push(`<li class="speech final"><strong>${report ? 'Nouvelle note' : 'Note en direct'} · ${number.format(evaluation.stars)} / 5 étoiles</strong>
     ${starMeter(evaluation.stars)}<br>Cette note suit votre musée en direct et augmente vos revenus.</li>`);
   return `<aside class="npc" id="pingu" data-region="pingu" data-inspection
-      ${report ? `data-inspected-at="${report.performedAt ?? ''}"` : ''} aria-label="Pingu, contrôleur du musée">
-    <button type="button" class="npc-portrait" data-npc-toggle title="Parler à Pingu" aria-label="Parler à Pingu">
+      ${report ? `data-inspected-at="${report.performedAt ?? ''}"` : ''} aria-label="Pingu, contrôleur du musée"
+      ${state.balance === null ? '' : `data-raid="${escapeHtml(JSON.stringify(raid.config))}"`}
+      ${raid.attack ? `data-attack-token="${raid.attack}"` : ''}>
+    <button type="button" class="npc-portrait" data-npc-toggle title="Parler à Pingu · pendant qu’il parle, un clic le met en colère" aria-label="Parler à Pingu">
       ${sprite('pnj-pingu.png')}<span class="npc-alert" hidden>!</span></button>
     <div class="npc-panel">
       <header class="npc-name">Pingu <small>contrôleur du musée</small>
@@ -509,7 +512,13 @@ function toolbar(reserveCount, withWheel, withEnquiry) {
 
 export function museumStatus(view) {
   // Même conteneur que dans gameWindow : la mise à jour en direct garde les marges et le défilement de la fenêtre.
-  return hud(view) + pingu(view) + `<div class="window-body" data-region="window-bonus">${bonusPanel(view)}</div>` + anomalyMarker(view);
+  return hud(view) + pingu(view) + `<div class="window-body" data-region="window-bonus">${bonusPanel(view)}</div>` +
+    anomalyMarker(view) + pinguBlocks(view);
+}
+
+// Éléments que Pingu a cassés : le script les affiche en balises HTML jusqu’à la fin du blocage.
+function pinguBlocks({ pingu: raid, now }) {
+  return `<span hidden data-region="pingu-blocks" data-now="${now}" data-blocks="${escapeHtml(JSON.stringify(raid.blocks))}"></span>`;
 }
 
 function anomalyMarker({ anomaly }) {
@@ -553,6 +562,7 @@ export function museum(view, catalogue) {
         collection(catalogue.timeline, unlocked, { withYear: true }))}
       ${pingu(view)}
       ${anomalyMarker(view)}
+      ${pinguBlocks(view)}
       ${helpWindow(withWheel, withWheel && enquiry)}
       ${chestReveal(state, catalogue)}
       <div class="placing-bar" data-placing-bar hidden></div>

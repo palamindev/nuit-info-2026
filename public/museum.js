@@ -50,7 +50,14 @@ function applyRegions(doc) {
       readAnomaly(current);
       continue;
     }
+    if (name === 'pingu-blocks') {
+      Object.assign(current.dataset, { now: next.dataset.now, blocks: next.dataset.blocks });
+      readBlocks(current);
+      continue;
+    }
     if (name === 'pingu') {
+      // Pendant l’attaque, Pingu a quitté sa bulle : on ne remplace pas son portrait.
+      if (raid) continue;
       const visit = (current.dataset.inspectedAt ?? '') !== (next.dataset.inspectedAt ?? '');
       if (!visit && (current.classList.contains('open') || current.innerHTML === next.innerHTML)) continue;
       current.replaceWith(document.importNode(next, true));
@@ -67,6 +74,7 @@ function applyRegions(doc) {
     if (starsHadFocus) $('[data-stars]', fresh)?.focus({ preventScroll: true });
   }
   refreshFilters();
+  renderBreaks();
 }
 
 async function send(action, fields) {
@@ -232,8 +240,9 @@ function tickClock() {
 // ---------------------------------------------------------------------------
 let zoom = Number(localStorage.getItem('roberto-zoom')) || 64;
 
-function setZoom(next, anchor) {
-  const value = zoomLevels.reduce((best, level) => Math.abs(level - next) < Math.abs(best - next) ? level : best);
+// Un zoom imposé par Pingu sort des paliers et n’est pas mémorisé comme choix du joueur.
+function setZoom(next, anchor, forced = false) {
+  const value = forced ? next : zoomLevels.reduce((best, level) => Math.abs(level - next) < Math.abs(best - next) ? level : best);
   const rect = map.getBoundingClientRect();
   const point = anchor ?? { x: rect.width / 2, y: rect.height / 2 };
   const ratio = value / zoom;
@@ -248,7 +257,7 @@ function setZoom(next, anchor) {
   const contentY = map.scrollTop + point.y - originY;
   zoom = value;
   game.style.setProperty('--cell', `${value}px`);
-  localStorage.setItem('roberto-zoom', value);
+  if (!forced) localStorage.setItem('roberto-zoom', value);
   map.scrollLeft = contentX * ratio + originX - point.x;
   map.scrollTop = contentY * ratio + originY - point.y;
 }
@@ -265,12 +274,14 @@ function setupMap() {
   requestAnimationFrame(center);
   $$('[data-zoom]').forEach(button => button.addEventListener('click', () => {
     const step = Number(button.dataset.zoom);
+    if (forcedZoom) return;
     if (!step) return center();
     const index = zoomLevels.indexOf(zoom);
     setZoom(zoomLevels[Math.min(zoomLevels.length - 1, Math.max(0, index + step))]);
   }));
   map.addEventListener('wheel', event => {
     event.preventDefault();
+    if (forcedZoom) return;
     const rect = map.getBoundingClientRect();
     const index = zoomLevels.indexOf(zoom);
     const next = zoomLevels[Math.min(zoomLevels.length - 1, Math.max(0, index + (event.deltaY < 0 ? 1 : -1)))];
@@ -768,6 +779,7 @@ let chat = null;
 
 function setupPingu(fresh = false) {
   const npc = $('[data-region="pingu"]');
+  if (raid) return;
   const lines = $$('.npc-log > li', npc);
   const seen = localStorage.getItem('roberto-pingu') ?? '';
   const stamp = npc.dataset.inspectedAt ?? '';
@@ -838,6 +850,292 @@ function reply(kind) {
 }
 
 // ---------------------------------------------------------------------------
+// Mini-jeu de Pingu : cliqué pendant qu’il parle, Pingu s’énerve, sort de sa bulle et casse l’interface.
+// Un élément cassé laisse voir sa vraie balise HTML. Cliquer sur Pingu l’arrête ; sinon le serveur
+// applique la pénalité de la cible et bloque l’élément pendant quelques secondes.
+// ---------------------------------------------------------------------------
+let raid = null;
+let blocks = [];
+let serverOffset = 0;
+let forcedZoom = false;
+let zoomBefore = null;
+const raidSleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+// Le texte de la vraie balise : nom de l’élément et ses classes, sans les classes ajoutées par le mini-jeu.
+function tagText(element) {
+  const classes = [...element.classList].filter(name => !name.startsWith('pingu-')).join(' ');
+  return `<${element.tagName.toLowerCase()}${classes ? ` class="${classes}"` : ''}>`;
+}
+
+// Cibles possibles : œuvres exposées, cases de salle achetées, boutons de zoom et pastilles de la barre d’état.
+function targetElement(target) {
+  if (target.startsWith('work:')) return $(`.museum-grid .work[data-work="${CSS.escape(target.slice(5))}"]`);
+  if (target.startsWith('cell:')) {
+    const [x, y] = target.slice(5).split(',');
+    return $(`.museum-grid .cell[data-x="${x}"][data-y="${y}"][data-purchased]`);
+  }
+  return { zoom: $('.zoom'), balance: $('[data-balance]'), clock: $('[data-clock]'), income: $('[data-income]') }[target];
+}
+
+// Une case ou une œuvre cachée sous la barre d’état ou la barre d’outils n’est pas visée.
+function visible(element) {
+  const rect = element.getBoundingClientRect();
+  const margin = element.closest('.museum-grid') ? 70 : 0;
+  return rect.width > 0 && rect.bottom > margin && rect.top < innerHeight - margin && rect.right > 0 && rect.left < innerWidth;
+}
+
+function pickTarget() {
+  const kinds = {
+    work: $$('.museum-grid .work').map(work => `work:${work.dataset.work}`),
+    cell: $$('.museum-grid .cell.floor[data-purchased]:not([data-occupant])').map(cell => `cell:${cell.dataset.x},${cell.dataset.y}`),
+    zoom: ['zoom'], balance: ['balance'], clock: ['clock'], income: ['income']
+  };
+  const blocked = new Set(blocks.map(block => block.target));
+  const options = Object.values(kinds).map(list => list.filter(target => {
+    const element = targetElement(target);
+    return element && !raid.struck.includes(target) && !blocked.has(target) && visible(element);
+  })).filter(list => list.length);
+  if (!options.length) return null;
+  const list = options[Math.floor(Math.random() * options.length)];
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+function breakElement(element, tag = tagText(element)) {
+  if (!element || element.dataset.pinguTag) return;
+  element.dataset.pinguTag = tag;
+  element.dataset.pinguBroken = '';
+  element.classList.add('pingu-broken');
+  element.setAttribute('aria-disabled', 'true');
+  element.inert = true;
+}
+
+function repairElement(element) {
+  if (!element?.dataset.pinguTag) return;
+  delete element.dataset.pinguTag;
+  delete element.dataset.pinguBroken;
+  element.classList.remove('pingu-broken', 'pingu-cracking');
+  element.removeAttribute('aria-disabled');
+  element.inert = false;
+}
+
+function readBlocks(marker) {
+  if (!marker) return;
+  serverOffset = Number(marker.dataset.now) - Date.now();
+  blocks = JSON.parse(marker.dataset.blocks || '[]');
+  renderBreaks();
+}
+
+// Réapplique les éléments cassés après chaque actualisation des régions et retire ceux dont le blocage est fini.
+function renderBreaks() {
+  const now = Date.now() + serverOffset;
+  blocks = blocks.filter(block => block.until > now);
+  const grid = $('.museum-grid');
+  const keep = new Set();
+  for (const block of blocks) {
+    if (block.cells?.length && block.target.startsWith('work:')) {
+      // L’œuvre a été retirée : ses cases gardent les débris et sa balise.
+      let debris = $(`[data-debris="${CSS.escape(block.target)}"]`, grid);
+      if (!debris) {
+        debris = document.createElement('div');
+        debris.className = 'pingu-debris';
+        debris.dataset.debris = block.target;
+        const xs = block.cells.map(cell => cell.x);
+        const ys = block.cells.map(cell => cell.y);
+        const left = Number(grid.dataset.left);
+        const top = Number(grid.dataset.top);
+        debris.style.gridColumn = `${Math.min(...xs) - left + 1} / span ${Math.max(...xs) - Math.min(...xs) + 1}`;
+        debris.style.gridRow = `${Math.min(...ys) - top + 1} / span ${Math.max(...ys) - Math.min(...ys) + 1}`;
+        debris.dataset.pinguTag = '<a class="work">';
+        debris.dataset.pinguBroken = '';
+        debris.title = 'Œuvre cassée par Pingu';
+        grid.append(debris);
+      }
+      keep.add(debris);
+      continue;
+    }
+    let element = targetElement(block.target);
+    // Une case reverrouillée garde la balise de la case de salle cassée.
+    if (!element && block.target.startsWith('cell:')) {
+      const [x, y] = block.target.slice(5).split(',');
+      element = $(`.museum-grid .cell[data-x="${x}"][data-y="${y}"]`);
+      if (element) breakElement(element, '<div class="cell floor">');
+    }
+    if (!element) continue;
+    breakElement(element);
+    keep.add(element);
+  }
+  if (raid?.current) {
+    const element = targetElement(raid.current);
+    if (element) {
+      breakElement(element);
+      element.classList.add('pingu-cracking');
+      keep.add(element);
+    }
+  }
+  const cracking = raid?.current && targetElement(raid.current);
+  $$('.pingu-cracking').forEach(element => { if (element !== cracking) element.classList.remove('pingu-cracking'); });
+  $$('[data-pingu-broken]').forEach(element => {
+    if (keep.has(element)) return;
+    if (element.matches('.pingu-debris')) element.remove();
+    else repairElement(element);
+  });
+  const zoomBlocked = blocks.some(block => block.target === 'zoom');
+  if (zoomBlocked && !forcedZoom) {
+    forcedZoom = true;
+    zoomBefore = zoom;
+    const config = JSON.parse(chat?.npc.dataset.raid || '{}');
+    setZoom(config.forcedZoom || 192, undefined, true);
+  } else if (!zoomBlocked && forcedZoom) {
+    forcedZoom = false;
+    setZoom(Number(localStorage.getItem('roberto-zoom')) || zoomBefore || 64);
+  }
+}
+
+function raiderAt(element) {
+  const rect = element.getBoundingClientRect();
+  return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+}
+
+// Pingu frappe depuis le côté de la cible pour laisser lire la balise cassée.
+function besideTarget(element) {
+  const rect = element.getBoundingClientRect();
+  const right = rect.right + 30 < innerWidth - 40;
+  return { x: right ? rect.right + 30 : rect.left - 30, y: Math.min(innerHeight - 50, Math.max(90, rect.top + rect.height / 2 + 10)) };
+}
+
+function placeRaider(point) {
+  raid.position = point;
+  raid.el.style.transform = `translate(${point.x - 36}px, ${point.y - 54}px)`;
+}
+
+// Pingu marche jusqu’à la cible, en suivant la carte si le joueur la fait défiler.
+async function walkTo(getPoint) {
+  let last = performance.now();
+  while (!raid.stopped) {
+    await new Promise(requestAnimationFrame);
+    const now = performance.now();
+    const goal = getPoint();
+    if (!goal) return false;
+    const dx = goal.x - raid.position.x;
+    const dy = goal.y - raid.position.y;
+    const distance = Math.hypot(dx, dy);
+    const step = raid.config.walkSpeed * (now - last) / 1000;
+    last = now;
+    raid.el.classList.toggle('facing-left', dx < 0);
+    if (distance <= step) {
+      placeRaider(goal);
+      return true;
+    }
+    placeRaider({ x: raid.position.x + dx / distance * step, y: raid.position.y + dy / distance * step });
+  }
+  return false;
+}
+
+// Pendant le compte à rebours, l’élément est cassé : un clic sur Pingu le répare.
+async function hammer(target) {
+  const duration = raid.config.strikeSeconds * 1000;
+  const start = performance.now();
+  raid.el.classList.add('hitting');
+  raid.el.style.setProperty('--strike', `${duration}ms`);
+  while (!raid.stopped) {
+    await new Promise(requestAnimationFrame);
+    const element = targetElement(target);
+    if (!element) break;
+    placeRaider(besideTarget(element));
+    if (performance.now() - start >= duration) break;
+  }
+  raid.el.classList.remove('hitting');
+  return !raid.stopped;
+}
+
+function createRaider() {
+  const el = document.createElement('button');
+  el.type = 'button';
+  el.className = 'pingu-raider';
+  el.dataset.raider = '';
+  el.setAttribute('aria-label', 'Arrêter Pingu');
+  el.title = 'Cliquez sur Pingu pour l’arrêter !';
+  el.innerHTML = '<img src="/sprites/pnj-pingu.png" alt=""><span class="pingu-anger" aria-hidden="true">!!</span><span class="pingu-timer" aria-hidden="true"></span>';
+  game.append(el);
+  return el;
+}
+
+async function runRaid(token) {
+  const npc = chat.npc;
+  const portrait = $('.npc-portrait', npc);
+  raid = { token, struck: [], stopped: false, current: null, config: JSON.parse(npc.dataset.raid) };
+  npc.classList.remove('open');
+  npc.classList.add('away');
+  raid.el = createRaider();
+  placeRaider(raiderAt(portrait));
+  raid.el.focus({ preventScroll: true });
+  toast('Pingu est furieux ! Cliquez sur lui pour l’arrêter.', 'error');
+  await raidSleep(400);
+  while (!raid.stopped && raid.struck.length < raid.config.maxStrikes) {
+    const target = pickTarget();
+    if (!target) break;
+    if (!await walkTo(() => { const element = targetElement(target); return element && besideTarget(element); })) break;
+    raid.current = target;
+    renderBreaks();
+    const landed = await hammer(target);
+    if (!landed) break;
+    raid.struck.push(target);
+    const doc = await send('/musee/pingu', { action: 'strike', tour: raid.token, cible: target });
+    raid.current = null;
+    if (!doc) break;
+    // Le coup est encaissé : le serveur a renvoyé le blocage et l’état pénalisé.
+    toast(strikeMessage(target), 'error');
+    await raidSleep(350);
+  }
+  const stopped = raid.stopped;
+  raid.current = null;
+  renderBreaks();
+  // Après le dernier coup permis, le serveur a déjà clos l’attaque.
+  if (!raid.ended && raid.struck.length < raid.config.maxStrikes) send('/musee/pingu', { action: 'stop', tour: raid.token });
+  raid.stopped = false;
+  raid.el.classList.add('leaving');
+  await walkTo(() => raiderAt(portrait));
+  raid.el.remove();
+  raid = null;
+  npc.classList.remove('away');
+  toast(stopped ? 'Pingu se calme et retourne à sa place.' : 'Pingu a fini sa colère et retourne à sa place.');
+  portrait.focus({ preventScroll: true });
+}
+
+function strikeMessage(target) {
+  if (target.startsWith('work:')) return 'Pingu a emporté une invention exposée !';
+  if (target.startsWith('cell:')) return 'Pingu a reverrouillé une case de salle !';
+  return {
+    balance: 'Pingu a coupé votre solde en deux !',
+    zoom: 'Pingu a bloqué le zoom au maximum !',
+    clock: 'Pingu a cassé l’horloge du musée !',
+    income: 'Pingu a cassé l’affichage du revenu !'
+  }[target];
+}
+
+async function startRaid() {
+  if (raid) return;
+  closeMenus();
+  const doc = await send('/musee/pingu', { action: 'start' });
+  const token = doc && $('[data-region="pingu"]', doc)?.dataset.attackToken;
+  if (token) runRaid(token);
+}
+
+function stopRaid() {
+  if (!raid || raid.stopped || raid.el.classList.contains('leaving')) return;
+  raid.stopped = true;
+  raid.ended = true;
+  raid.el.classList.add('calmed');
+  send('/musee/pingu', { action: 'stop', tour: raid.token });
+}
+
+// Une attaque interrompue par un rechargement est close : la page repart avec Pingu à sa place.
+function resumeRaid() {
+  const token = chat?.npc.dataset.attackToken;
+  if (token) send('/musee/pingu', { action: 'stop', tour: token });
+}
+
+// ---------------------------------------------------------------------------
 // Délégation des clics et du clavier.
 // ---------------------------------------------------------------------------
 function setupEvents() {
@@ -878,6 +1176,21 @@ function setupEvents() {
     if (close) {
       event.preventDefault();
       return closeWindow(close.closest('.window'), true);
+    }
+    if (target.closest('[data-raider]')) {
+      event.preventDefault();
+      return stopRaid();
+    }
+    if (target.closest('[data-pingu-broken]')) {
+      // Un élément cassé par Pingu ne répond plus tant que dure le blocage.
+      event.preventDefault();
+      event.stopPropagation();
+      return toast('Pingu a cassé cet élément. Il revient dans quelques secondes.', 'error');
+    }
+    if (target.closest('[data-npc-toggle]') && chat.npc.classList.contains('open') && chat.npc.dataset.raid) {
+      // Le mini-jeu ne démarre qu’au clic sur Pingu pendant qu’il parle.
+      event.preventDefault();
+      return startRaid();
     }
     if (target.closest('[data-npc-open], [data-npc-toggle]')) {
       event.preventDefault();
@@ -992,6 +1305,9 @@ setupPlacement();
 setupEvents();
 setupPingu();
 readAnomaly($('[data-region="anomaly"]'));
+readBlocks($('[data-region="pingu-blocks"]'));
+setInterval(renderBreaks, 500);
+resumeRaid();
 refreshFilters();
 const initial = location.hash.match(/^#fenetre-(\w+)$/)?.[1];
 if (location.hash) history.replaceState(null, '', location.pathname);

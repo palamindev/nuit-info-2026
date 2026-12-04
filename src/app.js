@@ -90,6 +90,8 @@ export function createApp({ catalogue, store, publicOrigin, ...options }) {
   'Choix refusé', 'Cette œuvre ne fait plus partie du choix proposé.', '/musee#fenetre-roue');
   action('/musee/blackjack', (id, { coup, tour }) => game.playBlackjack(id, coup, tour),
     'Action refusée', 'Vérifiez votre solde ou rouvrez le blackjack pour actualiser la table.', '/musee#fenetre-blackjack');
+  action('/musee/pingu', (id, { action: step, tour, cible }) => game.pingu(id, step, tour, cible),
+    'Pingu s’est calmé', 'Cette attaque de Pingu est déjà terminée.');
   action('/musee/anomalies', (id, { type, occurrence }) =>
     typeof type === 'string' && typeof occurrence === 'string' && /^\d+$/.test(occurrence)
       ? game.reportAnomaly(id, type, Number(occurrence)) : 400,

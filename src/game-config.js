@@ -18,6 +18,16 @@ export function loadEnquiry(config = read('enquete')) {
   return config;
 }
 
+// Mini-jeu de Pingu : valeurs provisoires en attendant l’arbitrage H4 (cadence, blocage, zoom imposé).
+export function loadPingu(config = read('pingu')) {
+  const { walkSpeed, strikeSeconds, maxStrikes, attackSeconds, blockSeconds, forcedZoom } = config ?? {};
+  if (!integer(walkSpeed) || !integer(strikeSeconds) || !integer(maxStrikes) || !integer(blockSeconds) ||
+      !integer(forcedZoom, 97) || !integer(attackSeconds, maxStrikes * (strikeSeconds + 2))) {
+    throw new Error('Configuration du mini-jeu de Pingu invalide.');
+  }
+  return config;
+}
+
 export function loadProgression(config = read('progression')) {
   const { startingBalance, tilePrice, initialWork, inspectionDelay } = config ?? {};
   if ((startingBalance !== null && !integer(startingBalance, 0)) ||
