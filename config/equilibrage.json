@@ -23,6 +23,11 @@
       "maxCompletePeriodBonuses": 1
     }
   },
+  "clock": {
+    "secondsPerGameHour": 30,
+    "openingHour": 8,
+    "closingHour": 18
+  },
   "inspection": {
     "targetDistinctPeriods": 3,
     "targetActiveMultipliers": 4,

@@ -3,8 +3,8 @@
   "affichage": 32,
   "oeuvres": [
     {
-      "id": "cellules-souches",
-      "fichier": "oeuvre-cellules-souches.png",
+      "id": "cellules-souches-h1",
+      "fichier": "oeuvre-cellules-souches-h1.png",
       "reference": "H1",
       "titre": "2006 — Cellules souches reprogrammées",
       "objet": "Flacon de culture : cellules de peau (rose) devenues souches (vert)",
@@ -15,8 +15,8 @@
       }
     },
     {
-      "id": "iphone",
-      "fichier": "oeuvre-iphone.png",
+      "id": "iphone-h4",
+      "fichier": "oeuvre-iphone-h4.png",
       "reference": "H4",
       "titre": "2007 — iPhone",
       "objet": "Téléphone tactile et sa grille d'icônes",
@@ -27,8 +27,8 @@
       }
     },
     {
-      "id": "aimant-lhc",
-      "fichier": "oeuvre-aimant-lhc.png",
+      "id": "aimant-lhc-h6",
+      "fichier": "oeuvre-aimant-lhc-h6.png",
       "reference": "H6",
       "titre": "2008 — Premier faisceau dans le LHC",
       "objet": "Coupe d'un aimant : culasse grise, bobines bleues, deux faisceaux",
@@ -39,8 +39,8 @@
       }
     },
     {
-      "id": "kepler",
-      "fichier": "oeuvre-kepler.png",
+      "id": "kepler-h7",
+      "fichier": "oeuvre-kepler-h7.png",
       "reference": "H7",
       "titre": "2009 — Mise en orbite de Kepler",
       "objet": "Étoile miniature et planète en transit",
@@ -51,8 +51,8 @@
       }
     },
     {
-      "id": "phalange-denisova",
-      "fichier": "oeuvre-phalange-denisova.png",
+      "id": "phalange-denisova-h9",
+      "fichier": "oeuvre-phalange-denisova-h9.png",
       "reference": "H9",
       "titre": "2010 — Découverte de l'Homme de Denisova",
       "objet": "Moulage de la phalange et plan de la grotte",
@@ -63,8 +63,8 @@
       }
     },
     {
-      "id": "gemasolar",
-      "fichier": "oeuvre-gemasolar.png",
+      "id": "gemasolar-h13",
+      "fichier": "oeuvre-gemasolar-h13.png",
       "reference": "H13",
       "titre": "2011 — Centrale solaire de Gemasolar",
       "objet": "Tour solaire, miroirs et réservoir de sels fondus",
@@ -75,8 +75,8 @@
       }
     },
     {
-      "id": "grue-curiosity",
-      "fichier": "oeuvre-grue-curiosity.png",
+      "id": "grue-curiosity-h15",
+      "fichier": "oeuvre-grue-curiosity-h15.png",
       "reference": "H15",
       "titre": "2012 — Atterrissage de Curiosity",
       "objet": "Grue volante qui descend le rover au bout de câbles",
@@ -87,8 +87,8 @@
       }
     },
     {
-      "id": "burger-cultive",
-      "fichier": "oeuvre-burger-cultive.png",
+      "id": "burger-cultive-h17",
+      "fichier": "oeuvre-burger-cultive-h17.png",
       "reference": "H17",
       "titre": "2013 — Démonstration publique d'un burger cultivé",
       "objet": "Burger sous cloche de verre",
@@ -99,8 +99,8 @@
       }
     },
     {
-      "id": "lampe-led-bleue",
-      "fichier": "oeuvre-lampe-led-bleue.png",
+      "id": "lampe-led-bleue-h19",
+      "fichier": "oeuvre-lampe-led-bleue-h19.png",
       "reference": "H19",
       "titre": "2014 — Lumière blanche grâce aux LED bleues",
       "objet": "Lampe blanche dont la puce bleue est visible",
@@ -111,8 +111,8 @@
       }
     },
     {
-      "id": "falcon-9",
-      "fichier": "oeuvre-falcon-9.png",
+      "id": "falcon-9-h23",
+      "fichier": "oeuvre-falcon-9-h23.png",
       "reference": "H23",
       "titre": "2015 — Premier atterrissage d'un étage de Falcon 9",
       "objet": "Premier étage debout sur ses pieds",
@@ -123,8 +123,8 @@
       }
     },
     {
-      "id": "plateau-go",
-      "fichier": "oeuvre-plateau-go.png",
+      "id": "plateau-go-h24",
+      "fichier": "oeuvre-plateau-go-h24.png",
       "reference": "H24",
       "titre": "2016 — AlphaGo contre Lee Sedol",
       "objet": "Goban et pierres de la quatrième partie",
@@ -135,8 +135,8 @@
       }
     },
     {
-      "id": "ecran-transformer",
-      "fichier": "oeuvre-ecran-transformer.png",
+      "id": "ecran-transformer-h27",
+      "fichier": "oeuvre-ecran-transformer-h27.png",
       "reference": "H27",
       "titre": "2017 — Publication de l'architecture Transformer",
       "objet": "Écran de mots reliés par des liens d'attention",
@@ -147,8 +147,8 @@
       }
     },
     {
-      "id": "batterie-hornsdale",
-      "fichier": "oeuvre-batterie-hornsdale.png",
+      "id": "batterie-hornsdale-h29",
+      "fichier": "oeuvre-batterie-hornsdale-h29.png",
       "reference": "H29",
       "titre": "2017 — Grande batterie de Hornsdale",
       "objet": "Armoires de batterie et niveaux de charge",
@@ -159,8 +159,8 @@
       }
     },
     {
-      "id": "flacon-onpattro",
-      "fichier": "oeuvre-flacon-onpattro.png",
+      "id": "flacon-onpattro-h31",
+      "fichier": "oeuvre-flacon-onpattro-h31.png",
       "reference": "H31",
       "titre": "2018 — Premier traitement par interférence ARN",
       "objet": "Flacon de médicament étiqueté",
@@ -171,8 +171,8 @@
       }
     },
     {
-      "id": "carnet-paludisme",
-      "fichier": "oeuvre-carnet-paludisme.png",
+      "id": "carnet-paludisme-h33",
+      "fichier": "oeuvre-carnet-paludisme-h33.png",
       "reference": "H33",
       "titre": "2019 — Vaccination antipaludique en routine",
       "objet": "Carnet de vaccination ouvert, tampons",
@@ -183,8 +183,8 @@
       }
     },
     {
-      "id": "alphafold",
-      "fichier": "oeuvre-alphafold.png",
+      "id": "alphafold-h35",
+      "fichier": "oeuvre-alphafold-h35.png",
       "reference": "H35",
       "titre": "2020 — AlphaFold2 à l'épreuve de CASP14",
       "objet": "Deux modèles de la même protéine : prédit (bleu) et mesuré (vert)",
@@ -195,8 +195,8 @@
       }
     },
     {
-      "id": "pupitre-gpt3",
-      "fichier": "oeuvre-pupitre-gpt3.png",
+      "id": "pupitre-gpt3-h36",
+      "fichier": "oeuvre-pupitre-gpt3-h36.png",
       "reference": "H36",
       "titre": "2020 — GPT-3 et les tâches à partir de quelques exemples",
       "objet": "Pupitre : exemples (blanc) → réponses (jaune)",
@@ -207,8 +207,8 @@
       }
     },
     {
-      "id": "module-orca",
-      "fichier": "oeuvre-module-orca.png",
+      "id": "module-orca-h38",
+      "fichier": "oeuvre-module-orca-h38.png",
       "reference": "H38",
       "titre": "2021 — Mise en service d'Orca en Islande",
       "objet": "Module de captage d'air et échantillon de basalte",
@@ -219,8 +219,8 @@
       }
     },
     {
-      "id": "tirage-james-webb",
-      "fichier": "oeuvre-tirage-james-webb.png",
+      "id": "tirage-james-webb-h39",
+      "fichier": "oeuvre-tirage-james-webb-h39.png",
       "reference": "H39",
       "titre": "2022 — Premières images du télescope James-Webb",
       "objet": "Tirage encadré de la nébuleuse de la Carène",
@@ -231,8 +231,8 @@
       }
     },
     {
-      "id": "borne-chatgpt",
-      "fichier": "oeuvre-borne-chatgpt.png",
+      "id": "borne-chatgpt-h41",
+      "fichier": "oeuvre-borne-chatgpt-h41.png",
       "reference": "H41",
       "titre": "2022 — Ouverture de ChatGPT au public",
       "objet": "Borne qui rejoue une conversation",
@@ -243,8 +243,8 @@
       }
     },
     {
-      "id": "capsule-change6",
-      "fichier": "oeuvre-capsule-change6.png",
+      "id": "capsule-change6-h46",
+      "fichier": "oeuvre-capsule-change6-h46.png",
       "reference": "H46",
       "titre": "2024 — Échantillons de la face cachée de la Lune",
       "objet": "Capsule de retour sur un relief lunaire",
@@ -255,8 +255,8 @@
       }
     },
     {
-      "id": "vues-rubin",
-      "fichier": "oeuvre-vues-rubin.png",
+      "id": "vues-rubin-h49",
+      "fichier": "oeuvre-vues-rubin-h49.png",
       "reference": "H49",
       "titre": "2025 — Images « First Look » de l'observatoire Vera C. Rubin",
       "objet": "Deux vues d'un champ d'étoiles : l'astéroïde a bougé",
@@ -267,8 +267,8 @@
       }
     },
     {
-      "id": "hublot-artemis",
-      "fichier": "oeuvre-hublot-artemis.png",
+      "id": "hublot-artemis-h50",
+      "fichier": "oeuvre-hublot-artemis-h50.png",
       "reference": "H50",
       "titre": "2026 — Survol habité de la Lune par Artemis II",
       "objet": "Hublot d'Orion avec la Lune",
@@ -279,8 +279,8 @@
       }
     },
     {
-      "id": "plan-rues-fraiches",
-      "fichier": "oeuvre-plan-rues-fraiches.png",
+      "id": "plan-rues-fraiches-f1",
+      "fichier": "oeuvre-plan-rues-fraiches-f1.png",
       "reference": "F1",
       "titre": "2026 — Le plan des rues fraîches",
       "objet": "Carte thermosensible : îlots frais (bleu, vert) et chauds (orange)",
@@ -291,8 +291,8 @@
       }
     },
     {
-      "id": "relais-poche",
-      "fichier": "oeuvre-relais-poche.png",
+      "id": "relais-poche-f2",
+      "fichier": "oeuvre-relais-poche-f2.png",
       "reference": "F2",
       "titre": "2027 — Le relais d'urgence de poche",
       "objet": "Boîtier orange à antenne et écran",
@@ -303,8 +303,8 @@
       }
     },
     {
-      "id": "billet-tactile",
-      "fichier": "oeuvre-billet-tactile.png",
+      "id": "billet-tactile-f3",
+      "fichier": "oeuvre-billet-tactile-f3.png",
       "reference": "F3",
       "titre": "2028 — La carte de trajet à portée de main",
       "objet": "Billet à points en relief sur son support",
@@ -315,8 +315,8 @@
       }
     },
     {
-      "id": "borne-oubli",
-      "fichier": "oeuvre-borne-oubli.png",
+      "id": "borne-oubli-f10",
+      "fichier": "oeuvre-borne-oubli-f10.png",
       "reference": "F10",
       "titre": "2031 — Le modèle de langage à oubli vérifiable",
       "objet": "Borne violette : expression effacée, test validé",
@@ -327,8 +327,8 @@
       }
     },
     {
-      "id": "micro-pret-de-voix",
-      "fichier": "oeuvre-micro-pret-de-voix.png",
+      "id": "micro-pret-de-voix-f12",
+      "fichier": "oeuvre-micro-pret-de-voix-f12.png",
       "reference": "F12",
       "titre": "2033 — Le prêt de voix",
       "objet": "Micro et ondes de la voix enregistrée",
@@ -339,8 +339,8 @@
       }
     },
     {
-      "id": "plaque-froid",
-      "fichier": "oeuvre-plaque-froid.png",
+      "id": "plaque-froid-f20",
+      "fichier": "oeuvre-plaque-froid-f20.png",
       "reference": "F20",
       "titre": "2035 — Le conteneur frigorifique sans groupe diesel",
       "objet": "Plaque de stockage du froid et sa courbe de dégel",
@@ -351,8 +351,8 @@
       }
     },
     {
-      "id": "prothese-modulaire",
-      "fichier": "oeuvre-prothese-modulaire.png",
+      "id": "prothese-modulaire-f23",
+      "fichier": "oeuvre-prothese-modulaire-f23.png",
       "reference": "F23",
       "titre": "2036 — L'atelier public de prothèses modulaires",
       "objet": "Prothèse de jambe et son articulation démontable",
@@ -363,8 +363,8 @@
       }
     },
     {
-      "id": "kit-plastiques",
-      "fichier": "oeuvre-kit-plastiques.png",
+      "id": "kit-plastiques-f28",
+      "fichier": "oeuvre-kit-plastiques-f28.png",
       "reference": "F28",
       "titre": "2038 — Le kit optique pour repérer les plastiques sur les rivières",
       "objet": "Carte de rivière annotée et grille modifiée",
@@ -375,8 +375,8 @@
       }
     },
     {
-      "id": "terminal-incertitudes",
-      "fichier": "oeuvre-terminal-incertitudes.png",
+      "id": "terminal-incertitudes-f30",
+      "fichier": "oeuvre-terminal-incertitudes-f30.png",
       "reference": "F30",
       "titre": "2038 — La carte de ce qu'un modèle ne sait pas",
       "objet": "Terminal : dossier incomplet (jaune) et dossier contradictoire (orange)",
@@ -387,8 +387,8 @@
       }
     },
     {
-      "id": "brique-boulangerie",
-      "fichier": "oeuvre-brique-boulangerie.png",
+      "id": "brique-boulangerie-f31",
+      "fichier": "oeuvre-brique-boulangerie-f31.png",
       "reference": "F31",
       "titre": "2039 — La boulangerie chauffée par le soleil de la veille",
       "objet": "Brique instrumentée du four, pain et soleil",
@@ -399,8 +399,8 @@
       }
     },
     {
-      "id": "gare-calme",
-      "fichier": "oeuvre-gare-calme.png",
+      "id": "gare-calme-f32",
+      "fichier": "oeuvre-gare-calme-f32.png",
       "reference": "F32",
       "titre": "2040 — Les salles calmes du transport public",
       "objet": "Maquette d'une gare à verrière",
@@ -411,8 +411,8 @@
       }
     },
     {
-      "id": "musee-malle",
-      "fichier": "oeuvre-musee-malle.png",
+      "id": "musee-malle-f37",
+      "fichier": "oeuvre-musee-malle-f37.png",
       "reference": "F37",
       "titre": "2041 — Le musée dans une malle",
       "objet": "Malle de voyage debout et carnet de voyage",
@@ -423,8 +423,8 @@
       }
     },
     {
-      "id": "robot-tri",
-      "fichier": "oeuvre-robot-tri.png",
+      "id": "robot-tri-f40",
+      "fichier": "oeuvre-robot-tri-f40.png",
       "reference": "F40",
       "titre": "2042 — Le robot de tri qui demande de l'aide",
       "objet": "Bras de tri au voyant allumé et convoyeur miniature",
@@ -435,8 +435,8 @@
       }
     },
     {
-      "id": "puce-photonique",
-      "fichier": "oeuvre-puce-photonique.png",
+      "id": "puce-photonique-f43",
+      "fichier": "oeuvre-puce-photonique-f43.png",
       "reference": "F43",
       "titre": "2043 — La puce qui apprend dans la lumière",
       "objet": "Microscope et puce photonique lumineuse",
@@ -447,8 +447,8 @@
       }
     },
     {
-      "id": "anneau-capture",
-      "fichier": "oeuvre-anneau-capture.png",
+      "id": "anneau-capture-f47",
+      "fichier": "oeuvre-anneau-capture-f47.png",
       "reference": "F47",
       "titre": "2045 — Le remorqueur des vieux satellites",
       "objet": "Anneau de capture standardisé et ses verrous",
@@ -459,11 +459,743 @@
       }
     },
     {
-      "id": "modele-hypotheses",
-      "fichier": "oeuvre-modele-hypotheses.png",
+      "id": "modele-hypotheses-f50",
+      "fichier": "oeuvre-modele-hypotheses-f50.png",
       "reference": "F50",
       "titre": "2046 — Le modèle qui associe un calcul à chaque hypothèse",
       "objet": "Deux prototypes (air humide, air sec) et le journal des hypothèses",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "vaccin-hpv-h2",
+      "fichier": "oeuvre-vaccin-hpv-h2.png",
+      "reference": "H2",
+      "titre": "2006 — Premier vaccin homologué contre les papillomavirus humains",
+      "objet": "une réplique de la première boîte de Gardasil",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "telephone-m-pesa-h3",
+      "fichier": "oeuvre-telephone-m-pesa-h3.png",
+      "reference": "H3",
+      "titre": "2007 — Paiement mobile M-Pesa",
+      "objet": "un téléphone à touches affichant des SMS fictifs de confirmation d’un transfert M-Pesa",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "imprimante-reprap-h5",
+      "fichier": "oeuvre-imprimante-reprap-h5.png",
+      "reference": "H5",
+      "titre": "2008 — Impression 3D ouverte RepRap",
+      "objet": "une réplique du châssis de Darwin avec des raccords imprimés en 3D",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "synthese-vocale-android-h8",
+      "fichier": "oeuvre-synthese-vocale-android-h8.png",
+      "reference": "H8",
+      "titre": "2009 — Synthèse vocale intégrée dans Android",
+      "objet": "une reproduction de l’interface d’Android 1.6 avec un extrait de texte lu à voix haute",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "cartes-haiti-osm-h10",
+      "fichier": "oeuvre-cartes-haiti-osm-h10.png",
+      "reference": "H10",
+      "titre": "2010 — Cartographie collaborative d’Haïti",
+      "objet": "deux tirages de la carte d’un quartier de Port-au-Prince avant et après les contributions",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "maquette-nissan-leaf-h11",
+      "fichier": "oeuvre-maquette-nissan-leaf-h11.png",
+      "reference": "H11",
+      "titre": "2010 — Nissan Leaf",
+      "objet": "une maquette en coupe de la Leaf montrant la batterie sous le plancher",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "echantillons-boeing-787-h12",
+      "fichier": "oeuvre-echantillons-boeing-787-h12.png",
+      "reference": "H12",
+      "titre": "2011 — Premier vol commercial du Boeing 787",
+      "objet": "deux échantillons de composite et d’aluminium à soupeser",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "collision-higgs-h14",
+      "fichier": "oeuvre-collision-higgs-h14.png",
+      "reference": "H14",
+      "titre": "2012 — Découverte du boson de Higgs",
+      "objet": "une visualisation d’une collision candidate au boson de Higgs avec les trajectoires des particules détectées",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "planche-alexnet-h16",
+      "fichier": "oeuvre-planche-alexnet-h16.png",
+      "reference": "H16",
+      "titre": "2012 — Percée d’AlexNet",
+      "objet": "une planche d’images classées par AlexNet avec ses bonnes réponses et ses erreurs",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "boite-sofosbuvir-h18",
+      "fichier": "oeuvre-boite-sofosbuvir-h18.png",
+      "reference": "H18",
+      "titre": "2013 — Homologation américaine du Sofosbuvir",
+      "objet": "un fac-similé de l’emballage de Sovaldi avec une frise de son homologation",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "philae-comete-h20",
+      "fichier": "oeuvre-philae-comete-h20.png",
+      "reference": "H20",
+      "titre": "2014 — Philae se pose sur une comète",
+      "objet": "une maquette de Philae et un relief de la comète retraçant ses rebonds",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "satellite-sentinel-1a-h21",
+      "fichier": "oeuvre-satellite-sentinel-1a-h21.png",
+      "reference": "H21",
+      "titre": "2014 — Mise en service de Sentinel-1A",
+      "objet": "deux images radar d’une même zone avant et après une inondation",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "casque-ligo-h22",
+      "fichier": "oeuvre-casque-ligo-h22.png",
+      "reference": "H22",
+      "titre": "2015 — Première détection directe des ondes gravitationnelles",
+      "objet": "un casque pour écouter le signal de LIGO transposé dans les fréquences audibles",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "colis-zipline-h25",
+      "fichier": "oeuvre-colis-zipline-h25.png",
+      "reference": "H25",
+      "titre": "2016 — Premières livraisons de sang par drone de Zipline au Rwanda",
+      "objet": "une réplique du colis de transport de sang de Zipline avec son parachute",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "miroirs-noor-h26",
+      "fichier": "oeuvre-miroirs-noor-h26.png",
+      "reference": "H26",
+      "titre": "2016 — Inauguration de la centrale solaire Noor I",
+      "objet": "une rangée miniature de miroirs incurvés qui focalisent la lumière sur un tube",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "planetes-trappist-1-h28",
+      "fichier": "oeuvre-planetes-trappist-1-h28.png",
+      "reference": "H28",
+      "titre": "2017 — Sept planètes autour de TRAPPIST-1",
+      "objet": "sept sphères à l’échelle relative des planètes de TRAPPIST-1",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "phrases-bert-h30",
+      "fichier": "oeuvre-phrases-bert-h30.png",
+      "reference": "H30",
+      "titre": "2018 — Publication de BERT",
+      "objet": "deux phrases à trous où les mots placés après le blanc changent la réponse",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "trou-noir-m87-h32",
+      "fichier": "oeuvre-trou-noir-m87-h32.png",
+      "reference": "H32",
+      "titre": "2019 — Première image de l’ombre d’un trou noir",
+      "objet": "un tirage de M87",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "particule-arn-messager-h34",
+      "fichier": "oeuvre-particule-arn-messager-h34.png",
+      "reference": "H34",
+      "titre": "2020 — Autorisations des premiers vaccins à ARN messager contre la COVID-19",
+      "objet": "une maquette agrandie de la particule lipidique qui transporte l’ARN messager dans le vaccin",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "helicoptere-ingenuity-h37",
+      "fichier": "oeuvre-helicoptere-ingenuity-h37.png",
+      "reference": "H37",
+      "titre": "2021 — Premier vol motorisé sur Mars",
+      "objet": "une maquette d’Ingenuity avec ses deux rotors tournant en sens opposés",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "mobile-dart-h40",
+      "fichier": "oeuvre-mobile-dart-h40.png",
+      "reference": "H40",
+      "titre": "2022 — DART dévie Dimorphos",
+      "objet": "un mobile de Didymos et Dimorphos avec deux compteurs pour comparer la durée de l’orbite avant et après l’impact",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "capsule-bennu-h42",
+      "fichier": "oeuvre-capsule-bennu-h42.png",
+      "reference": "H42",
+      "titre": "2023 — Retour d’échantillons de Bennu",
+      "objet": "une réplique de la capsule de retour et un agrandissement d’un grain de Bennu",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "schema-casgevy-h43",
+      "fichier": "oeuvre-schema-casgevy-h43.png",
+      "reference": "H43",
+      "titre": "2023 — Première autorisation de Casgevy",
+      "objet": "un schéma manipulable du parcours des cellules d’un patient, du prélèvement à la réinjection",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "station-llama-2-h44",
+      "fichier": "oeuvre-station-llama-2-h44.png",
+      "reference": "H44",
+      "titre": "2023 — Publication des poids de Llama 2",
+      "objet": "une station de démonstration montrant les réponses d’un modèle de base et de sa variante conversationnelle",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "carte-cameroun-paludisme-h45",
+      "fichier": "oeuvre-carte-cameroun-paludisme-h45.png",
+      "reference": "H45",
+      "titre": "2024 — Le Cameroun introduit le vaccin RTS,S dans son programme national de routine",
+      "objet": "une carte des premiers districts camerounais concernés et une reproduction de l’affiche de lancement",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "telephone-phi-3-h47",
+      "fichier": "oeuvre-telephone-phi-3-h47.png",
+      "reference": "H47",
+      "titre": "2024 — Phi-3 Mini tourne sur un téléphone",
+      "objet": "un téléphone en mode avion qui résume une courte notice enregistrée sur l’appareil",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "pupitre-deepseek-r1-h48",
+      "fichier": "oeuvre-pupitre-deepseek-r1-h48.png",
+      "reference": "H48",
+      "titre": "2025 — Publication de DeepSeek-R1",
+      "objet": "un pupitre de problèmes courts où le visiteur compare les réponses de deux modèles avec un corrigé",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "lecteur-notices-f4",
+      "fichier": "oeuvre-lecteur-notices-f4.png",
+      "reference": "F4",
+      "titre": "2028 — Le lecteur de notices qui montre ses preuves",
+      "objet": "deux radios presque identiques et la borne qui retrouve la bonne notice",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "plaque-gare-village-f5",
+      "fichier": "oeuvre-plaque-gare-village-f5.png",
+      "reference": "F5",
+      "titre": "2030 — Le train des villages à la demande",
+      "objet": "la plaque émaillée d’une gare rouverte",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "cahier-indices-f6",
+      "fichier": "oeuvre-cahier-indices-f6.png",
+      "reference": "F6",
+      "titre": "2030 — Le cahier qui rend la main",
+      "objet": "un cahier numérique qui propose trois indices successifs pour une même énigme",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "valise-consultation-f7",
+      "fichier": "oeuvre-valise-consultation-f7.png",
+      "reference": "F7",
+      "titre": "2031 — La valise de consultation itinérante",
+      "objet": "la valise du cabinet mobile",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "hotel-pollinisateurs-f8",
+      "fichier": "oeuvre-hotel-pollinisateurs-f8.png",
+      "reference": "F8",
+      "titre": "2031 — La chambre d’hôtel pour pollinisateurs suivis",
+      "objet": "un tiroir de nichoir et les relevés des bénévoles",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "tuileau-demontable-f9",
+      "fichier": "oeuvre-tuileau-demontable-f9.png",
+      "reference": "F9",
+      "titre": "2031 — Le tuileau démontable",
+      "objet": "une brique avec le carnet de ses trois adresses",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "micro-interprete-f11",
+      "fichier": "oeuvre-micro-interprete-f11.png",
+      "reference": "F11",
+      "titre": "2032 — L’interprète des langues peu documentées",
+      "objet": "un micro et deux versions d’une annonce de gare, avant et après relecture",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "filet-brouillard-f13",
+      "fichier": "oeuvre-filet-brouillard-f13.png",
+      "reference": "F13",
+      "titre": "2033 — La façade qui attrape le brouillard",
+      "objet": "un fragment du filet et son compteur d’eau",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "enregistreur-nocturne-f14",
+      "fichier": "oeuvre-enregistreur-nocturne-f14.png",
+      "reference": "F14",
+      "titre": "2033 — La carte sonore des espèces nocturnes",
+      "objet": "l’enregistreur du premier pont rendu à l’obscurité",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "murs-brouillard-sel-f15",
+      "fichier": "oeuvre-murs-brouillard-sel-f15.png",
+      "reference": "F15",
+      "titre": "2033 — La théorie du brouillard de sel",
+      "objet": "deux sections de mur confrontées à la même montée d’eau salée",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "batterie-chaleur-f16",
+      "fichier": "oeuvre-batterie-chaleur-f16.png",
+      "reference": "F16",
+      "titre": "2034 — La batterie de chaleur des immeubles",
+      "objet": "une coupe du réservoir isolé",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "cour-ecole-orage-f17",
+      "fichier": "oeuvre-cour-ecole-orage-f17.png",
+      "reference": "F17",
+      "titre": "2034 — La cour d’école qui absorbe l’orage",
+      "objet": "une maquette sur laquelle les visiteurs peuvent faire pleuvoir",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "table-decisions-f18",
+      "fichier": "oeuvre-table-decisions-f18.png",
+      "reference": "F18",
+      "titre": "2034 — La table des décisions publiques",
+      "objet": "une table tactile qui permet de retrouver les contributions derrière un projet de place publique",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "boite-semences-f19",
+      "fichier": "oeuvre-boite-semences-f19.png",
+      "reference": "F19",
+      "titre": "2035 — La boîte aux semences de quartier",
+      "objet": "le tiroir de graines accompagné des carnets de récolte",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "microscope-acoustique-f21",
+      "fichier": "oeuvre-microscope-acoustique-f21.png",
+      "reference": "F21",
+      "titre": "2035 — Le microscope acoustique des roches",
+      "objet": "un bloc opaque sur lequel le visiteur déplace un capteur pour faire apparaître une fissure cachée",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "borne-marais-f22",
+      "fichier": "oeuvre-borne-marais-f22.png",
+      "reference": "F22",
+      "titre": "2036 — La digue devenue marais",
+      "objet": "une borne routière retrouvée dans la zone redevenue humide",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "tableau-cantine-f24",
+      "fichier": "oeuvre-tableau-cantine-f24.png",
+      "reference": "F24",
+      "titre": "2036 — Le planificateur de repas des cuisines publiques",
+      "objet": "un tableau de cantine qui recalcule le menu après une livraison annulée",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "ceramique-autoreparante-f25",
+      "fichier": "oeuvre-ceramique-autoreparante-f25.png",
+      "reference": "F25",
+      "titre": "2036 — La céramique qui referme ses fissures",
+      "objet": "deux tessons fissurés et les images de leur surface après chauffe",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "poignee-cargo-riviere-f26",
+      "fichier": "oeuvre-poignee-cargo-riviere-f26.png",
+      "reference": "F26",
+      "titre": "2037 — Le freinage des cargos de rivière",
+      "objet": "la poignée de commande de la première ligne",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "tirages-provenance-f27",
+      "fichier": "oeuvre-tirages-provenance-f27.png",
+      "reference": "F27",
+      "titre": "2037 — Le carnet de provenance des images",
+      "objet": "deux tirages dont le visiteur peut comparer les historiques",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "valise-secours-f29",
+      "fichier": "oeuvre-valise-secours-f29.png",
+      "reference": "F29",
+      "titre": "2038 — La valise des consignes de secours",
+      "objet": "la valise en fonctionnement pendant une coupure de réseau simulée",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "detecteur-repits-f33",
+      "fichier": "oeuvre-detecteur-repits-f33.png",
+      "reference": "F33",
+      "titre": "2040 — Le détecteur de répits pour le réseau électrique",
+      "objet": "une maquette où ombres et éclaircies modifient l’heure de démarrage d’une pompe à chaleur",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "filtre-ions-f34",
+      "fichier": "oeuvre-filtre-ions-f34.png",
+      "reference": "F34",
+      "titre": "2040 — Le filtre qui choisit ses ions",
+      "objet": "une coupe transparente du filtre avec deux circuits colorés représentant les flux",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "carottes-sols-f35",
+      "fichier": "oeuvre-carottes-sols-f35.png",
+      "reference": "F35",
+      "titre": "2041 — La banque publique des sols vivants",
+      "objet": "deux carottes de terre du même champ prélevées à vingt ans d’intervalle",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "balise-filets-f36",
+      "fichier": "oeuvre-balise-filets-f36.png",
+      "reference": "F36",
+      "titre": "2041 — Les balises qui retrouvent les filets perdus",
+      "objet": "une balise revenue au port après une tempête",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "reseau-contre-exemple-f38",
+      "fichier": "oeuvre-reseau-contre-exemple-f38.png",
+      "reference": "F38",
+      "titre": "2041 — La preuve née d’un contre-exemple",
+      "objet": "une maquette de réseau où le visiteur peut reproduire le contre-exemple puis essayer la règle corrigée",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "poutre-empruntee-f39",
+      "fichier": "oeuvre-poutre-empruntee-f39.png",
+      "reference": "F39",
+      "titre": "2042 — Le chantier des matériaux empruntés",
+      "objet": "la poutre qui a traversé trois chantiers",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "plaques-village-deplace-f41",
+      "fichier": "oeuvre-plaques-village-deplace-f41.png",
+      "reference": "F41",
+      "titre": "2043 — L’accueil des villages déplacés",
+      "objet": "les deux plaques de la même place du village",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "piece-machine-agricole-f42",
+      "fichier": "oeuvre-piece-machine-agricole-f42.png",
+      "reference": "F42",
+      "titre": "2043 — Le parc de machines agricoles réparables",
+      "objet": "la première pièce adaptée par un atelier local",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "plan-pieces-reversibles-f44",
+      "fichier": "oeuvre-plan-pieces-reversibles-f44.png",
+      "reference": "F44",
+      "titre": "2044 — Les maisons aux pièces réversibles",
+      "objet": "le plan manipulable d’un appartement passé par quatre configurations",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "memoire-detachable-f45",
+      "fichier": "oeuvre-memoire-detachable-f45.png",
+      "reference": "F45",
+      "titre": "2044 — Le modèle de langue à mémoire détachable",
+      "objet": "deux appareils entre lesquels le visiteur transporte un carnet fictif",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "jumeau-bassin-f46",
+      "fichier": "oeuvre-jumeau-bassin-f46.png",
+      "reference": "F46",
+      "titre": "2044 — Le jumeau d’un bassin qui propose une expérience",
+      "objet": "le relief du bassin et les relevés des deux capteurs qui ont départagé les hypothèses",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "vanne-erreurs-utiles-f48",
+      "fichier": "oeuvre-vanne-erreurs-utiles-f48.png",
+      "reference": "F48",
+      "titre": "2046 — Les archives des erreurs utiles",
+      "objet": "le prototype fendu d’une vanne et le carnet qui a permis de la refaire",
+      "emprise": {
+        "largeur": 1,
+        "hauteur": 1,
+        "provisoire": true
+      }
+    },
+    {
+      "id": "tabouret-trois-notices-f49",
+      "fichier": "oeuvre-tabouret-trois-notices-f49.png",
+      "reference": "F49",
+      "titre": "2046 — Le traducteur de plans d’atelier",
+      "objet": "un tabouret à assembler à l’aide de trois formats de la même notice",
       "emprise": {
         "largeur": 1,
         "hauteur": 1,
