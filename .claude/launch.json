@@ -1,0 +1,40 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "demo-musee",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "tools/demo-musee.js"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "musee-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "import('./src/server.js').then(m => m.startServer({ port: 3101, databasePath: ':memory:', startingBalance: 1000 })).then(s => console.log('port', s.address().port))"
+      ],
+      "port": 3101
+    },
+    {
+      "name": "pingu-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "import('./src/server.js').then(m => m.startServer({ port: 3102, databasePath: ':memory:', startingBalance: 1000 })).then(s => console.log('port', s.address().port))"
+      ],
+      "port": 3102
+    },
+    {
+      "name": "pingu-lent",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "import('./src/server.js').then(m => m.startServer({ port: 3104, databasePath: ':memory:', startingBalance: 1000, pinguConfig: { walkSpeed: 900, strikeSeconds: 25, idleSeconds: 60, blockSeconds: 30, forcedZoom: 192 } })).then(s => console.log('port', s.address().port))"
+      ],
+      "port": 3104
+    }
+  ]
+}

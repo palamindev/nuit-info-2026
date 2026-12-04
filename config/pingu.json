@@ -1,0 +1,7 @@
+{
+  "walkSpeed": 900,
+  "strikeSeconds": 3,
+  "idleSeconds": 60,
+  "blockSeconds": 30,
+  "forcedZoom": 192
+}

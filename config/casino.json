@@ -1,0 +1,29 @@
+{
+  "chests": {
+    "rarities": {
+      "commun": { "weight": 75, "workDraws": 1 },
+      "rare": { "weight": 20, "workDraws": 2 },
+      "legendaire": { "weight": 5, "workDraws": 3 }
+    },
+    "duplicates": { "policy": "convertToCoins", "coinsPerDuplicate": 5 },
+    "shop": { "commun": 40, "rare": 120, "legendaire": 300 }
+  },
+  "blackjack": { "rerollPrice": 400 },
+  "wheel": {
+    "spinPrice": 25,
+    "events": {
+      "loseWork": { "weight": 8 },
+      "raiseZonePrice": { "weight": 8, "factor": 1.25 },
+      "lowerZonePrice": { "weight": 8, "factor": 0.75 },
+      "unlockSetWork": { "weight": 10 },
+      "freeSpin": { "weight": 7, "count": 1 },
+      "freeChest": { "weight": 15 },
+      "doubleBalance": { "weight": 1, "factor": 2 },
+      "incomeBoost": { "weight": 8, "factor": 2, "durationSeconds": 180 },
+      "incomePenalty": { "weight": 10, "factor": 0.5, "durationSeconds": 180 },
+      "choosePeriodWork": { "weight": 6 },
+      "halveBalance": { "weight": 17, "factor": 0.5 },
+      "resetBalance": { "weight": 2 }
+    }
+  }
+}

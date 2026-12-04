@@ -1,0 +1,34 @@
+[
+  {
+    "id": "socle-test",
+    "title": "Socle d’essai",
+    "year": 2040,
+    "text": "Un meuble d’essai avec des caractères < & >.",
+    "status": "fictif",
+    "kind": "meuble",
+    "period": "periode-a",
+    "sequences": ["suite-test"],
+    "sets": ["set-test"]
+  },
+  {
+    "id": "vitrine-test",
+    "title": "Vitrine d’essai",
+    "year": 2020,
+    "text": "Une fiche réservée aux vérifications.",
+    "status": "historique",
+    "sources": [{ "label": "Source d’essai < & >", "url": "https://example.test/notice?a=1&b=2" }],
+    "images": [{ "src": "/sprites/socle-vide.png", "alt": "Socle vide", "credit": "Illustration de test < & >" }],
+    "period": "periode-a",
+    "footprint": [{ "x": 0, "y": 0 }, { "x": 1, "y": 0 }],
+    "sequences": ["suite-test"],
+    "sets": ["set-test"]
+  },
+  {
+    "id": "assise-test",
+    "title": "Assise d’essai",
+    "year": 2020,
+    "text": "Une deuxième fiche de la même année.",
+    "status": "fictif",
+    "period": "periode-a"
+  }
+]

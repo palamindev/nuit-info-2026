@@ -1,0 +1,2204 @@
+[
+  {
+    "id": "cellules-souches-h1",
+    "title": "Cellules souches reprogrammées",
+    "text": "L’équipe de Shinya Yamanaka obtient chez la souris des cellules pluripotentes à partir de cellules adultes, ouvrant une nouvelle voie pour étudier le développement et les maladies.\n\nObjet exposé · une animation de la reprogrammation d’une cellule de peau de souris.",
+    "year": 2006,
+    "status": "historique",
+    "period": "annees-2000",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-cellules-souches-h1.png",
+        "alt": "Flacon de culture : cellules de peau (rose) devenues souches (vert)"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Publication",
+        "url": "https://doi.org/10.1016/j.cell.2006.07.024"
+      }
+    ]
+  },
+  {
+    "id": "iphone-h4",
+    "title": "iPhone",
+    "text": "Apple lance un téléphone à écran multitouch qui réunit navigation web, musique et téléphonie dans une interface tactile.\n\nObjet exposé · une maquette interactive de l’écran d’accueil de 2007 avec une photo à agrandir à deux doigts.",
+    "year": 2007,
+    "status": "historique",
+    "period": "annees-2000",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-iphone-h4.png",
+        "alt": "Téléphone tactile et sa grille d'icônes"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Apple",
+        "url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/"
+      }
+    ]
+  },
+  {
+    "id": "aimant-lhc-h6",
+    "title": "Premier faisceau dans le LHC",
+    "text": "Le CERN fait circuler des protons dans son anneau de 27 kilomètres, préparant une nouvelle génération d’expériences sur les particules.\n\nObjet exposé · une coupe miniature d’un aimant du LHC à côté d’un plan de son anneau.",
+    "year": 2008,
+    "status": "historique",
+    "period": "annees-2000",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-aimant-lhc-h6.png",
+        "alt": "Coupe d'un aimant : culasse grise, bobines bleues, deux faisceaux"
+      }
+    ]
+  },
+  {
+    "id": "kepler-h7",
+    "title": "Mise en orbite de Kepler",
+    "text": "Le télescope recherche des planètes en mesurant la baisse de luminosité d’une étoile quand une planète passe devant elle.\n\nObjet exposé · une étoile miniature devant laquelle faire passer une planète pour tracer une courbe de luminosité.",
+    "year": 2009,
+    "status": "historique",
+    "period": "annees-2000",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-kepler-h7.png",
+        "alt": "Étoile miniature et planète en transit"
+      }
+    ],
+    "sources": [
+      {
+        "label": "NASA",
+        "url": "https://science.nasa.gov/mission/kepler/"
+      }
+    ]
+  },
+  {
+    "id": "phalange-denisova-h9",
+    "title": "Découverte de l’Homme de Denisova",
+    "text": "L’analyse d’ADN ancien prélevé dans une phalange révèle une lignée humaine jusqu’alors inconnue.\n\nObjet exposé · un moulage de la phalange de Denisova avec un plan de la grotte.",
+    "year": 2010,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-phalange-denisova-h9.png",
+        "alt": "Moulage de la phalange et plan de la grotte"
+      }
+    ]
+  },
+  {
+    "id": "gemasolar-h13",
+    "title": "Centrale solaire de Gemasolar",
+    "text": "En Espagne, des sels fondus emmagasinent la chaleur du soleil pour continuer à produire de l’électricité après le coucher du soleil.\n\nObjet exposé · une maquette à miroirs orientables avec les réservoirs de sels fondus.",
+    "year": 2011,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-gemasolar-h13.png",
+        "alt": "Tour solaire, miroirs et réservoir de sels fondus"
+      }
+    ]
+  },
+  {
+    "id": "grue-curiosity-h15",
+    "title": "Atterrissage de Curiosity",
+    "text": "Une grue volante dépose le rover martien au bout de câbles, puis s’écarte du site d’atterrissage.\n\nObjet exposé · une maquette suspendue de la grue volante avec des câbles rétractables.",
+    "year": 2012,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-grue-curiosity-h15.png",
+        "alt": "Grue volante qui descend le rover au bout de câbles"
+      }
+    ],
+    "sources": [
+      {
+        "label": "NASA",
+        "url": "https://science.nasa.gov/mission/msl-curiosity/"
+      }
+    ]
+  },
+  {
+    "id": "burger-cultive-h17",
+    "title": "Démonstration publique d’un burger cultivé",
+    "text": "Un prototype produit à partir de cellules bovines est cuisiné et goûté à Londres, ouvrant un débat sur d’autres façons de produire de la viande.\n\nObjet exposé · une réplique du steak cultivé sous cloche avec une photo de la dégustation.",
+    "year": 2013,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-burger-cultive-h17.png",
+        "alt": "Burger sous cloche de verre"
+      }
+    ]
+  },
+  {
+    "id": "lampe-led-bleue-h19",
+    "title": "Lumière blanche grâce aux LED bleues",
+    "text": "Le Nobel de physique récompense les inventeurs des LED bleues efficaces, essentielles à des lampes blanches économes en électricité.\n\nObjet exposé · une lampe de démonstration montrant comment une LED bleue contribue à produire de la lumière blanche.",
+    "year": 2014,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-lampe-led-bleue-h19.png",
+        "alt": "Lampe blanche dont la puce bleue est visible"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Fondation Nobel",
+        "url": "https://www.nobelprize.org/prizes/physics/2014/summary/"
+      }
+    ]
+  },
+  {
+    "id": "falcon-9-h23",
+    "title": "Premier atterrissage d’un étage de Falcon 9 après un lancement orbital",
+    "text": "SpaceX ramène son premier étage sur une plateforme terrestre, une étape vers la réutilisation régulière des lanceurs.\n\nObjet exposé · une miniature articulée du premier étage de Falcon 9 avec ses pieds d’atterrissage.",
+    "year": 2015,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-falcon-9-h23.png",
+        "alt": "Premier étage debout sur ses pieds"
+      }
+    ]
+  },
+  {
+    "id": "plateau-go-h24",
+    "title": "AlphaGo remporte son match contre Lee Sedol",
+    "text": "La rencontre en cinq parties montre jusqu’où peut progresser un programme dans un jeu dont les positions possibles sont trop nombreuses pour être toutes explorées.\n\nObjet exposé · un plateau de go reconstituant le 78ᵉ coup de Lee Sedol dans la quatrième partie.",
+    "year": 2016,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-plateau-go-h24.png",
+        "alt": "Goban et pierres de la quatrième partie"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Google DeepMind",
+        "url": "https://deepmind.google/research/breakthroughs/alphago/"
+      }
+    ]
+  },
+  {
+    "id": "ecran-transformer-h27",
+    "title": "Publication de l’architecture Transformer",
+    "text": "Ce modèle traite les relations entre éléments d’une séquence grâce à des mécanismes d’attention et devient une base des outils modernes de traduction et de génération de texte.\n\nObjet exposé · un écran où sélectionner un mot pour explorer les liens d’attention dans une phrase.",
+    "year": 2017,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-ecran-transformer-h27.png",
+        "alt": "Écran de mots reliés par des liens d'attention"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Publication",
+        "url": "https://arxiv.org/abs/1706.03762"
+      }
+    ]
+  },
+  {
+    "id": "batterie-hornsdale-h29",
+    "title": "Grande batterie de Hornsdale",
+    "text": "En Australie-Méridionale, une batterie raccordée au réseau fournit des services rapides de stabilisation électrique.\n\nObjet exposé · une maquette de réseau où une batterie prend le relais quand la production baisse.",
+    "year": 2017,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-batterie-hornsdale-h29.png",
+        "alt": "Armoires de batterie et niveaux de charge"
+      }
+    ]
+  },
+  {
+    "id": "flacon-onpattro-h31",
+    "title": "Premier traitement par interférence ARN approuvé aux États-Unis",
+    "text": "Le patisiran devient une option pour une complication neurologique de l’amylose héréditaire à transthyrétine.\n\nObjet exposé · une réplique du flacon d’Onpattro avec une animation de son effet sur la production de transthyrétine.",
+    "year": 2018,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-flacon-onpattro-h31.png",
+        "alt": "Flacon de médicament étiqueté"
+      }
+    ]
+  },
+  {
+    "id": "carnet-paludisme-h33",
+    "title": "Début de la vaccination antipaludique en routine dans trois pays pilotes",
+    "text": "Le Malawi, le Ghana et le Kenya commencent à administrer le vaccin RTS,S dans le cadre de leurs programmes de vaccination.\n\nObjet exposé · une reproduction d’un carnet de vaccination du programme pilote avec une carte des trois pays.",
+    "year": 2019,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-carnet-paludisme-h33.png",
+        "alt": "Carnet de vaccination ouvert, tampons"
+      }
+    ],
+    "sources": [
+      {
+        "label": "OMS",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/malaria-vaccine-implementation-Programme"
+      }
+    ]
+  },
+  {
+    "id": "alphafold-h35",
+    "title": "AlphaFold2 à l’épreuve de CASP14",
+    "text": "Le système atteint une précision inédite sur une grande partie des structures de protéines proposées au concours.\n\nObjet exposé · deux modèles manipulables d’une même protéine, l’un prédit et l’autre établi expérimentalement.",
+    "year": 2020,
+    "status": "historique",
+    "period": "annees-2020",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-alphafold-h35.png",
+        "alt": "Deux modèles de la même protéine : prédit (bleu) et mesuré (vert)"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Publication",
+        "url": "https://doi.org/10.1038/s41586-021-03819-2"
+      }
+    ]
+  },
+  {
+    "id": "pupitre-gpt3-h36",
+    "title": "GPT-3 réalise des tâches à partir de quelques exemples",
+    "text": "Les chercheurs montrent qu’un grand modèle peut accomplir différentes tâches à partir d’exemples donnés dans la requête, sans modifier ses paramètres.\n\nObjet exposé · un pupitre où le visiteur ajoute des exemples de traduction et compare les réponses.",
+    "year": 2020,
+    "status": "historique",
+    "period": "annees-2020",
+    "kind": "meuble",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-pupitre-gpt3-h36.png",
+        "alt": "Pupitre : exemples (blanc) → réponses (jaune)"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Publication",
+        "url": "https://arxiv.org/abs/2005.14165"
+      }
+    ]
+  },
+  {
+    "id": "module-orca-h38",
+    "title": "Mise en service d’Orca en Islande",
+    "text": "L’installation capte du CO₂ dans l’air et l’envoie vers un site de stockage dans la roche.\n\nObjet exposé · un module miniature de captage d’air et un échantillon de basalte illustrant le stockage.",
+    "year": 2021,
+    "status": "historique",
+    "period": "annees-2020",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-module-orca-h38.png",
+        "alt": "Module de captage d'air et échantillon de basalte"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Climeworks",
+        "url": "https://climeworks.com/plant-orca"
+      }
+    ]
+  },
+  {
+    "id": "tirage-james-webb-h39",
+    "title": "Premières images scientifiques du télescope James-Webb",
+    "text": "Ses instruments infrarouges observent notamment des galaxies lointaines et des régions de formation d’étoiles.\n\nObjet exposé · un tirage de la nébuleuse de la Carène montrant en infrarouge des étoiles dissimulées par la poussière.",
+    "year": 2022,
+    "status": "historique",
+    "period": "annees-2020",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-tirage-james-webb-h39.png",
+        "alt": "Tirage encadré de la nébuleuse de la Carène"
+      }
+    ],
+    "sources": [
+      {
+        "label": "NASA",
+        "url": "https://science.nasa.gov/mission/webb/"
+      }
+    ]
+  },
+  {
+    "id": "borne-chatgpt-h41",
+    "title": "Ouverture de ChatGPT au public",
+    "text": "OpenAI propose une version expérimentale de son assistant conversationnel. Le dialogue permet de poser une question, de préciser sa demande et de poursuivre l’échange.\n\nObjet exposé · une borne qui rejoue une conversation de la version de lancement, avec une relance qui précise la demande.",
+    "year": 2022,
+    "status": "historique",
+    "period": "annees-2020",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-borne-chatgpt-h41.png",
+        "alt": "Borne qui rejoue une conversation"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Annonce de lancement",
+        "url": "https://openai.com/index/chatgpt/"
+      }
+    ]
+  },
+  {
+    "id": "capsule-change6-h46",
+    "title": "Premier retour d’échantillons de la face cachée de la Lune",
+    "text": "La mission chinoise Chang’e 6 permet d’étudier directement le sol d’une région longtemps observée à distance.\n\nObjet exposé · une réplique de la capsule de Chang’e 6 et un relief du site de prélèvement sur la face cachée.",
+    "year": 2024,
+    "status": "historique",
+    "period": "annees-2020",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-capsule-change6-h46.png",
+        "alt": "Capsule de retour sur un relief lunaire"
+      }
+    ],
+    "sources": [
+      {
+        "label": "ESA",
+        "url": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/ESA_stations_support_three_Moon_missions_in_2024"
+      }
+    ]
+  },
+  {
+    "id": "vues-rubin-h49",
+    "title": "Présentation des images « First Look » de l’observatoire Vera C. Rubin",
+    "text": "L’observatoire montre sa capacité à balayer de larges régions du ciel et à repérer des objets qui se déplacent ou changent de luminosité.\n\nObjet exposé · deux vues successives d’un champ d’étoiles où repérer un astéroïde en mouvement.",
+    "year": 2025,
+    "status": "historique",
+    "period": "annees-2020",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-vues-rubin-h49.png",
+        "alt": "Deux vues d'un champ d'étoiles : l'astéroïde a bougé"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Observatoire Rubin",
+        "url": "https://rubinobservatory.org/about/history"
+      }
+    ]
+  },
+  {
+    "id": "hublot-artemis-h50",
+    "title": "Survol habité de la Lune par Artemis II",
+    "text": "Quatre astronautes passent derrière la Lune et reviennent sur Terre après avoir éprouvé le vaisseau Orion en vol habité.\n\nObjet exposé · un hublot reconstitué d’Orion avec une image de la Lune prise pendant le survol.",
+    "year": 2026,
+    "status": "historique",
+    "period": "annees-2020",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-hublot-artemis-h50.png",
+        "alt": "Hublot d'Orion avec la Lune"
+      }
+    ],
+    "sources": [
+      {
+        "label": "NASA",
+        "url": "https://www.nasa.gov/mission/artemis-ii/"
+      }
+    ]
+  },
+  {
+    "id": "plan-rues-fraiches-f1",
+    "title": "Le plan des rues fraîches",
+    "text": "Des habitants mesurent la chaleur au ras du trottoir pour tracer des itinéraires ombragés vers les écoles et les centres de soins.\n\nObjet exposé · la carte thermosensible du premier quartier.",
+    "year": 2026,
+    "status": "fictif",
+    "period": "annees-2020",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-plan-rues-fraiches-f1.png",
+        "alt": "Carte thermosensible : îlots frais (bleu, vert) et chauds (orange)"
+      }
+    ]
+  },
+  {
+    "id": "relais-poche-f2",
+    "title": "Le relais d’urgence de poche",
+    "text": "Des boîtiers solaires transmettent des messages courts de voisin en voisin lors des coupures de réseau.\n\nObjet exposé · le boîtier qui a relayé la réouverture d’un pont après une crue.",
+    "year": 2027,
+    "status": "fictif",
+    "period": "annees-2020",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-relais-poche-f2.png",
+        "alt": "Boîtier orange à antenne et écran"
+      }
+    ]
+  },
+  {
+    "id": "billet-tactile-f3",
+    "title": "La carte de trajet à portée de main",
+    "text": "Les voyageurs peuvent partager leurs besoins d’accessibilité à la demande, hors ligne, avec les agents de transport.\n\nObjet exposé · le premier billet lisible au toucher.",
+    "year": 2028,
+    "status": "fictif",
+    "period": "annees-2020",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-billet-tactile-f3.png",
+        "alt": "Billet à points en relief sur son support"
+      }
+    ]
+  },
+  {
+    "id": "borne-oubli-f10",
+    "title": "Le modèle de langage à oubli vérifiable",
+    "text": "Une architecture sépare les connaissances communes des contributions individuelles et permet de retirer ces dernières après l’entraînement. Un auditeur peut vérifier que les fragments retirés ne sont plus accessibles au modèle. Une coopérative de traduction s’en sert pour laisser les contributeurs reprendre la main sur leurs textes.\n\nObjet exposé · une borne où le visiteur enseigne une expression inventée au modèle, la retire, puis lance le test d’oubli.",
+    "year": 2031,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-borne-oubli-f10.png",
+        "alt": "Borne violette : expression effacée, test validé"
+      }
+    ]
+  },
+  {
+    "id": "micro-pret-de-voix-f12",
+    "title": "Le prêt de voix",
+    "text": "Des orthophonistes permettent aux personnes qui risquent de perdre la parole de conserver une voix de synthèse personnelle, utilisable hors ligne.\n\nObjet exposé · un enregistrement donné au musée par sa propriétaire.",
+    "year": 2033,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-micro-pret-de-voix-f12.png",
+        "alt": "Micro et ondes de la voix enregistrée"
+      }
+    ]
+  },
+  {
+    "id": "plaque-froid-f20",
+    "title": "Le conteneur frigorifique sans groupe diesel",
+    "text": "Des palettes à matériaux accumulateurs de froid maintiennent la température sur les derniers kilomètres de livraison.\n\nObjet exposé · une plaque de stockage du froid et sa courbe de dégel.",
+    "year": 2035,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-plaque-froid-f20.png",
+        "alt": "Plaque de stockage du froid et sa courbe de dégel"
+      }
+    ]
+  },
+  {
+    "id": "prothese-modulaire-f23",
+    "title": "L’atelier public de prothèses modulaires",
+    "text": "Un réseau d’ateliers locaux propose des pièces standard, des ajustements individualisés et des réparations proches du domicile.\n\nObjet exposé · une articulation démontable manipulable par les visiteurs.",
+    "year": 2036,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-prothese-modulaire-f23.png",
+        "alt": "Prothèse de jambe et son articulation démontable"
+      }
+    ]
+  },
+  {
+    "id": "kit-plastiques-f28",
+    "title": "Le kit optique pour repérer les plastiques sur les rivières",
+    "text": "Des associations cartographient les accumulations après les orages et remontent vers les principaux points d’entrée des déchets.\n\nObjet exposé · une carte annotée et la première grille modifiée.",
+    "year": 2038,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-kit-plastiques-f28.png",
+        "alt": "Carte de rivière annotée et grille modifiée"
+      }
+    ]
+  },
+  {
+    "id": "terminal-incertitudes-f30",
+    "title": "La carte de ce qu’un modèle ne sait pas",
+    "text": "Des chercheurs découvrent une méthode pour isoler, dans certains modèles de langage, plusieurs causes de réponse douteuse, comme une source manquante ou deux documents incompatibles. Les bibliothèques l’emploient pour orienter les lecteurs vers le document à vérifier.\n\nObjet exposé · un terminal qui distingue un dossier incomplet d’un dossier contradictoire à partir de deux demandes identiques.",
+    "year": 2038,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-terminal-incertitudes-f30.png",
+        "alt": "Terminal : dossier incomplet (jaune) et dossier contradictoire (orange)"
+      }
+    ]
+  },
+  {
+    "id": "brique-boulangerie-f31",
+    "title": "La boulangerie chauffée par le soleil de la veille",
+    "text": "Un atelier artisanal emmagasine l’énergie de l’après-midi dans un bloc thermique pour sa première fournée du matin.\n\nObjet exposé · la brique instrumentée du four.",
+    "year": 2039,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-brique-boulangerie-f31.png",
+        "alt": "Brique instrumentée du four, pain et soleil"
+      }
+    ]
+  },
+  {
+    "id": "gare-calme-f32",
+    "title": "Les salles calmes du transport public",
+    "text": "Des gares proposent des espaces à faible bruit et une signalétique prévisible pour réduire la fatigue et faciliter les correspondances.\n\nObjet exposé · la maquette sonore d’une gare avant et après aménagement.",
+    "year": 2040,
+    "status": "fictif",
+    "period": "annees-2040",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-gare-calme-f32.png",
+        "alt": "Maquette d'une gare à verrière"
+      }
+    ]
+  },
+  {
+    "id": "musee-malle-f37",
+    "title": "Le musée dans une malle",
+    "text": "Des reproductions tactiles, des textes en langage clair et des récits sonores circulent entre prisons, écoles et maisons de retraite.\n\nObjet exposé · la première malle, avec son carnet de voyage.",
+    "year": 2041,
+    "status": "fictif",
+    "period": "annees-2040",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-musee-malle-f37.png",
+        "alt": "Malle de voyage debout et carnet de voyage"
+      }
+    ]
+  },
+  {
+    "id": "robot-tri-f40",
+    "title": "Le robot de tri qui demande de l’aide",
+    "text": "Un système de vision distingue les pièces réemployables dans les encombrants. Quand il hésite, il présente la pièce à un opérateur, qui peut corriger sa classification et la diriger vers un atelier.\n\nObjet exposé · un convoyeur miniature avec une pièce que le visiteur doit identifier.",
+    "year": 2042,
+    "status": "fictif",
+    "period": "annees-2040",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-robot-tri-f40.png",
+        "alt": "Bras de tri au voyant allumé et convoyeur miniature"
+      }
+    ]
+  },
+  {
+    "id": "puce-photonique-f43",
+    "title": "La puce qui apprend dans la lumière",
+    "text": "Un circuit photonique réinscriptible ajuste une partie de ses paramètres pendant que la lumière le traverse. Une station isolée s’en sert pour apprendre de nouveaux signaux de crue à partir de mesures locales, avec l’énergie disponible sur place.\n\nObjet exposé · la puce sous un microscope et la courbe de consommation relevée pendant son premier apprentissage.",
+    "year": 2043,
+    "status": "fictif",
+    "period": "annees-2040",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-puce-photonique-f43.png",
+        "alt": "Microscope et puce photonique lumineuse"
+      }
+    ]
+  },
+  {
+    "id": "anneau-capture-f47",
+    "title": "Le remorqueur des vieux satellites",
+    "text": "Un engin orbital saisit un satellite hors service préparé à la récupération et l’emmène vers une trajectoire de rentrée contrôlée.\n\nObjet exposé · la maquette du premier anneau de capture standardisé.",
+    "year": 2045,
+    "status": "fictif",
+    "period": "annees-2040",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-anneau-capture-f47.png",
+        "alt": "Anneau de capture standardisé et ses verrous"
+      }
+    ]
+  },
+  {
+    "id": "modele-hypotheses-f50",
+    "title": "Le modèle qui associe un calcul à chaque hypothèse",
+    "text": "Une architecture combine langage, calcul symbolique et simulation pour garder ensemble une hypothèse, ses conditions et l’expérience qui pourrait la réfuter. Des ingénieurs l’utilisent pour transférer une technique de refroidissement d’un milieu sec à un milieu humide, où l’ancienne règle de dimensionnement échouait.\n\nObjet exposé · deux prototypes traversés par un air d’humidité différente et le journal des hypothèses abandonnées.",
+    "year": 2046,
+    "status": "fictif",
+    "period": "annees-2040",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-modele-hypotheses-f50.png",
+        "alt": "Deux prototypes (air humide, air sec) et le journal des hypothèses"
+      }
+    ]
+  },
+  {
+    "id": "vaccin-hpv-h2",
+    "title": "Premier vaccin homologué contre les papillomavirus humains",
+    "text": "Gardasil cible notamment deux types de HPV responsables d’une grande partie des cancers du col de l’utérus.\n\nObjet exposé · une réplique de la première boîte de Gardasil.",
+    "year": 2006,
+    "status": "historique",
+    "period": "annees-2000",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-vaccin-hpv-h2.png",
+        "alt": "une réplique de la première boîte de Gardasil"
+      }
+    ]
+  },
+  {
+    "id": "telephone-m-pesa-h3",
+    "title": "Paiement mobile M-Pesa",
+    "text": "Au Kenya, un téléphone ordinaire suffit pour transférer de l’argent, avec des commerces de proximité pour les dépôts et les retraits.\n\nObjet exposé · un téléphone à touches affichant des SMS fictifs de confirmation d’un transfert M-Pesa.",
+    "year": 2007,
+    "status": "historique",
+    "period": "annees-2000",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-telephone-m-pesa-h3.png",
+        "alt": "un téléphone à touches affichant des SMS fictifs de confirmation d’un transfert M-Pesa"
+      }
+    ]
+  },
+  {
+    "id": "imprimante-reprap-h5",
+    "title": "Impression 3D ouverte RepRap",
+    "text": "Le modèle Darwin peut fabriquer une partie des pièces nécessaires à la construction d’une autre imprimante.\n\nObjet exposé · une réplique du châssis de Darwin avec des raccords imprimés en 3D.",
+    "year": 2008,
+    "status": "historique",
+    "period": "annees-2000",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-imprimante-reprap-h5.png",
+        "alt": "une réplique du châssis de Darwin avec des raccords imprimés en 3D"
+      }
+    ]
+  },
+  {
+    "id": "synthese-vocale-android-h8",
+    "title": "Synthèse vocale intégrée dans Android",
+    "text": "Android 1.6 introduit une API qui permet aux applications de faire lire du texte à voix haute.\n\nObjet exposé · une reproduction de l’interface d’Android 1.6 avec un extrait de texte lu à voix haute.",
+    "year": 2009,
+    "status": "historique",
+    "period": "annees-2000",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-synthese-vocale-android-h8.png",
+        "alt": "une reproduction de l’interface d’Android 1.6 avec un extrait de texte lu à voix haute"
+      }
+    ]
+  },
+  {
+    "id": "cartes-haiti-osm-h10",
+    "title": "Cartographie collaborative d’Haïti",
+    "text": "Après le séisme, les contributeurs d’OpenStreetMap cartographient routes et bâtiments à partir d’images aériennes pour aider les secours.\n\nObjet exposé · deux tirages de la carte d’un quartier de Port-au-Prince avant et après les contributions.",
+    "year": 2010,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-cartes-haiti-osm-h10.png",
+        "alt": "deux tirages de la carte d’un quartier de Port-au-Prince avant et après les contributions"
+      }
+    ]
+  },
+  {
+    "id": "maquette-nissan-leaf-h11",
+    "title": "Nissan Leaf",
+    "text": "Le lancement d’une compacte entièrement électrique produite en série élargit l’offre de voitures sans échappement.\n\nObjet exposé · une maquette en coupe de la Leaf montrant la batterie sous le plancher.",
+    "year": 2010,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-maquette-nissan-leaf-h11.png",
+        "alt": "une maquette en coupe de la Leaf montrant la batterie sous le plancher"
+      }
+    ]
+  },
+  {
+    "id": "echantillons-boeing-787-h12",
+    "title": "Premier vol commercial du Boeing 787",
+    "text": "L’utilisation massive de composites dans la structure marque une évolution dans la fabrication des avions de ligne.\n\nObjet exposé · deux échantillons de composite et d’aluminium à soupeser.",
+    "year": 2011,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-echantillons-boeing-787-h12.png",
+        "alt": "deux échantillons de composite et d’aluminium à soupeser"
+      }
+    ]
+  },
+  {
+    "id": "collision-higgs-h14",
+    "title": "Découverte du boson de Higgs",
+    "text": "Les expériences ATLAS et CMS du CERN annoncent l’observation d’une nouvelle particule, ensuite identifiée comme le boson de Higgs.\n\nObjet exposé · une visualisation d’une collision candidate au boson de Higgs avec les trajectoires des particules détectées.",
+    "year": 2012,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-collision-higgs-h14.png",
+        "alt": "une visualisation d’une collision candidate au boson de Higgs avec les trajectoires des particules détectées"
+      }
+    ],
+    "sources": [
+      {
+        "label": "CERN",
+        "url": "https://home.cern/science/physics/higgs-boson"
+      }
+    ]
+  },
+  {
+    "id": "planche-alexnet-h16",
+    "title": "Percée d’AlexNet",
+    "text": "Un réseau neuronal entraîné sur processeurs graphiques remporte le concours de classification d’images ImageNet et accélère l’adoption de l’apprentissage profond.\n\nObjet exposé · une planche d’images classées par AlexNet avec ses bonnes réponses et ses erreurs.",
+    "year": 2012,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-planche-alexnet-h16.png",
+        "alt": "une planche d’images classées par AlexNet avec ses bonnes réponses et ses erreurs"
+      }
+    ]
+  },
+  {
+    "id": "boite-sofosbuvir-h18",
+    "title": "Homologation américaine du Sofosbuvir",
+    "text": "Ce médicament ouvre la voie à des traitements oraux plus efficaces contre l’hépatite C.\n\nObjet exposé · un fac-similé de l’emballage de Sovaldi avec une frise de son homologation.",
+    "year": 2013,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-boite-sofosbuvir-h18.png",
+        "alt": "un fac-similé de l’emballage de Sovaldi avec une frise de son homologation"
+      }
+    ]
+  },
+  {
+    "id": "philae-comete-h20",
+    "title": "Philae se pose sur une comète",
+    "text": "Le petit laboratoire de Rosetta atteint la surface de 67P, malgré plusieurs rebonds, et transmet ses mesures.\n\nObjet exposé · une maquette de Philae et un relief de la comète retraçant ses rebonds.",
+    "year": 2014,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-philae-comete-h20.png",
+        "alt": "une maquette de Philae et un relief de la comète retraçant ses rebonds"
+      }
+    ],
+    "sources": [
+      {
+        "label": "ESA",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta"
+      }
+    ]
+  },
+  {
+    "id": "satellite-sentinel-1a-h21",
+    "title": "Mise en service de Sentinel-1A",
+    "text": "Grâce au radar, le satellite européen observe les terres et les océans de jour comme de nuit, même à travers les nuages.\n\nObjet exposé · deux images radar d’une même zone avant et après une inondation.",
+    "year": 2014,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-satellite-sentinel-1a-h21.png",
+        "alt": "deux images radar d’une même zone avant et après une inondation"
+      }
+    ],
+    "sources": [
+      {
+        "label": "ESA",
+        "url": "https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-1"
+      }
+    ]
+  },
+  {
+    "id": "casque-ligo-h22",
+    "title": "Première détection directe des ondes gravitationnelles",
+    "text": "LIGO mesure les déformations de l’espace-temps produites par la fusion de deux trous noirs. Le résultat est annoncé en 2016.\n\nObjet exposé · un casque pour écouter le signal de LIGO transposé dans les fréquences audibles.",
+    "year": 2015,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-casque-ligo-h22.png",
+        "alt": "un casque pour écouter le signal de LIGO transposé dans les fréquences audibles"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Publication",
+        "url": "https://doi.org/10.1103/PhysRevLett.116.061102"
+      }
+    ]
+  },
+  {
+    "id": "colis-zipline-h25",
+    "title": "Premières livraisons de sang par drone de Zipline au Rwanda",
+    "text": "Des hôpitaux éloignés peuvent recevoir des poches de sang à la demande.\n\nObjet exposé · une réplique du colis de transport de sang de Zipline avec son parachute.",
+    "year": 2016,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-colis-zipline-h25.png",
+        "alt": "une réplique du colis de transport de sang de Zipline avec son parachute"
+      }
+    ]
+  },
+  {
+    "id": "miroirs-noor-h26",
+    "title": "Inauguration de la centrale solaire Noor I",
+    "text": "Près de Ouarzazate, des miroirs concentrent le rayonnement solaire pour produire de l’électricité.\n\nObjet exposé · une rangée miniature de miroirs incurvés qui focalisent la lumière sur un tube.",
+    "year": 2016,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-miroirs-noor-h26.png",
+        "alt": "une rangée miniature de miroirs incurvés qui focalisent la lumière sur un tube"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banque mondiale",
+        "url": "https://www.worldbank.org/en/news/feature/2016/02/04/morocco-to-make-history-with-first-of-its-kind-solar-plant"
+      }
+    ]
+  },
+  {
+    "id": "planetes-trappist-1-h28",
+    "title": "Sept planètes autour de TRAPPIST-1",
+    "text": "Des observations révèlent un système de sept planètes de taille proche de celle de la Terre autour d’une petite étoile.\n\nObjet exposé · sept sphères à l’échelle relative des planètes de TRAPPIST-1.",
+    "year": 2017,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-planetes-trappist-1-h28.png",
+        "alt": "sept sphères à l’échelle relative des planètes de TRAPPIST-1"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Publication",
+        "url": "https://doi.org/10.1038/nature21360"
+      }
+    ]
+  },
+  {
+    "id": "phrases-bert-h30",
+    "title": "Publication de BERT",
+    "text": "Le modèle de Google exploite le contexte situé de part et d’autre d’un mot. Une même base préentraînée peut ensuite être adaptée à plusieurs tâches, comme répondre à des questions sur un texte.\n\nObjet exposé · deux phrases à trous où les mots placés après le blanc changent la réponse.",
+    "year": 2018,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-phrases-bert-h30.png",
+        "alt": "deux phrases à trous où les mots placés après le blanc changent la réponse"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Publication",
+        "url": "https://arxiv.org/abs/1810.04805"
+      }
+    ]
+  },
+  {
+    "id": "trou-noir-m87-h32",
+    "title": "Première image de l’ombre d’un trou noir",
+    "text": "L’Event Horizon Telescope combine des radiotélescopes répartis sur la planète pour observer M87*.\n\nObjet exposé · un tirage de M87* entouré d’une carte des radiotélescopes qui ont participé à son observation.",
+    "year": 2019,
+    "status": "historique",
+    "period": "annees-2010",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-trou-noir-m87-h32.png",
+        "alt": "un tirage de M87"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Publication",
+        "url": "https://doi.org/10.3847/2041-8213/ab0ec7"
+      }
+    ]
+  },
+  {
+    "id": "particule-arn-messager-h34",
+    "title": "Autorisations des premiers vaccins à ARN messager contre la COVID-19",
+    "text": "Des années de recherche permettent de transformer rapidement des candidats en vaccins utilisables à grande échelle.\n\nObjet exposé · une maquette agrandie de la particule lipidique qui transporte l’ARN messager dans le vaccin.",
+    "year": 2020,
+    "status": "historique",
+    "period": "annees-2020",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-particule-arn-messager-h34.png",
+        "alt": "une maquette agrandie de la particule lipidique qui transporte l’ARN messager dans le vaccin"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Fondation Nobel",
+        "url": "https://www.nobelprize.org/prizes/medicine/2023/press-release/"
+      }
+    ]
+  },
+  {
+    "id": "helicoptere-ingenuity-h37",
+    "title": "Premier vol motorisé sur Mars",
+    "text": "Ingenuity décolle dans l’atmosphère très ténue de la planète, démontrant qu’un aéronef peut y voler.\n\nObjet exposé · une maquette d’Ingenuity avec ses deux rotors tournant en sens opposés.",
+    "year": 2021,
+    "status": "historique",
+    "period": "annees-2020",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-helicoptere-ingenuity-h37.png",
+        "alt": "une maquette d’Ingenuity avec ses deux rotors tournant en sens opposés"
+      }
+    ],
+    "sources": [
+      {
+        "label": "NASA",
+        "url": "https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/"
+      }
+    ]
+  },
+  {
+    "id": "mobile-dart-h40",
+    "title": "DART dévie Dimorphos",
+    "text": "Une sonde de la NASA percute l’astéroïde et raccourcit sa période orbitale autour de Didymos, démontrant une méthode de défense planétaire.\n\nObjet exposé · un mobile de Didymos et Dimorphos avec deux compteurs pour comparer la durée de l’orbite avant et après l’impact.",
+    "year": 2022,
+    "status": "historique",
+    "period": "annees-2020",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-mobile-dart-h40.png",
+        "alt": "un mobile de Didymos et Dimorphos avec deux compteurs pour comparer la durée de l’orbite avant et après l’impact"
+      }
+    ],
+    "sources": [
+      {
+        "label": "NASA",
+        "url": "https://science.nasa.gov/mission/dart/"
+      }
+    ]
+  },
+  {
+    "id": "capsule-bennu-h42",
+    "title": "Retour d’échantillons de Bennu",
+    "text": "La capsule d’OSIRIS-REx livre aux laboratoires terrestres des matériaux rapportés d’un astéroïde.\n\nObjet exposé · une réplique de la capsule de retour et un agrandissement d’un grain de Bennu.",
+    "year": 2023,
+    "status": "historique",
+    "period": "annees-2020",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-capsule-bennu-h42.png",
+        "alt": "une réplique de la capsule de retour et un agrandissement d’un grain de Bennu"
+      }
+    ],
+    "sources": [
+      {
+        "label": "NASA",
+        "url": "https://science.nasa.gov/mission/osiris-rex/"
+      }
+    ]
+  },
+  {
+    "id": "schema-casgevy-h43",
+    "title": "Première autorisation de Casgevy",
+    "text": "Le Royaume-Uni autorise un traitement utilisant l’édition du génome pour certaines personnes atteintes de drépanocytose ou de bêta-thalassémie.\n\nObjet exposé · un schéma manipulable du parcours des cellules d’un patient, du prélèvement à la réinjection.",
+    "year": 2023,
+    "status": "historique",
+    "period": "annees-2020",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-schema-casgevy-h43.png",
+        "alt": "un schéma manipulable du parcours des cellules d’un patient, du prélèvement à la réinjection"
+      }
+    ],
+    "sources": [
+      {
+        "label": "MHRA",
+        "url": "https://www.gov.uk/government/news/mhra-authorises-world-first-gene-therapy-that-aims-to-cure-sickle-cell-disease-and-transfusion-dependent-beta-thalassemia"
+      }
+    ]
+  },
+  {
+    "id": "station-llama-2-h44",
+    "title": "Publication des poids de Llama 2",
+    "text": "Meta met à disposition, sous sa licence, les paramètres de modèles préentraînés et de variantes adaptées au dialogue. Des équipes peuvent ainsi héberger et étudier une même base.\n\nObjet exposé · une station de démonstration montrant les réponses d’un modèle de base et de sa variante conversationnelle.",
+    "year": 2023,
+    "status": "historique",
+    "period": "annees-2020",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-station-llama-2-h44.png",
+        "alt": "une station de démonstration montrant les réponses d’un modèle de base et de sa variante conversationnelle"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Publication",
+        "url": "https://arxiv.org/abs/2307.09288"
+      }
+    ]
+  },
+  {
+    "id": "carte-cameroun-paludisme-h45",
+    "title": "Le Cameroun introduit le vaccin RTS,S dans son programme national de routine",
+    "text": "Il devient le premier pays à le faire hors des trois pays pilotes.\n\nObjet exposé · une carte des premiers districts camerounais concernés et une reproduction de l’affiche de lancement.",
+    "year": 2024,
+    "status": "historique",
+    "period": "annees-2020",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-carte-cameroun-paludisme-h45.png",
+        "alt": "une carte des premiers districts camerounais concernés et une reproduction de l’affiche de lancement"
+      }
+    ],
+    "sources": [
+      {
+        "label": "OMS Afrique",
+        "url": "https://iris.who.int/handle/10665/381820"
+      }
+    ]
+  },
+  {
+    "id": "telephone-phi-3-h47",
+    "title": "Phi-3 Mini tourne sur un téléphone",
+    "text": "Microsoft présente un modèle de 3,8 milliards de paramètres et montre qu’une version compressée peut s’exécuter localement sur un smartphone.\n\nObjet exposé · un téléphone en mode avion qui résume une courte notice enregistrée sur l’appareil.",
+    "year": 2024,
+    "status": "historique",
+    "period": "annees-2020",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-telephone-phi-3-h47.png",
+        "alt": "un téléphone en mode avion qui résume une courte notice enregistrée sur l’appareil"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Rapport technique",
+        "url": "https://arxiv.org/abs/2404.14219"
+      }
+    ]
+  },
+  {
+    "id": "pupitre-deepseek-r1-h48",
+    "title": "Publication de DeepSeek-R1",
+    "text": "DeepSeek présente un modèle dont l’entraînement par renforcement améliore les résultats sur des tâches de raisonnement, notamment en mathématiques.\n\nObjet exposé · un pupitre de problèmes courts où le visiteur compare les réponses de deux modèles avec un corrigé.",
+    "year": 2025,
+    "status": "historique",
+    "period": "annees-2020",
+    "kind": "meuble",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-pupitre-deepseek-r1-h48.png",
+        "alt": "un pupitre de problèmes courts où le visiteur compare les réponses de deux modèles avec un corrigé"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Rapport technique",
+        "url": "https://arxiv.org/abs/2501.12948"
+      }
+    ]
+  },
+  {
+    "id": "lecteur-notices-f4",
+    "title": "Le lecteur de notices qui montre ses preuves",
+    "text": "Un petit modèle de langage tourne hors ligne sur les bornes des ateliers de réparation. À chaque réponse, il affiche la page du manuel correspondant au modèle exact de l’appareil. Si la notice manque, la borne signale la lacune et appelle un bénévole.\n\nObjet exposé · deux radios presque identiques et la borne qui retrouve la bonne notice.",
+    "year": 2028,
+    "status": "fictif",
+    "period": "annees-2020",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-lecteur-notices-f4.png",
+        "alt": "deux radios presque identiques et la borne qui retrouve la bonne notice"
+      }
+    ]
+  },
+  {
+    "id": "plaque-gare-village-f5",
+    "title": "Le train des villages à la demande",
+    "text": "Une coopérative remet en service des voies secondaires avec de petites rames synchronisées aux trains régionaux.\n\nObjet exposé · la plaque émaillée d’une gare rouverte.",
+    "year": 2030,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-plaque-gare-village-f5.png",
+        "alt": "la plaque émaillée d’une gare rouverte"
+      }
+    ]
+  },
+  {
+    "id": "cahier-indices-f6",
+    "title": "Le cahier qui rend la main",
+    "text": "Un tuteur d’IA aide l’élève à formuler une piste en s’appuyant sur le cours de sa classe. L’enseignant règle le niveau des indices et l’élève peut revoir son propre cheminement.\n\nObjet exposé · un cahier numérique qui propose trois indices successifs pour une même énigme.",
+    "year": 2030,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-cahier-indices-f6.png",
+        "alt": "un cahier numérique qui propose trois indices successifs pour une même énigme"
+      }
+    ]
+  },
+  {
+    "id": "valise-consultation-f7",
+    "title": "La valise de consultation itinérante",
+    "text": "Les soignants de villages isolés emportent des instruments d’examen portables et échangent avec un spécialiste quand le réseau le permet.\n\nObjet exposé · la valise du cabinet mobile.",
+    "year": 2031,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-valise-consultation-f7.png",
+        "alt": "la valise du cabinet mobile"
+      }
+    ]
+  },
+  {
+    "id": "hotel-pollinisateurs-f8",
+    "title": "La chambre d’hôtel pour pollinisateurs suivis",
+    "text": "Des jardiniers comparent pendant plusieurs saisons quels abris et quelles plantations profitent réellement aux espèces locales.\n\nObjet exposé · un tiroir de nichoir et les relevés des bénévoles.",
+    "year": 2031,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-hotel-pollinisateurs-f8.png",
+        "alt": "un tiroir de nichoir et les relevés des bénévoles"
+      }
+    ]
+  },
+  {
+    "id": "tuileau-demontable-f9",
+    "title": "Le tuileau démontable",
+    "text": "Des cloisons assemblées à sec sont récupérées intactes lors des rénovations, puis réemployées dans d’autres bâtiments.\n\nObjet exposé · une brique avec le carnet de ses trois adresses.",
+    "year": 2031,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-tuileau-demontable-f9.png",
+        "alt": "une brique avec le carnet de ses trois adresses"
+      }
+    ]
+  },
+  {
+    "id": "micro-interprete-f11",
+    "title": "L’interprète des langues peu documentées",
+    "text": "Des associations constituent des jeux d’exemples validés par les locuteurs. Un modèle de langage les utilise pour aider à traduire les annonces publiques et signale les passages à relire avant diffusion.\n\nObjet exposé · un micro et deux versions d’une annonce de gare, avant et après relecture.",
+    "year": 2032,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-micro-interprete-f11.png",
+        "alt": "un micro et deux versions d’une annonce de gare, avant et après relecture"
+      }
+    ]
+  },
+  {
+    "id": "filet-brouillard-f13",
+    "title": "La façade qui attrape le brouillard",
+    "text": "Des équipes de montagne installent des filets remplaçables pour recueillir de l’eau destinée aux pépinières locales.\n\nObjet exposé · un fragment du filet et son compteur d’eau.",
+    "year": 2033,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-filet-brouillard-f13.png",
+        "alt": "un fragment du filet et son compteur d’eau"
+      }
+    ]
+  },
+  {
+    "id": "enregistreur-nocturne-f14",
+    "title": "La carte sonore des espèces nocturnes",
+    "text": "Des naturalistes identifient les couloirs utilisés la nuit par les chauves-souris et aident les communes à adapter l’éclairage.\n\nObjet exposé · l’enregistreur du premier pont rendu à l’obscurité.",
+    "year": 2033,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-enregistreur-nocturne-f14.png",
+        "alt": "l’enregistreur du premier pont rendu à l’obscurité"
+      }
+    ]
+  },
+  {
+    "id": "murs-brouillard-sel-f15",
+    "title": "La théorie du brouillard de sel",
+    "text": "Une IA repère, dans des mesures d’humidité couplées à des images microscopiques, un régime de transport de l’eau passé inaperçu dans certains matériaux poreux. Des équipes reproduisent le phénomène et l’utilisent pour concevoir un revêtement qui freine la remontée du sel dans les murs côtiers.\n\nObjet exposé · deux sections de mur confrontées à la même montée d’eau salée.",
+    "year": 2033,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-murs-brouillard-sel-f15.png",
+        "alt": "deux sections de mur confrontées à la même montée d’eau salée"
+      }
+    ]
+  },
+  {
+    "id": "batterie-chaleur-f16",
+    "title": "La batterie de chaleur des immeubles",
+    "text": "Des logements stockent de la chaleur lors des surplus d’électricité renouvelable et l’utilisent pendant la pointe du soir.\n\nObjet exposé · une coupe du réservoir isolé.",
+    "year": 2034,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-batterie-chaleur-f16.png",
+        "alt": "une coupe du réservoir isolé"
+      }
+    ]
+  },
+  {
+    "id": "cour-ecole-orage-f17",
+    "title": "La cour d’école qui absorbe l’orage",
+    "text": "Des sols perméables et des jardins en creux retiennent les fortes pluies et rafraîchissent les jeux l’été.\n\nObjet exposé · une maquette sur laquelle les visiteurs peuvent faire pleuvoir.",
+    "year": 2034,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-cour-ecole-orage-f17.png",
+        "alt": "une maquette sur laquelle les visiteurs peuvent faire pleuvoir"
+      }
+    ]
+  },
+  {
+    "id": "table-decisions-f18",
+    "title": "La table des décisions publiques",
+    "text": "Un modèle de langage relie chaque phrase d’un résumé municipal aux documents qui la justifient et laisse visibles les désaccords exprimés pendant la consultation.\n\nObjet exposé · une table tactile qui permet de retrouver les contributions derrière un projet de place publique.",
+    "year": 2034,
+    "status": "fictif",
+    "period": "annees-2030",
+    "kind": "meuble",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-table-decisions-f18.png",
+        "alt": "une table tactile qui permet de retrouver les contributions derrière un projet de place publique"
+      }
+    ]
+  },
+  {
+    "id": "boite-semences-f19",
+    "title": "La boîte aux semences de quartier",
+    "text": "Des jardiniers sélectionnent et échangent des variétés adaptées aux conditions locales et documentent leur tenue lors des étés difficiles.\n\nObjet exposé · le tiroir de graines accompagné des carnets de récolte.",
+    "year": 2035,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-boite-semences-f19.png",
+        "alt": "le tiroir de graines accompagné des carnets de récolte"
+      }
+    ]
+  },
+  {
+    "id": "microscope-acoustique-f21",
+    "title": "Le microscope acoustique des roches",
+    "text": "Un modèle multimodal apprend à relier la forme d’un signal acoustique à la présence de fissures internes dans des roches dont il n’a jamais vu d’échantillon. Des essais en aveugle confirment qu’il repère des fissures derrière le parement de certains tunnels anciens.\n\nObjet exposé · un bloc opaque sur lequel le visiteur déplace un capteur pour faire apparaître une fissure cachée.",
+    "year": 2035,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-microscope-acoustique-f21.png",
+        "alt": "un bloc opaque sur lequel le visiteur déplace un capteur pour faire apparaître une fissure cachée"
+      }
+    ]
+  },
+  {
+    "id": "borne-marais-f22",
+    "title": "La digue devenue marais",
+    "text": "Après des tempêtes, des communes rendent une partie du littoral aux marées et aménagent des chemins plus en retrait.\n\nObjet exposé · une borne routière retrouvée dans la zone redevenue humide.",
+    "year": 2036,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-borne-marais-f22.png",
+        "alt": "une borne routière retrouvée dans la zone redevenue humide"
+      }
+    ]
+  },
+  {
+    "id": "tableau-cantine-f24",
+    "title": "Le planificateur de repas des cuisines publiques",
+    "text": "Un assistant lit les bons de livraison et les recettes, puis un logiciel de planification propose des menus compatibles avec les arrivages, les allergènes et les équipements disponibles. Les cuisiniers choisissent les substitutions.\n\nObjet exposé · un tableau de cantine qui recalcule le menu après une livraison annulée.",
+    "year": 2036,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-tableau-cantine-f24.png",
+        "alt": "un tableau de cantine qui recalcule le menu après une livraison annulée"
+      }
+    ]
+  },
+  {
+    "id": "ceramique-autoreparante-f25",
+    "title": "La céramique qui referme ses fissures",
+    "text": "Une IA explore des familles de matériaux et découvre une combinaison dont les grains se réorganisent au premier cycle de chauffe après une microfissure. Après des essais répétés, des ateliers l’adoptent pour prolonger la vie de pièces de fours industriels.\n\nObjet exposé · deux tessons fissurés et les images de leur surface après chauffe.",
+    "year": 2036,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-ceramique-autoreparante-f25.png",
+        "alt": "deux tessons fissurés et les images de leur surface après chauffe"
+      }
+    ]
+  },
+  {
+    "id": "poignee-cargo-riviere-f26",
+    "title": "Le freinage des cargos de rivière",
+    "text": "Des barges électriques livrent les villes et récupèrent l’énergie lors des ralentissements, avec des vélos-cargos pour la distribution finale.\n\nObjet exposé · la poignée de commande de la première ligne.",
+    "year": 2037,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-poignee-cargo-riviere-f26.png",
+        "alt": "la poignée de commande de la première ligne"
+      }
+    ]
+  },
+  {
+    "id": "tirages-provenance-f27",
+    "title": "Le carnet de provenance des images",
+    "text": "Les médias attachent à leurs images un historique signé des prises de vue et des retouches déclarées.\n\nObjet exposé · deux tirages dont le visiteur peut comparer les historiques.",
+    "year": 2037,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-tirages-provenance-f27.png",
+        "alt": "deux tirages dont le visiteur peut comparer les historiques"
+      }
+    ]
+  },
+  {
+    "id": "valise-secours-f29",
+    "title": "La valise des consignes de secours",
+    "text": "Une borne autonome reformule les consignes officielles pour les diffuser à l’oral, en texte simple ou en pictogrammes. Elle indique l’heure et l’origine du bulletin pour éviter qu’un ancien message soit pris pour une consigne valide.\n\nObjet exposé · la valise en fonctionnement pendant une coupure de réseau simulée.",
+    "year": 2038,
+    "status": "fictif",
+    "period": "annees-2030",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-valise-secours-f29.png",
+        "alt": "la valise en fonctionnement pendant une coupure de réseau simulée"
+      }
+    ]
+  },
+  {
+    "id": "detecteur-repits-f33",
+    "title": "Le détecteur de répits pour le réseau électrique",
+    "text": "Une IA prévoit les périodes de surplus renouvelable à partir de la météo et de la consommation locale. Les coopératives s’en servent pour programmer les charges flexibles et garder de l’énergie disponible pour les usages prioritaires.\n\nObjet exposé · une maquette où ombres et éclaircies modifient l’heure de démarrage d’une pompe à chaleur.",
+    "year": 2040,
+    "status": "fictif",
+    "period": "annees-2040",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-detecteur-repits-f33.png",
+        "alt": "une maquette où ombres et éclaircies modifient l’heure de démarrage d’une pompe à chaleur"
+      }
+    ]
+  },
+  {
+    "id": "filtre-ions-f34",
+    "title": "Le filtre qui choisit ses ions",
+    "text": "Une IA prédit une structure de membrane qui sépare le lithium d’une saumure tout en laissant passer la plupart des ions concurrents. Un prototype récupère le lithium dans une boucle de recyclage de batteries, ce qui réduit les besoins en matière vierge.\n\nObjet exposé · une coupe transparente du filtre avec deux circuits colorés représentant les flux.",
+    "year": 2040,
+    "status": "fictif",
+    "period": "annees-2040",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-filtre-ions-f34.png",
+        "alt": "une coupe transparente du filtre avec deux circuits colorés représentant les flux"
+      }
+    ]
+  },
+  {
+    "id": "carottes-sols-f35",
+    "title": "La banque publique des sols vivants",
+    "text": "Des fermes, laboratoires et lycées suivent les mêmes parcelles sur plusieurs décennies et partagent leurs résultats de restauration.\n\nObjet exposé · deux carottes de terre du même champ prélevées à vingt ans d’intervalle.",
+    "year": 2041,
+    "status": "fictif",
+    "period": "annees-2040",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-carottes-sols-f35.png",
+        "alt": "deux carottes de terre du même champ prélevées à vingt ans d’intervalle"
+      }
+    ]
+  },
+  {
+    "id": "balise-filets-f36",
+    "title": "Les balises qui retrouvent les filets perdus",
+    "text": "Des pêcheurs équipent leurs filets de balises récupérables et organisent des sorties communes pour les retirer de l’eau.\n\nObjet exposé · une balise revenue au port après une tempête.",
+    "year": 2041,
+    "status": "fictif",
+    "period": "annees-2040",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-balise-filets-f36.png",
+        "alt": "une balise revenue au port après une tempête"
+      }
+    ]
+  },
+  {
+    "id": "reseau-contre-exemple-f38",
+    "title": "La preuve née d’un contre-exemple",
+    "text": "Un modèle de langage associé à un vérificateur de preuves propose un contre-exemple à une règle admise de partage de capacité sur un réseau. Des mathématiciens en tirent une nouvelle borne qui aide certaines coopératives électriques à mieux utiliser leurs batteries partagées.\n\nObjet exposé · une maquette de réseau où le visiteur peut reproduire le contre-exemple puis essayer la règle corrigée.",
+    "year": 2041,
+    "status": "fictif",
+    "period": "annees-2040",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-reseau-contre-exemple-f38.png",
+        "alt": "une maquette de réseau où le visiteur peut reproduire le contre-exemple puis essayer la règle corrigée"
+      }
+    ]
+  },
+  {
+    "id": "poutre-empruntee-f39",
+    "title": "Le chantier des matériaux empruntés",
+    "text": "Les bâtiments documentent leurs pièces réutilisables dès la construction et un dépôt public les remet en circulation après démontage.\n\nObjet exposé · la poutre qui a traversé trois chantiers.",
+    "year": 2042,
+    "status": "fictif",
+    "period": "annees-2040",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-poutre-empruntee-f39.png",
+        "alt": "la poutre qui a traversé trois chantiers"
+      }
+    ]
+  },
+  {
+    "id": "plaques-village-deplace-f41",
+    "title": "L’accueil des villages déplacés",
+    "text": "Après des retraits du littoral, des villages reconstruisent ensemble leurs lieux communs et fournissent aux habitants une continuité scolaire, médicale et administrative.\n\nObjet exposé · les deux plaques de la même place du village.",
+    "year": 2043,
+    "status": "fictif",
+    "period": "annees-2040",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-plaques-village-deplace-f41.png",
+        "alt": "les deux plaques de la même place du village"
+      }
+    ]
+  },
+  {
+    "id": "piece-machine-agricole-f42",
+    "title": "Le parc de machines agricoles réparables",
+    "text": "Des coopératives mettent en commun des outils de désherbage mécanique et forment des réparateurs capables de les entretenir sur place.\n\nObjet exposé · la première pièce adaptée par un atelier local.",
+    "year": 2043,
+    "status": "fictif",
+    "period": "annees-2040",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-piece-machine-agricole-f42.png",
+        "alt": "la première pièce adaptée par un atelier local"
+      }
+    ]
+  },
+  {
+    "id": "plan-pieces-reversibles-f44",
+    "title": "Les maisons aux pièces réversibles",
+    "text": "Des logements s’adaptent au vieillissement, à la colocation ou à l’arrivée d’un proche aidant grâce à des pièces reconfigurables.\n\nObjet exposé · le plan manipulable d’un appartement passé par quatre configurations.",
+    "year": 2044,
+    "status": "fictif",
+    "period": "annees-2040",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-plan-pieces-reversibles-f44.png",
+        "alt": "le plan manipulable d’un appartement passé par quatre configurations"
+      }
+    ]
+  },
+  {
+    "id": "memoire-detachable-f45",
+    "title": "Le modèle de langue à mémoire détachable",
+    "text": "Les personnes qui utilisent une aide à la communication conservent leurs expressions et préférences dans un carnet chiffré qu’elles peuvent transférer d’un appareil à l’autre ou modifier elles-mêmes.\n\nObjet exposé · deux appareils entre lesquels le visiteur transporte un carnet fictif.",
+    "year": 2044,
+    "status": "fictif",
+    "period": "annees-2040",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-memoire-detachable-f45.png",
+        "alt": "deux appareils entre lesquels le visiteur transporte un carnet fictif"
+      }
+    ]
+  },
+  {
+    "id": "jumeau-bassin-f46",
+    "title": "Le jumeau d’un bassin qui propose une expérience",
+    "text": "Une IA compare plusieurs explications possibles aux crues d’un bassin versant et choisit la mesure qui permettrait le mieux de les départager. Un essai en amont révèle le rôle d’un ancien chenal dans la montée des eaux avant que la commune engage des travaux.\n\nObjet exposé · le relief du bassin et les relevés des deux capteurs qui ont départagé les hypothèses.",
+    "year": 2044,
+    "status": "fictif",
+    "period": "annees-2040",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-jumeau-bassin-f46.png",
+        "alt": "le relief du bassin et les relevés des deux capteurs qui ont départagé les hypothèses"
+      }
+    ]
+  },
+  {
+    "id": "vanne-erreurs-utiles-f48",
+    "title": "Les archives des erreurs utiles",
+    "text": "Des équipes publient aussi leurs prototypes ratés, leurs mesures et les corrections qui ont fonctionné, pour que d’autres villes puissent apprendre de leurs essais.\n\nObjet exposé · le prototype fendu d’une vanne et le carnet qui a permis de la refaire.",
+    "year": 2046,
+    "status": "fictif",
+    "period": "annees-2040",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-vanne-erreurs-utiles-f48.png",
+        "alt": "le prototype fendu d’une vanne et le carnet qui a permis de la refaire"
+      }
+    ]
+  },
+  {
+    "id": "tabouret-trois-notices-f49",
+    "title": "Le traducteur de plans d’atelier",
+    "text": "Une IA transforme une même notice de montage en plan tactile, consignes audio ou vidéo sous-titrée. Les associations d’usagers testent et corrigent ces versions avant leur mise en circulation.\n\nObjet exposé · un tabouret à assembler à l’aide de trois formats de la même notice.",
+    "year": 2046,
+    "status": "fictif",
+    "period": "annees-2040",
+    "kind": "meuble",
+    "footprint": [
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "images": [
+      {
+        "src": "/sprites/oeuvre-tabouret-trois-notices-f49.png",
+        "alt": "un tabouret à assembler à l’aide de trois formats de la même notice"
+      }
+    ]
+  }
+]

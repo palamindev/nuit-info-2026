@@ -1,0 +1,2816 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5eddd;
+  color: #2b231b;
+  font: 1.125rem/1.6 system-ui, sans-serif;
+}
+
+nav, main {
+  width: min(100% - 2rem, 42rem);
+  margin: auto;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 2px solid #bba98c;
+}
+
+main {
+  padding: 1rem 0 3rem;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  line-height: 1.2;
+}
+
+a {
+  color: #533318;
+  text-underline-offset: .15em;
+}
+
+:focus-visible {
+  outline: 3px solid #683d1d;
+  outline-offset: 3px;
+}
+
+button {
+  padding: .5em .75em;
+  font: inherit;
+}
+
+.description {
+  white-space: pre-line;
+}
+
+.exhibit-image {
+  margin: 1rem 0;
+}
+
+.exhibit-image img {
+  max-width: 100%;
+  height: auto;
+  image-rendering: auto;
+}
+
+.museum-memory {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 2rem;
+  min-height: 6rem;
+  padding: 1.5rem;
+  background: #d3bc94 url("/sprites/sol-salle.png") repeat;
+  background-size: 32px;
+  image-rendering: pixelated;
+  border: 2px solid #8a6743;
+}
+
+.museum-memory img {
+  width: 64px;
+  height: 64px;
+}
+
+.entry-link, button {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .5em .75em;
+  border: 2px solid #8a6743;
+  background: #fff7e7;
+  color: #2b231b;
+}
+
+.map-scroll {
+  overflow: auto;
+  max-height: 60vh;
+  padding: .5rem;
+  border: 2px solid #bba98c;
+  background: #e5d7bf;
+}
+
+.museum-grid {
+  display: grid;
+  grid-auto-rows: 32px;
+  grid-auto-columns: 32px;
+  width: max-content;
+  margin: auto;
+}
+
+.museum-cell {
+  background-size: 32px;
+  image-rendering: pixelated;
+}
+
+.museum-cell.floor, .museum-cell.occupied {
+  background-image: url("/sprites/sol-salle.png");
+}
+
+.museum-cell.corridor {
+  background-image: url("/sprites/sol-couloir.png");
+}
+
+.museum-cell a, .museum-cell button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  width: 32px;
+  height: 32px;
+}
+
+.museum-cell :focus-visible {
+  position: relative;
+  z-index: 1;
+  outline-offset: -2px;
+}
+
+.museum-cell.occupied {
+  box-shadow: inset 0 0 0 2px #8a6743;
+}
+
+img {
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+
+section {
+  margin-top: 1.5rem;
+}
+
+.placement {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .75rem;
+}
+
+.placement label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  max-width: 100%;
+}
+
+select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.5rem;
+  font: inherit;
+}
+
+.speech {
+  margin: .35rem 0 1rem;
+  padding: .65rem;
+  border-left: 3px solid #8a6743;
+  background: #fff7e7;
+}
+
+/* ------------------------------------------------------------------------
+   Pages de lecture : vitrine de l’œuvre.
+   ------------------------------------------------------------------------ */
+.vitrine {
+  display: inline-grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  background: #d3bc94 url("/sprites/sol-salle.png") repeat;
+  background-size: 32px;
+  border: 3px solid #2b2128;
+  border-radius: 6px;
+  box-shadow: inset 0 -6px 0 rgb(0 0 0 / 12%), 0 4px 0 #6b4129;
+  image-rendering: pixelated;
+}
+
+.vitrine img {
+  width: 96px;
+  height: 96px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+html:not(.js) .js-only, .js .no-js-only {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------------
+   Écran de jeu : la grille occupe toute la page.
+   ------------------------------------------------------------------------ */
+.game-body {
+  height: 100dvh;
+  overflow: hidden;
+  background: #241c22;
+  font: 600 1rem/1.4 "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+}
+
+.game-main {
+  width: auto;
+  padding: 0;
+}
+
+.game {
+  --cell: 64px;
+  --panel: #f3e6c8;
+  --panel-dark: #dcc79c;
+  --ink: #2b2128;
+  --wood: #6b4129;
+  --gold: #d9a336;
+  position: relative;
+  height: 100dvh;
+  color: var(--ink);
+}
+
+.game img {
+  image-rendering: pixelated;
+}
+
+.map-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background:
+    radial-gradient(circle at 50% 40%, rgb(255 230 180 / 10%), transparent 60%),
+    repeating-linear-gradient(45deg, #2b2128 0 12px, #30252c 12px 24px);
+  cursor: grab;
+  scrollbar-width: thin;
+  scrollbar-color: #6b4129 #241c22;
+}
+
+.map-scroll.panning {
+  cursor: grabbing;
+}
+
+.map-scroll:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+}
+
+.museum-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--cell));
+  grid-template-rows: repeat(var(--rows), var(--cell));
+  width: max-content;
+  margin: 0;
+  padding: 60vh 70vw;
+  filter: drop-shadow(0 10px 0 rgb(0 0 0 / 35%));
+}
+
+.cell {
+  position: relative;
+  background-size: var(--cell);
+  image-rendering: pixelated;
+}
+
+.cell img, .work img, .ghost img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cell.floor {
+  background-image: url("/sprites/sol-salle.png");
+}
+
+.cell.corridor {
+  background-image: url("/sprites/sol-couloir.png");
+}
+
+.cell.floor:hover, .cell.corridor:hover {
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 45%);
+}
+
+.cell.locked {
+  margin: 0;
+  opacity: .55;
+  transition: opacity .15s;
+}
+
+.cell.locked.buyable:hover, .cell.locked.buyable:focus-within {
+  opacity: 1;
+  z-index: 2;
+}
+
+.cell.locked button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cell.locked .price {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  display: none;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 6px 1px 3px;
+  transform: translateX(-50%);
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: .8rem;
+  white-space: nowrap;
+}
+
+.cell.locked .price img {
+  width: 16px;
+  height: 16px;
+}
+
+.cell.locked.buyable:hover .price, .cell.locked.buyable:focus-within .price {
+  display: inline-flex;
+}
+
+.work {
+  position: relative;
+  z-index: 3;
+  display: block;
+  border-radius: 4px;
+  transition: transform .12s;
+  cursor: pointer;
+}
+
+.work:hover {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 3px 0 rgb(0 0 0 / 30%)) brightness(1.08);
+}
+
+.work.inaccessible {
+  filter: grayscale(1) opacity(.6);
+}
+
+.work.moving {
+  opacity: .35;
+}
+
+.work.just-placed {
+  animation: pop .45s ease-out;
+}
+
+.ghost {
+  z-index: 5;
+  pointer-events: none;
+  border-radius: 4px;
+  background: rgb(94 158 74 / 45%);
+  box-shadow: 0 0 0 3px #a7d36b;
+  opacity: .9;
+}
+
+.ghost.invalid {
+  background: rgb(201 79 79 / 45%);
+  box-shadow: 0 0 0 3px #c94f4f;
+}
+
+.placing .map-scroll {
+  cursor: crosshair;
+}
+
+.placing .work {
+  pointer-events: none;
+}
+
+.placing .window, .placing .npc-panel, .placing .popover {
+  visibility: hidden;
+}
+
+/* ------------------------------------------------------------------------
+   Panneaux communs : bois et crème.
+   ------------------------------------------------------------------------ */
+.hud-title, .hud-pill, .hud-help, .toolbar, .zoom button, .window, .popover, .toast, .placing-bar, .reveal-card {
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: inset 0 -4px 0 var(--panel-dark), 0 4px 0 var(--wood);
+}
+
+.game button {
+  font: inherit;
+  color: inherit;
+}
+
+.game .primary, .window-actions button, .npc-choices button, .tab, .placing-bar button, .popover button,
+.help-nav button, .help-reset button, .reveal-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .35em .8em;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #fff7e7;
+  box-shadow: 0 3px 0 var(--wood);
+  cursor: pointer;
+}
+
+.game .primary {
+  background: var(--gold);
+}
+
+.game button:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.game button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--wood);
+}
+
+.game button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------------------
+   Barre d’état.
+   ------------------------------------------------------------------------ */
+.hud {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.hud > * {
+  pointer-events: auto;
+}
+
+.hud-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 6px;
+  color: var(--ink);
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.hud-title img {
+  width: 32px;
+  height: 32px;
+}
+
+.hud-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hud-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 42px;
+  padding: 2px 12px 4px 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-pill > img {
+  width: 24px;
+  height: 24px;
+}
+
+.hud-pill strong {
+  font-size: 1.1rem;
+}
+
+.hud-pill small {
+  opacity: .7;
+}
+
+button.hud-pill {
+  cursor: pointer;
+}
+
+.hud-clock .clock-date {
+  display: inline-block;
+  font-size: .85rem;
+}
+
+.hud-clock .clock-date::first-letter {
+  text-transform: uppercase;
+}
+
+.hud-clock strong {
+  min-width: 2.9em;
+}
+
+.hud-pill.gain::after {
+  content: attr(data-gain);
+  position: absolute;
+  right: 6px;
+  top: -6px;
+  color: #3d7d2c;
+  font-weight: 800;
+  animation: rise 1s ease-out forwards;
+}
+
+.stars {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  white-space: nowrap;
+}
+
+.stars img {
+  width: 20px;
+  height: 20px;
+}
+
+.stars-empty {
+  filter: grayscale(1) opacity(.35);
+}
+
+.stars-full {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--fill);
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------------
+   Barre d’outils et zoom.
+   ------------------------------------------------------------------------ */
+.toolbar {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 6px;
+  overflow-x: auto;
+  transform: translateX(-50%);
+}
+
+.tool {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 72px;
+  padding: 6px 8px 4px;
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: .8rem;
+  text-decoration: none;
+}
+
+.tool img {
+  width: 40px;
+  height: 40px;
+  transition: transform .12s;
+}
+
+.tool:hover {
+  background: #fff7e7;
+}
+
+.tool:hover img {
+  transform: translateY(-3px) scale(1.08);
+}
+
+.badge {
+  position: absolute;
+  top: 2px;
+  right: 8px;
+  min-width: 22px;
+  padding: 0 5px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #c94f4f;
+  color: #fff;
+  font-size: .75rem;
+  line-height: 18px;
+  text-align: center;
+}
+
+.zoom {
+  position: absolute;
+  right: 12px;
+  top: 72px;
+  z-index: 10;
+  display: grid;
+  gap: 6px;
+}
+
+.zoom button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0 0 3px;
+  cursor: pointer;
+}
+
+.zoom img {
+  width: 32px;
+  height: 32px;
+  transition: transform .12s;
+}
+
+.zoom button:hover img {
+  transform: scale(1.1);
+}
+
+.zoom [data-zoom="0"]:hover img {
+  transform: rotate(90deg) scale(1.1);
+}
+
+/* ------------------------------------------------------------------------
+   Fenêtres flottantes.
+   ------------------------------------------------------------------------ */
+.window {
+  position: fixed;
+  top: 72px;
+  left: 24px;
+  z-index: 20;
+  display: none;
+  flex-direction: column;
+  width: min(440px, calc(100vw - 16px));
+  max-height: calc(100dvh - 170px);
+  margin: 0;
+  padding: 0;
+  user-select: text;
+  animation: slide .18s ease-out;
+}
+
+.window:target, .window.open {
+  display: flex;
+}
+
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 8px;
+  border-bottom: 3px solid var(--ink);
+  border-radius: 5px 5px 0 0;
+  background: var(--wood);
+  color: #fff7e7;
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+}
+
+.window-bar img {
+  width: 28px;
+  height: 28px;
+}
+
+.window-bar h2 {
+  flex: 1;
+  margin: 0;
+  overflow: hidden;
+  font: 700 1.05rem/1.2 Georgia, serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.window-close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #c94f4f;
+  color: #fff;
+  font-size: 1.3rem;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.window-body {
+  min-height: 0;
+  padding: 14px 18px 16px;
+  overflow: auto;
+  font-weight: 400;
+}
+
+.window-body h2 {
+  margin: 1rem 0 .3rem;
+  font: 700 1rem Georgia, serif;
+}
+
+.window-body ul {
+  padding-left: 1.2rem;
+}
+
+.window-body .vitrine {
+  float: right;
+  margin: 0 0 8px 12px;
+  width: 96px;
+  height: 96px;
+}
+
+.window-body .vitrine img {
+  width: 80px;
+  height: 80px;
+}
+
+.window-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 .6rem;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.empty img {
+  width: 48px;
+  height: 48px;
+}
+
+.hint {
+  margin: .4rem 0;
+  font-size: .85rem;
+  opacity: .75;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tab[aria-pressed="true"] {
+  background: var(--gold);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px;
+  margin: .6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Les onglets masquent les tuiles par l’attribut hidden, qui doit l’emporter sur display. */
+.tile[hidden] {
+  display: none;
+}
+
+.tile-sprite {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 4px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #d3bc94 url("/sprites/sol-salle.png");
+  background-size: 32px;
+  box-shadow: 0 3px 0 var(--wood);
+  cursor: grab;
+  touch-action: none;
+}
+
+.tile-sprite:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--wood);
+}
+
+.tile-sprite img {
+  width: 100%;
+  height: 100%;
+}
+
+.tile[data-status="exposee"] .tile-sprite {
+  border-color: var(--gold);
+  box-shadow: 0 3px 0 #a77c22;
+}
+
+.tile-flag {
+  position: absolute;
+  right: -6px;
+  top: -6px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--gold);
+  font-size: .7rem;
+  line-height: 16px;
+  text-align: center;
+}
+
+.loading {
+  opacity: .6;
+}
+
+/* ------------------------------------------------------------------------
+   Pingu : PNJ et bulles de dialogue.
+   ------------------------------------------------------------------------ */
+.npc {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 15;
+  margin: 0;
+}
+
+.npc-portrait {
+  position: relative;
+  flex: none;
+  width: 88px;
+  height: 88px;
+  padding: 4px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #8fd3ff, #3e7cb1);
+  box-shadow: 0 4px 0 var(--wood);
+  cursor: pointer;
+  animation: idle 2.4s ease-in-out infinite;
+}
+
+.npc-portrait img {
+  width: 100%;
+  height: 100%;
+}
+
+.npc-alert {
+  position: absolute;
+  top: -6px;
+  right: -2px;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--gold);
+  font-weight: 800;
+  line-height: 22px;
+  animation: pop 1s ease-in-out infinite alternate;
+}
+
+.npc-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  display: none;
+  flex-direction: column;
+  width: min(440px, calc(100vw - 24px));
+  max-height: min(440px, calc(100dvh - 230px));
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: inset 0 -4px 0 var(--panel-dark), 0 4px 0 var(--wood);
+  animation: open .18s ease-out;
+}
+
+.npc-panel::after {
+  content: '';
+  position: absolute;
+  right: 34px;
+  bottom: -14px;
+  border: 12px solid transparent;
+  border-top-color: var(--ink);
+  border-bottom: 0;
+}
+
+html:not(.js) .npc-panel, .npc.open .npc-panel {
+  display: flex;
+}
+
+
+.npc-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px 4px 12px;
+  border-bottom: 3px solid var(--ink);
+  border-radius: 5px 5px 0 0;
+  background: #3e7cb1;
+  color: #fff;
+  font: 700 1.05rem Georgia, serif;
+}
+
+.npc-name small {
+  flex: 1;
+  opacity: .8;
+  font: 400 .8rem system-ui, sans-serif;
+}
+
+.npc-log {
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  list-style: none;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.npc .speech {
+  position: relative;
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border: 2px solid var(--ink);
+  border-left: 2px solid var(--ink);
+  border-radius: 10px 10px 10px 2px;
+  background: #fff;
+}
+
+.npc .speech.player {
+  margin-left: 2.5rem;
+  border-radius: 10px 10px 2px 10px;
+  background: #fbefc8;
+  text-align: right;
+}
+
+.npc .speech.final {
+  background: #fbefc8;
+}
+
+.npc .speech .stars img {
+  width: 16px;
+  height: 16px;
+}
+
+.speech-score {
+  display: block;
+  font-size: .9rem;
+}
+
+.speech.typing {
+  animation: type .35s ease-out;
+}
+
+.npc-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 0 12px 12px;
+}
+
+.npc-choices:empty {
+  display: none;
+}
+
+/* ------------------------------------------------------------------------
+   Messages, placement en cours et fenêtre d’achat.
+   ------------------------------------------------------------------------ */
+.placing-bar {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 24px);
+  padding: 6px 8px 8px 10px;
+  transform: translateX(-50%);
+}
+
+.placing-bar[hidden] {
+  display: none;
+}
+
+.placing-bar button {
+  white-space: nowrap;
+}
+
+.placing-bar img {
+  width: 36px;
+  height: 36px;
+}
+
+.toasts {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  justify-items: center;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: grid;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.toast {
+  max-width: min(22rem, calc(100vw - 24px));
+  margin: 0;
+  padding: 2px 10px 4px;
+  border-width: 2px;
+  box-shadow: inset 0 -2px 0 var(--panel-dark), 0 2px 0 var(--wood);
+  font-size: .85rem;
+  line-height: 1.35;
+  text-align: center;
+  animation: open .2s ease-out;
+  transition: opacity .4s, transform .4s;
+}
+
+.toast.success {
+  background: #e3f2d3;
+}
+
+.toast.error {
+  background: #f8d7d2;
+}
+
+.toast.leaving {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.popover {
+  position: fixed;
+  z-index: 50;
+  width: 220px;
+  padding: 8px 12px;
+  animation: open .14s ease-out;
+}
+
+.popover p {
+  margin: .3rem 0;
+}
+
+.price-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.1rem;
+}
+
+.price-line img {
+  width: 24px;
+  height: 24px;
+}
+
+.warning {
+  color: #8e3341;
+}
+
+/* ------------------------------------------------------------------------
+   Bouton d’aide et guide du musée.
+   ------------------------------------------------------------------------ */
+.hud-help {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0 0 3px;
+  cursor: pointer;
+}
+
+.hud-help img {
+  width: 32px;
+  height: 32px;
+  transition: transform .12s;
+}
+
+.hud-help:hover img {
+  transform: rotate(-12deg) scale(1.12);
+}
+
+.window.help {
+  inset: 0;
+  z-index: 70;
+  width: min(560px, calc(100vw - 24px));
+  height: min(600px, calc(100dvh - 48px));
+  max-height: none;
+  margin: auto;
+  box-shadow: inset 0 -4px 0 var(--panel-dark), 0 4px 0 var(--wood), 0 0 0 100vmax rgb(20 14 18 / 55%);
+  animation: open .2s ease-out;
+}
+
+.window.help .window-bar {
+  cursor: default;
+}
+
+.help-body {
+  flex: 1;
+}
+
+.help-page h3 {
+  margin: .2rem 0 .6rem;
+  font: 700 1.3rem Georgia, serif;
+  text-align: center;
+}
+
+.help-page p {
+  margin: 0 0 .7rem;
+  line-height: 1.55;
+}
+
+.help-page p img {
+  width: 24px;
+  height: 24px;
+  vertical-align: -6px;
+}
+
+.js .help-page {
+  animation: type .25s ease-out;
+}
+
+html:not(.js) .help-page + .help-page {
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 2px dashed var(--panel-dark);
+}
+
+.help-art {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto .4rem;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7e7 55%, var(--panel-dark));
+}
+
+.help-art img {
+  width: 64px;
+  height: 64px;
+  animation: idle 2.4s ease-in-out infinite;
+}
+
+.help-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 3px solid var(--ink);
+}
+
+.help-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.game .help-dots button {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  background: #fff7e7;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.game .help-dots button[aria-current="true"] {
+  background: var(--gold);
+  transform: scale(1.25);
+}
+
+.help-reset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 8px 14px 12px;
+  border-top: 2px dashed var(--panel-dark);
+  font-size: .8rem;
+}
+
+.game .help-reset button {
+  padding: .2em .7em;
+  background: #f8d7d2;
+  font-size: .8rem;
+}
+
+.help-reset small {
+  opacity: .7;
+}
+
+/* ------------------------------------------------------------------------
+   Ouverture d’un coffre au centre de l’écran.
+   ------------------------------------------------------------------------ */
+.chest-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  place-items: center;
+  padding: 16px;
+  background: rgb(20 14 18 / 62%);
+  user-select: text;
+}
+
+.chest-reveal:target, .chest-reveal.open {
+  display: grid;
+}
+
+.reveal-card {
+  width: min(420px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 18px 20px 16px;
+  text-align: center;
+  animation: pop .35s ease-out;
+}
+
+.reveal-card h2 {
+  margin: .2rem 0 .2rem;
+  font: 700 1.4rem Georgia, serif;
+}
+
+.reveal-card > p {
+  margin: 0 0 .6rem;
+  font-weight: 400;
+}
+
+.reveal-chest {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 150px;
+}
+
+.reveal-chest img {
+  position: relative;
+  grid-area: 1 / 1;
+  width: 128px;
+  height: 128px;
+}
+
+.reveal-rays {
+  grid-area: 1 / 1;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgb(246 220 122 / 75%) 0 12deg, transparent 12deg 30deg);
+  mask: radial-gradient(circle, #000 30%, transparent 70%);
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity .3s, transform .4s ease-out;
+}
+
+.rarity-rare .reveal-rays {
+  background: repeating-conic-gradient(rgb(143 211 255 / 75%) 0 12deg, transparent 12deg 30deg);
+}
+
+.rarity-legendaire .reveal-rays {
+  background: repeating-conic-gradient(rgb(185 163 227 / 85%) 0 12deg, rgb(246 220 122 / 45%) 12deg 18deg, transparent 18deg 30deg);
+}
+
+.reveal-loot {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 .8rem;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.reveal-loot li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 2px solid var(--panel-dark);
+  border-radius: 8px;
+  background: #fff7e7;
+}
+
+.reveal-loot img {
+  width: 48px;
+  height: 48px;
+}
+
+.reveal-loot span {
+  display: grid;
+}
+
+.reveal-loot small {
+  opacity: .65;
+  font-size: .8rem;
+}
+
+.reveal-loot .coins img {
+  width: 28px;
+  height: 28px;
+}
+
+.reveal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.reveal-actions a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* État ouvert, par défaut sans JavaScript ; le script joue d’abord le coffre fermé qui tremble. */
+.reveal-closed {
+  display: none;
+}
+
+.chest-reveal:target .reveal-rays, .chest-reveal.opened .reveal-rays {
+  opacity: 1;
+  transform: scale(1);
+  animation: spin 9s linear infinite;
+}
+
+.js .chest-reveal.open:not(.opened) .reveal-closed {
+  display: block;
+  animation: shake .16s linear infinite;
+}
+
+.js .chest-reveal.open:not(.opened) .reveal-open,
+.js .chest-reveal.open:not(.opened) h2,
+.js .chest-reveal.open:not(.opened) .reveal-card > p:not(.reveal-actions),
+.js .chest-reveal.open:not(.opened) .reveal-loot,
+.js .chest-reveal.open:not(.opened) .reveal-actions {
+  visibility: hidden;
+}
+
+.chest-reveal.opened .reveal-open {
+  animation: pop .5s ease-out;
+}
+
+.chest-reveal.opened h2, .chest-reveal.opened .reveal-card > p:not(.reveal-actions) {
+  animation: type .3s ease-out .15s backwards;
+}
+
+.chest-reveal.opened .reveal-loot li {
+  animation: open .4s ease-out backwards;
+  animation-delay: calc(.35s + var(--i, 0) * .18s);
+}
+
+.chest-reveal.opened .reveal-actions {
+  animation: type .3s ease-out .5s backwards;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ------------------------------------------------------------------------
+   Animations.
+   ------------------------------------------------------------------------ */
+@keyframes open {
+  from { opacity: 0; transform: translateY(8px) scale(.98); }
+}
+
+@keyframes pop {
+  0% { transform: scale(.6); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+
+@keyframes idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes rise {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-22px); }
+}
+
+@keyframes type {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game *, .game *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hud-title span, .tool span {
+    display: none;
+  }
+
+  .toasts {
+    top: 112px;
+  }
+
+  .tool {
+    min-width: 52px;
+  }
+
+  .npc-portrait {
+    width: 64px;
+    height: 64px;
+  }
+
+  .npc {
+    bottom: 92px;
+  }
+
+  .hud-pill {
+    min-height: 36px;
+    padding: 0 8px 2px 6px;
+  }
+
+  .hud-pill strong {
+    font-size: 1rem;
+  }
+
+  .window {
+    left: 8px;
+    max-height: calc(100dvh - 200px);
+  }
+}
+
+.exhibit-image img[src^="/sprites/"] {
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+}
+
+.listing {
+  padding-left: 0;
+  list-style: none;
+}
+
+.listing li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0;
+}
+
+.listing img {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+@keyframes slide {
+  from { opacity: 0; transform: translateX(-16px); }
+}
+
+/* ------------------------------------------------------------------------
+   Boutique, catalogue des découvertes et menu d’une œuvre.
+   ------------------------------------------------------------------------ */
+.offers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 8px;
+}
+
+.offer {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px;
+  border: 2px solid var(--panel-dark);
+  border-radius: 8px;
+  background: #fff7e7;
+  text-align: center;
+}
+
+.offer.rarity-rare {
+  background: #e6effa;
+}
+
+.offer.rarity-legendaire {
+  background: #fbefc8;
+}
+
+.offer img.big {
+  width: 64px;
+  height: 64px;
+}
+
+.offer small {
+  opacity: .7;
+  font-size: .8rem;
+}
+
+.offer button img {
+  width: 20px;
+  height: 20px;
+}
+
+.progress-line {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 8px;
+}
+
+.progress-line .bar {
+  height: 10px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #fff7e7;
+}
+
+.progress-line .bar span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+
+.collection {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.collection li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.collection li:nth-child(odd) {
+  background: rgb(220 199 156 / 30%);
+}
+
+.collection img {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.collection a {
+  color: var(--ink);
+}
+
+img.silhouette {
+  filter: brightness(0) opacity(.85);
+}
+
+.collection .unknown span {
+  color: #6b6670;
+  letter-spacing: .15em;
+}
+
+.work-menu {
+  width: auto;
+  min-width: 200px;
+  max-width: 280px;
+}
+
+.work-menu-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.work-menu-title img {
+  width: 32px;
+  height: 32px;
+}
+
+/* ------------------------------------------------------------------------
+   Revenus et bonus.
+   ------------------------------------------------------------------------ */
+.hud a.hud-pill {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.bonus-formula {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.bonus-formula > b {
+  align-self: center;
+  font-size: 1.2rem;
+}
+
+.bonus-formula .term {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border: 2px solid var(--panel-dark);
+  border-radius: 6px;
+  background: #fff7e7;
+  text-align: center;
+}
+
+.bonus-formula .term small {
+  font-size: .72rem;
+  opacity: .75;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.bonus-formula .term strong {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 1.05rem;
+}
+
+.bonus-formula .term.total {
+  flex: 1.3;
+  border-color: var(--ink);
+  background: var(--gold);
+}
+
+.bonus-formula img {
+  width: 20px;
+  height: 20px;
+}
+
+.bonus-step {
+  margin: 0 0 12px;
+}
+
+.bonus-step h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font: 700 1rem Georgia, serif;
+}
+
+.bonus-step h3 > b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--wood);
+  color: #fff7e7;
+  font: 700 .8rem system-ui, sans-serif;
+}
+
+.bonus-step h3 > span, .bonus-room h4 span {
+  margin-left: auto;
+  font: 700 .9rem system-ui, sans-serif;
+}
+
+.bonus-step > .hint, .bonus-step > .empty {
+  margin: 0 0 6px 30px;
+}
+
+.bonus-room, .window-body .bonus-step > .bonus-list {
+  margin: 0 0 6px 30px;
+  padding: 8px 10px;
+  border: 2px solid var(--panel-dark);
+  border-radius: 6px;
+  background: #fff7e7;
+}
+
+.bonus-room h4 {
+  display: flex;
+  margin: 0 0 6px;
+  font: 700 .95rem Georgia, serif;
+}
+
+.window-body .bonus-room ul, .window-body .bonus-list {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bonus {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .88rem;
+}
+
+.bonus .factor {
+  flex: none;
+  min-width: 4rem;
+  padding: 1px 6px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+.bonus.up .factor {
+  background: #e3f2d3;
+}
+
+.bonus.down .factor {
+  background: #f8d7d2;
+}
+
+.bonus.hint .factor {
+  border-style: dashed;
+  background: transparent;
+}
+
+.bonus-rules {
+  margin: 4px 0 0;
+  padding: 8px 10px;
+  border-top: 2px dashed var(--panel-dark);
+}
+
+.bonus-rules summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bonus-rules .bonus-list {
+  margin-top: 8px !important;
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}
+
+.rating[hidden] {
+  display: none;
+}
+
+.mirrored {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+.reserve-search {
+  display: grid;
+  gap: .25rem;
+  margin-bottom: .75rem;
+}
+
+.reserve-search input {
+  width: 100%;
+}
+
+/* ------------------------------------------------------------------------
+   Roue de la fortune : disque à secteurs, jante en bois cloutée d’or.
+   ------------------------------------------------------------------------ */
+.wheel-stage {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin: 4px 0 10px;
+}
+
+.wheel {
+  position: relative;
+  width: min(15rem, 100%);
+  aspect-ratio: 1;
+  margin-top: 8px;
+}
+
+.wheel::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 5px 0 var(--wood);
+  content: "";
+}
+
+.wheel::after {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  z-index: -1;
+  width: 46%;
+  height: 22px;
+  border: 3px solid var(--ink);
+  border-radius: 6px 6px 3px 3px;
+  background: var(--wood);
+  box-shadow: inset 0 -4px 0 #4a2c1c;
+  transform: translateX(-50%);
+  content: "";
+}
+
+.wheel-disc {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.wheel-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wheel-rim {
+  fill: var(--wood);
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.wheel-lines path {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.wheel-marks image {
+  image-rendering: pixelated;
+}
+
+.wheel-marks text {
+  fill: #fff7e7;
+  stroke: var(--ink);
+  stroke-width: 3;
+  paint-order: stroke;
+  font: 700 13px Georgia, serif;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.wheel-studs rect {
+  fill: #f6dc7a;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.wheel-hub {
+  fill: var(--gold);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.wheel-hub-shine {
+  fill: #f6dc7a;
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: -12px;
+  left: calc(50% - 14px);
+  z-index: 1;
+  width: 28px;
+  height: 32px;
+  filter: drop-shadow(0 3px 0 var(--wood));
+}
+
+.wheel-pointer path {
+  fill: var(--gold);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.wheel-pointer .shine {
+  fill: #f6dc7a;
+  stroke: none;
+}
+
+.wheel-spin .primary {
+  position: relative;
+  min-width: 11rem;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.wheel-spin img {
+  width: 24px;
+  height: 24px;
+}
+
+.wheel-free {
+  min-width: 22px;
+  padding: 0 5px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #5e9e4a;
+  color: #fff;
+  font-size: .75rem;
+  line-height: 18px;
+}
+
+.wheel-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border: 2px solid var(--ink);
+  border-left-width: 6px;
+  border-radius: 6px;
+  background: #fff7e7;
+}
+
+.wheel-result img {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.wheel-result p {
+  display: grid;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.wheel-result span {
+  font-size: .85rem;
+  opacity: .8;
+}
+
+.wheel-result span:empty {
+  display: none;
+}
+
+.wheel-result.gain {
+  border-left-color: #5e9e4a;
+  background: #eef6e4;
+}
+
+.wheel-result.loss {
+  border-left-color: #c94f4f;
+  background: #f8e4df;
+}
+
+.wheel-result.waiting {
+  visibility: hidden;
+}
+
+.wheel-result.reveal {
+  animation: open .25s ease-out;
+}
+
+.wheel-choice {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border: 2px dashed var(--wood);
+  border-radius: 6px;
+}
+
+.wheel-choice label {
+  display: grid;
+  gap: 4px;
+  font-size: .9rem;
+}
+
+.wheel-choice .primary {
+  justify-self: start;
+}
+
+.wheel-odds summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.wheel-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: 4px 10px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .85rem;
+}
+
+.wheel-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.2;
+}
+
+.wheel-legend i {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+}
+
+.wheel-legend img {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.wheel-legend span {
+  flex: 1;
+}
+
+.wheel-legend .loss span {
+  color: #8e3341;
+}
+
+.wheel-legend small {
+  font-variant-numeric: tabular-nums;
+  opacity: .75;
+}
+
+/* ------------------------------------------------------------------------
+   Casino : enseigne, tables de jeu et retour au menu.
+   ------------------------------------------------------------------------ */
+[data-window="casino"] {
+  width: min(560px, calc(100vw - 24px));
+}
+
+[data-window="casino"] .window-body, [data-window="blackjack"] .window-body {
+  background:
+    radial-gradient(circle at 50% 0, rgb(255 255 255 / 35%), transparent 60%),
+    var(--panel);
+}
+
+.casino-sign {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  margin: 0 auto .6rem;
+  padding: .45rem 1.4rem .5rem;
+  width: max-content;
+  max-width: 100%;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #4b3670;
+  box-shadow: 0 4px 0 #2b2128, inset 0 0 0 3px #7a5ca8;
+  color: #f6dc7a;
+  text-align: center;
+}
+
+/* Ampoules de l’enseigne, allumées en alternance. */
+.casino-sign::before, .casino-sign::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 6px;
+  background: radial-gradient(circle, #f6dc7a 0 2px, transparent 2.5px) 0 0 / 12px 12px;
+  mask: linear-gradient(#000 0 0) top / 100% 5px no-repeat, linear-gradient(#000 0 0) bottom / 100% 5px no-repeat;
+  animation: lights 1s steps(1) infinite;
+  pointer-events: none;
+}
+
+.casino-sign::after {
+  background-position: 6px 0;
+  animation-delay: .5s;
+}
+
+.casino-sign span {
+  font: 700 1.9rem/1 Georgia, serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px rgb(246 220 122 / 75%), 2px 2px 0 #8e3341;
+}
+
+.casino-sign small {
+  color: #e8dcff;
+  font-size: .75rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.casino-intro {
+  margin: 0 0 .8rem;
+  font-size: .9rem;
+  text-align: center;
+  opacity: .8;
+}
+
+.casino-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.casino-game {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  justify-items: center;
+  gap: 4px;
+  padding: 12px 12px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: repeating-linear-gradient(45deg, #2f7a52 0 6px, #2c7350 6px 12px);
+  box-shadow: inset 0 0 0 3px #6b4129, inset 0 0 0 5px #d9a336, 0 4px 0 var(--wood);
+  color: #fff4d8;
+  text-align: center;
+}
+
+.casino-roue {
+  background: repeating-linear-gradient(45deg, #8e3341 0 6px, #86303d 6px 12px);
+}
+
+.casino-art {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7e7 55%, #dcc79c);
+}
+
+.casino-art img {
+  width: 64px;
+  height: 64px;
+  transition: transform .2s;
+}
+
+.casino-game:hover .casino-art img {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.casino-roue:hover .casino-art img {
+  transform: rotate(180deg);
+  transition-duration: .6s;
+}
+
+.casino-game h3 {
+  margin: .2rem 0 0;
+  font: 700 1.2rem Georgia, serif;
+  text-shadow: 2px 2px 0 rgb(0 0 0 / 35%);
+}
+
+.casino-game p {
+  margin: 0;
+  font-size: .85rem;
+  line-height: 1.35;
+}
+
+.casino-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: rgb(0 0 0 / 30%);
+  font-weight: 700;
+}
+
+.casino-price img {
+  width: 18px;
+  height: 18px;
+}
+
+.casino-play {
+  margin-top: 4px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.casino-odds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 100%;
+}
+
+.casino-odds .stake {
+  text-align: center;
+}
+
+.casino-odds strong {
+  font-size: 1.2rem;
+}
+
+.casino-stakes {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+}
+
+.casino-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 2px 10px 2px 4px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #fff7e7;
+  box-shadow: 0 2px 0 var(--wood);
+  color: var(--ink);
+  font-size: .85rem;
+  text-decoration: none;
+}
+
+.casino-back::before {
+  content: "◂";
+}
+
+.casino-back img {
+  width: 22px;
+  height: 22px;
+}
+
+/* ------------------------------------------------------------------------
+   Blackjack : plaques de mise, tapis et cartes en pixel art.
+   ------------------------------------------------------------------------ */
+[data-window="blackjack"] {
+  width: min(700px, calc(100vw - 24px));
+}
+
+[data-region="window-blackjack"] {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 12px;
+}
+
+[data-region="window-blackjack"] > .casino-back,
+[data-region="window-blackjack"] > .blackjack-rules {
+  grid-column: 1 / -1;
+}
+
+.stake {
+  display: grid;
+  gap: 2px;
+  padding: 5px 10px 6px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  color: var(--ink);
+  text-align: left;
+}
+
+.stake.win {
+  background: #e3f2d3;
+  box-shadow: inset 4px 0 0 #5e9e4a;
+}
+
+.stake.loss {
+  background: #f8d7d2;
+  box-shadow: inset 4px 0 0 #c94f4f;
+}
+
+.stake small {
+  font-size: .7rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  opacity: .7;
+}
+
+.stake span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.2;
+}
+
+.stake img {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.blackjack-stakes {
+  display: grid;
+  gap: 8px;
+}
+
+.blackjack-reroll {
+  display: flex;
+  margin: 0;
+}
+
+.stakes-note {
+  grid-column: 1 / -1;
+  margin: 0 0 -2px;
+  font-size: .75rem;
+  letter-spacing: .06em;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: .7;
+}
+
+.game .blackjack-reroll button {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  padding: 2px 10px;
+  border-radius: 8px;
+  line-height: 1.15;
+}
+
+.blackjack-stakes.changed .stake {
+  animation: flip-in .45s ease-out backwards;
+}
+
+.blackjack-stakes.changed .stake.loss {
+  animation-delay: .1s;
+}
+
+.blackjack-table {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 50% 50% 16px 16px / 70px 70px 16px 16px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgb(255 255 255 / 12%), transparent 70%),
+    repeating-linear-gradient(45deg, #2f7a52 0 4px, #2c7350 4px 8px);
+  box-shadow: inset 0 0 0 5px #6b4129, inset 0 0 0 7px #d9a336, inset 0 0 24px 10px rgb(0 0 0 / 25%), 0 4px 0 var(--wood);
+  color: #fff4d8;
+}
+
+.blackjack-hand {
+  display: grid;
+  justify-items: center;
+}
+
+.blackjack-hand h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 2px;
+  font: 700 .85rem/1.2 "Trebuchet MS", system-ui, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0 rgb(0 0 0 / 45%);
+}
+
+.hand-score {
+  min-width: 2.2em;
+  padding: 1px 7px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #fff7e7;
+  color: var(--ink);
+  font-size: .9rem;
+  letter-spacing: 0;
+  text-align: center;
+  text-shadow: none;
+}
+
+.hand-score.blackjack {
+  background: var(--gold);
+}
+
+.hand-score.bust {
+  background: #c94f4f;
+  color: #fff;
+}
+
+.window-body .playing-cards {
+  display: flex;
+  justify-content: center;
+  min-height: 76px;
+  margin: 2px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.playing-card {
+  position: relative;
+  width: 54px;
+  height: 76px;
+  filter: drop-shadow(2px 3px 0 rgb(0 0 0 / 35%));
+}
+
+.playing-card + .playing-card {
+  margin-left: -22px;
+}
+
+.playing-card img {
+  width: 54px;
+  height: 76px;
+}
+
+.playing-cards:hover .playing-card + .playing-card {
+  margin-left: -14px;
+}
+
+.playing-card, .playing-cards:hover .playing-card + .playing-card {
+  transition: margin .15s;
+}
+
+/* Distribution animée : le script marque les nouvelles cartes et la carte retournée du croupier. */
+.playing-card.dealt {
+  animation: deal .35s ease-out backwards;
+  animation-delay: var(--delay, 0s);
+}
+
+.playing-card.flipped {
+  animation: flip-in .35s ease-out backwards;
+  animation-delay: var(--delay, 0s);
+}
+
+.table-rule {
+  margin: 2px auto;
+  padding: 1px 14px;
+  border-top: 2px solid rgb(246 220 122 / 45%);
+  border-bottom: 2px solid rgb(246 220 122 / 45%);
+  color: #f6dc7a;
+  font: italic 700 .75rem Georgia, serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .85;
+}
+
+.table-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 18px 0 6px;
+  text-align: center;
+}
+
+.table-empty p {
+  margin: 0;
+  font-size: .9rem;
+}
+
+.deck {
+  position: relative;
+  width: 60px;
+  height: 92px;
+}
+
+.deck img {
+  position: absolute;
+  left: 0;
+  width: 60px;
+  height: 84px;
+  filter: drop-shadow(1px 2px 0 rgb(0 0 0 / 35%));
+}
+
+.deck img:nth-child(1) { top: 8px; }
+.deck img:nth-child(2) { top: 4px; }
+.deck img:nth-child(3) { top: 0; animation: idle 2.4s ease-in-out infinite; }
+
+/* Bandeau du résultat posé sur le tapis, entre les deux mains. */
+.blackjack-result {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  height: fit-content;
+  margin: auto;
+  padding: 8px 18px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: 0 4px 0 var(--wood);
+  color: var(--ink);
+  text-align: center;
+  animation: pop .4s ease-out backwards;
+  animation-delay: var(--result-delay, 0s);
+}
+
+.blackjack-result strong {
+  font: 700 1.4rem Georgia, serif;
+}
+
+.blackjack-result.win strong {
+  color: #3f7a32;
+}
+
+.blackjack-result.loss strong {
+  color: #8e3341;
+}
+
+.blackjack-result > span:not(.result-effect) {
+  font-size: .85rem;
+  opacity: .75;
+}
+
+.result-effect {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: #e3f2d3;
+}
+
+.result-effect.loss {
+  background: #f8d7d2;
+}
+
+.result-effect.none {
+  background: #ece7e4;
+}
+
+.result-effect img {
+  width: 22px;
+  height: 22px;
+}
+
+.blackjack-result .primary {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.blackjack-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px 0 0;
+}
+
+.game .blackjack-actions button, .game .blackjack-reroll button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: .35em 1em .35em .45em;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #fff7e7;
+  box-shadow: 0 3px 0 var(--wood);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.game .blackjack-actions .primary {
+  background: var(--gold);
+}
+
+.game .blackjack-reroll button span {
+  font-size: .8rem;
+}
+
+.blackjack-reroll img {
+  width: 18px;
+  height: 18px;
+}
+
+/* Marque de jeton sur les boutons de la table. */
+.chip-mark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px dashed #fff7e7;
+  border-radius: 50%;
+  background: #c94f4f;
+  box-shadow: 0 0 0 2px var(--ink);
+  color: #fff7e7;
+  font-style: normal;
+  font-size: .85rem;
+  line-height: 1;
+}
+
+.secondary .chip-mark {
+  background: #3e7cb1;
+}
+
+.blackjack-rules {
+  margin-top: 10px;
+  font-size: .85rem;
+}
+
+.blackjack-rules p {
+  margin: .4rem 0 0;
+}
+
+@keyframes deal {
+  from { opacity: 0; transform: translate(60px, -90px) rotate(18deg) scale(.8); }
+  70% { opacity: 1; }
+}
+
+@keyframes flip-in {
+  from { transform: perspective(300px) rotateY(90deg); }
+}
+
+@keyframes lights {
+  50% { opacity: .25; }
+}
+
+/* Une fois la main jouée, le tapis s’assombrit sous le bandeau. */
+.blackjack-table:has(.blackjack-result) .blackjack-hand, .blackjack-table:has(.blackjack-result) .table-rule {
+  opacity: .55;
+  transition: opacity .3s var(--result-delay, 0s);
+}
+
+@media (max-width: 520px) {
+  [data-region="window-blackjack"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .blackjack-stakes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .blackjack-reroll {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+
+  .game .blackjack-reroll button {
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .playing-card, .playing-card img {
+    width: 48px;
+    height: 67px;
+  }
+
+  .window-body .playing-cards {
+    min-height: 67px;
+  }
+
+  .playing-card + .playing-card {
+    margin-left: -20px;
+  }
+}
+
+/* ------------------------------------------------------------------------
+   Mini-jeu de Pingu : Pingu en colère et éléments cassés en balises HTML.
+   ------------------------------------------------------------------------ */
+.npc.away .npc-portrait {
+  visibility: hidden;
+}
+
+.pingu-raider {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 0 rgb(0 0 0 / 35%));
+}
+
+.game .pingu-raider:hover:not(:disabled) {
+  transform: none;
+}
+
+.pingu-raider img {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 3px #c63c2f) drop-shadow(0 0 6px #c63c2f) saturate(1.4);
+  animation: stomp .28s steps(2) infinite;
+}
+
+.pingu-raider.facing-left img {
+  scale: -1 1;
+}
+
+.pingu-raider:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.pingu-anger {
+  position: absolute;
+  top: -10px;
+  right: -6px;
+  padding: 0 5px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #c63c2f;
+  color: #fff;
+  font: 800 .9rem system-ui, sans-serif;
+  animation: pop .5s ease-in-out infinite alternate;
+}
+
+.pingu-timer {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: -10px;
+  height: 7px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: #fbefc8;
+  opacity: 0;
+}
+
+.pingu-raider.hitting .pingu-timer {
+  opacity: 1;
+  background: linear-gradient(#c63c2f, #c63c2f) left / 100% 100% no-repeat, #fbefc8;
+  animation: countdown var(--strike, 4s) linear forwards;
+}
+
+.pingu-raider.hitting img {
+  animation: hammer .22s ease-in-out infinite alternate;
+}
+
+.pingu-raider.calmed img, .pingu-raider.leaving img {
+  filter: none;
+  animation: stomp .5s steps(2) infinite;
+}
+
+.pingu-raider.calmed .pingu-anger, .pingu-raider.leaving .pingu-anger {
+  display: none;
+}
+
+/* Un élément cassé ne montre plus que sa vraie balise, avec ses classes. */
+[data-pingu-broken] {
+  display: grid !important;
+  place-items: center;
+  overflow: hidden;
+  outline: 2px dashed #c63c2f;
+  outline-offset: -2px;
+  background: #1e1a1d !important;
+  color: #7dff9a !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+[data-pingu-broken] > * {
+  display: none !important;
+}
+
+[data-pingu-broken]::before {
+  content: attr(data-pingu-tag);
+  padding: 2px 4px;
+  font: 700 .72rem/1.15 ui-monospace, Consolas, monospace;
+  text-align: center;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.hud-pill[data-pingu-broken], .zoom[data-pingu-broken] {
+  min-width: 9rem;
+  border-radius: 6px;
+}
+
+.zoom[data-pingu-broken] {
+  width: 9rem;
+  min-height: 150px;
+}
+
+.pingu-cracking {
+  animation: rattle .2s linear infinite;
+  outline-style: solid !important;
+}
+
+.pingu-debris {
+  z-index: 3;
+}
+
+@keyframes stomp {
+  50% { translate: 0 -4px; }
+}
+
+@keyframes hammer {
+  from { rotate: -12deg; }
+  to { rotate: 14deg; }
+}
+
+@keyframes countdown {
+  from { background-size: 100% 100%, auto; }
+  to { background-size: 0% 100%, auto; }
+}
+
+@keyframes rattle {
+  25% { translate: -2px 1px; }
+  75% { translate: 2px -1px; }
+}
