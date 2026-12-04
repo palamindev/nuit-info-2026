@@ -20,29 +20,30 @@ function walk(start, available) {
   return cells;
 }
 
+// Cette recherche tourne à chaque lecture de la partie, donc à chaque actualisation de l’écran.
+// Les tests de voisinage ne construisent que la clé de la case, sans objet intermédiaire :
+// les cases ne sont créées que pour les couloirs trouvés.
 function findCorridors(tiles) {
   const corridors = [];
-  for (const axis of ['x', 'y']) {
-    const across = axis === 'x' ? 'y' : 'x';
-    const offset = (cell, along, side) => ({
-      [axis]: cell[axis] + along,
-      [across]: cell[across] + side
-    });
-    const has = (cell, along, side) => tiles.has(key(offset(cell, along, side)));
-    const narrow = cell => has(cell, 0, 0) && has(cell, 0, 1) &&
-      !has(cell, 0, -1) && !has(cell, 0, 2);
+  for (const horizontal of [true, false]) {
+    const at = (cell, along, side) => horizontal
+      ? { x: cell.x + along, y: cell.y + side } : { x: cell.x + side, y: cell.y + along };
+    const has = (cell, along, side) => tiles.has(horizontal
+      ? `${cell.x + along},${cell.y + side}` : `${cell.x + side},${cell.y + along}`);
+    const narrow = (cell, along) => has(cell, along, 0) && has(cell, along, 1) &&
+      !has(cell, along, -1) && !has(cell, along, 2);
 
     for (const start of tiles.values()) {
-      if (!narrow(start) || narrow(offset(start, -1, 0))) continue;
+      if (!narrow(start, 0) || narrow(start, -1)) continue;
       if (!has(start, -1, 0) || !has(start, -1, 1)) continue;
       const cells = [];
-      let end = start;
-      while (narrow(end)) {
-        cells.push(end, offset(end, 0, 1));
-        end = offset(end, 1, 0);
+      let along = 0;
+      while (narrow(start, along)) {
+        cells.push(at(start, along, 0), at(start, along, 1));
+        along++;
       }
-      if (has(end, 0, 0) && has(end, 0, 1)) {
-        corridors.push({ cells, ends: [offset(start, -1, 0), end] });
+      if (has(start, along, 0) && has(start, along, 1)) {
+        corridors.push({ cells, ends: [at(start, -1, 0), at(start, along, 0)] });
       }
     }
   }

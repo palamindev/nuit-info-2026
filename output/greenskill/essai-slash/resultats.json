@@ -1,0 +1,434 @@
+[
+  {
+    "scenario": "economie-view.mjs",
+    "salles": 1,
+    "serie": 1,
+    "version": "avant",
+    "empreinte": "1ea7ed613367d816",
+    "wallMs": 15.284799999999962,
+    "wallIqr": 2.2172999999999945,
+    "cpuMs": 16,
+    "heapKiB": 1364.1875,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "economie-view.mjs",
+    "salles": 1,
+    "serie": 1,
+    "version": "après",
+    "empreinte": "1ea7ed613367d816",
+    "wallMs": 8.147999999999996,
+    "wallIqr": 0.776050000000005,
+    "cpuMs": 0,
+    "heapKiB": 692.640625,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "economie-view.mjs",
+    "salles": 1,
+    "serie": 2,
+    "version": "avant",
+    "empreinte": "1ea7ed613367d816",
+    "wallMs": 15.0531,
+    "wallIqr": 2.7108000000000345,
+    "cpuMs": 16,
+    "heapKiB": 1348.109375,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "economie-view.mjs",
+    "salles": 1,
+    "serie": 2,
+    "version": "après",
+    "empreinte": "1ea7ed613367d816",
+    "wallMs": 8.305199999999985,
+    "wallIqr": 0.9854500000000002,
+    "cpuMs": 15,
+    "heapKiB": 656.7734375,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "economie-view.mjs",
+    "salles": 1,
+    "serie": 3,
+    "version": "avant",
+    "empreinte": "1ea7ed613367d816",
+    "wallMs": 15.370900000000006,
+    "wallIqr": 2.462450000000004,
+    "cpuMs": 16,
+    "heapKiB": 1300.4140625,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "economie-view.mjs",
+    "salles": 1,
+    "serie": 3,
+    "version": "après",
+    "empreinte": "1ea7ed613367d816",
+    "wallMs": 8.421400000000006,
+    "wallIqr": 0.5981499999999897,
+    "cpuMs": 0,
+    "heapKiB": 684.125,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "economie-view.mjs",
+    "salles": 3,
+    "serie": 1,
+    "version": "avant",
+    "empreinte": "4e11613bcfe2ba38",
+    "wallMs": 25.340899999999976,
+    "wallIqr": 2.0018500000000046,
+    "cpuMs": 46,
+    "heapKiB": 3867.2578125,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "economie-view.mjs",
+    "salles": 3,
+    "serie": 1,
+    "version": "après",
+    "empreinte": "4e11613bcfe2ba38",
+    "wallMs": 14.945199999999986,
+    "wallIqr": 1.510200000000026,
+    "cpuMs": 16,
+    "heapKiB": 753.5390625,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "economie-view.mjs",
+    "salles": 3,
+    "serie": 2,
+    "version": "avant",
+    "empreinte": "4e11613bcfe2ba38",
+    "wallMs": 25.61949999999996,
+    "wallIqr": 1.4692000000000291,
+    "cpuMs": 46,
+    "heapKiB": 3774.5703125,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "economie-view.mjs",
+    "salles": 3,
+    "serie": 2,
+    "version": "après",
+    "empreinte": "4e11613bcfe2ba38",
+    "wallMs": 15.324899999999985,
+    "wallIqr": 1.736200000000025,
+    "cpuMs": 16,
+    "heapKiB": 718.7578125,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "economie-view.mjs",
+    "salles": 3,
+    "serie": 3,
+    "version": "avant",
+    "empreinte": "4e11613bcfe2ba38",
+    "wallMs": 26.114900000000006,
+    "wallIqr": 1.8382500000000164,
+    "cpuMs": 47,
+    "heapKiB": 3644.4296875,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "economie-view.mjs",
+    "salles": 3,
+    "serie": 3,
+    "version": "après",
+    "empreinte": "4e11613bcfe2ba38",
+    "wallMs": 15.222000000000008,
+    "wallIqr": 1.2126999999999413,
+    "cpuMs": 31,
+    "heapKiB": 602.8984375,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "sondage.mjs",
+    "salles": 1,
+    "serie": 1,
+    "version": "avant",
+    "empreinte": "a4ae7ddaa4f1043e",
+    "wallMs": 20.34469999999999,
+    "wallIqr": 2.119400000000013,
+    "cpuMs": 16,
+    "heapKiB": 1978.765625,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "sondage.mjs",
+    "salles": 1,
+    "serie": 1,
+    "version": "après",
+    "empreinte": "a4ae7ddaa4f1043e",
+    "wallMs": 16.163900000000012,
+    "wallIqr": 2.386899999999983,
+    "cpuMs": 16,
+    "heapKiB": 551.0703125,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "sondage.mjs",
+    "salles": 1,
+    "serie": 2,
+    "version": "avant",
+    "empreinte": "a4ae7ddaa4f1043e",
+    "wallMs": 20.165899999999965,
+    "wallIqr": 1.7997499999999889,
+    "cpuMs": 16,
+    "heapKiB": 1853.3515625,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "sondage.mjs",
+    "salles": 1,
+    "serie": 2,
+    "version": "après",
+    "empreinte": "a4ae7ddaa4f1043e",
+    "wallMs": 16.09110000000001,
+    "wallIqr": 2.2156499999999966,
+    "cpuMs": 16,
+    "heapKiB": 619.375,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "sondage.mjs",
+    "salles": 1,
+    "serie": 3,
+    "version": "avant",
+    "empreinte": "a4ae7ddaa4f1043e",
+    "wallMs": 19.091800000000035,
+    "wallIqr": 2.2490499999999827,
+    "cpuMs": 16,
+    "heapKiB": 1910.0859375,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "sondage.mjs",
+    "salles": 1,
+    "serie": 3,
+    "version": "après",
+    "empreinte": "a4ae7ddaa4f1043e",
+    "wallMs": 16.702399999999983,
+    "wallIqr": 2.3283500000000004,
+    "cpuMs": 16,
+    "heapKiB": 492.4765625,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "sondage.mjs",
+    "salles": 3,
+    "serie": 1,
+    "version": "avant",
+    "empreinte": "ce5a99c894f078de",
+    "wallMs": 56.62069999999994,
+    "wallIqr": 6.34709999999987,
+    "cpuMs": 63,
+    "heapKiB": 4738.203125,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "sondage.mjs",
+    "salles": 3,
+    "serie": 1,
+    "version": "après",
+    "empreinte": "ce5a99c894f078de",
+    "wallMs": 49.94380000000001,
+    "wallIqr": 4.010349999999988,
+    "cpuMs": 47,
+    "heapKiB": 1470.96875,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "sondage.mjs",
+    "salles": 3,
+    "serie": 2,
+    "version": "avant",
+    "empreinte": "ce5a99c894f078de",
+    "wallMs": 56.8146999999999,
+    "wallIqr": 9.627599999999973,
+    "cpuMs": 63,
+    "heapKiB": 4903.78125,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "sondage.mjs",
+    "salles": 3,
+    "serie": 2,
+    "version": "après",
+    "empreinte": "ce5a99c894f078de",
+    "wallMs": 58.915700000000015,
+    "wallIqr": 5.167250000000081,
+    "cpuMs": 78,
+    "heapKiB": 1181.0625,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "sondage.mjs",
+    "salles": 3,
+    "serie": 3,
+    "version": "avant",
+    "empreinte": "ce5a99c894f078de",
+    "wallMs": 66.31910000000005,
+    "wallIqr": 15.24305000000004,
+    "cpuMs": 78,
+    "heapKiB": 4768.9375,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  },
+  {
+    "scenario": "sondage.mjs",
+    "salles": 3,
+    "serie": 3,
+    "version": "après",
+    "empreinte": "ce5a99c894f078de",
+    "wallMs": 56.89859999999999,
+    "wallIqr": 7.938300000000027,
+    "cpuMs": 62,
+    "heapKiB": 2058.3046875,
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "runs": 15,
+      "warmup": 3
+    }
+  }
+]
