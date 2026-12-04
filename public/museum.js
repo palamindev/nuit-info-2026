@@ -62,7 +62,9 @@ function applyRegions(doc) {
     // Un volet déplié (règles des bonus, chances de la roue) le reste après l’actualisation.
     const folds = $$('details', fresh);
     $$('details', current).forEach((fold, index) => { if (folds[index]) folds[index].open = fold.open; });
+    const starsHadFocus = name === 'hud' && document.activeElement?.matches('[data-stars]');
     current.replaceWith(fresh);
+    if (starsHadFocus) $('[data-stars]', fresh)?.focus({ preventScroll: true });
   }
   refreshFilters();
 }
@@ -104,6 +106,7 @@ function closeMenus(except) {
   $$('.window.open').forEach(other => { if (other !== except) closeWindow(other); });
   chat?.npc.classList.remove('open');
   closePopover();
+  closeReveal();
 }
 
 function openWindow(win) {
@@ -119,9 +122,17 @@ function clampWindow(win) {
   if (top > limit) win.style.top = `${Math.max(64, limit)}px`;
 }
 
-function closeWindow(win) {
+const casinoWindows = ['casino', 'roue', 'blackjack'];
+
+function closeWindow(win, restoreFocus = false) {
+  const wasOpen = win.classList.contains('open');
   win.classList.remove('open');
   if (win.hasAttribute('data-remote-window')) win.remove();
+  if (wasOpen && restoreFocus && casinoWindows.includes(win.dataset.window)) {
+    $('.toolbar [data-open="casino"]')?.focus({ preventScroll: true });
+  }
+  // À la fermeture du guide, une ouverture en attente (la première invention) prend le relais.
+  if (wasOpen && win.dataset.window === 'aide') setTimeout(playReveal, 150);
 }
 
 function remoteWindow(url, key = url) {
@@ -441,12 +452,74 @@ function placePopover(pop, anchor) {
 async function buyChest(form) {
   const price = Number(form.dataset.price);
   if (balance() < price) return toast(`Il vous faut ${price} pièces pour ce coffre.`, 'error');
-  if (await send(form.action, new FormData(form))) {
-    const tool = $('[data-open="coffres"]');
-    tool?.classList.remove('bump');
-    void tool?.offsetWidth;
-    tool?.classList.add('bump');
-  }
+  const button = $('button', form);
+  button.disabled = true;
+  const done = await send(form.action, new FormData(form));
+  button.disabled = false;
+  if (done) playReveal();
+}
+
+// ---------------------------------------------------------------------------
+// Ouverture d’un coffre au centre de l’écran : le coffre tremble, s’ouvre, puis les œuvres apparaissent.
+// Chaque ouverture porte un identifiant : elle n’est jouée qu’une fois, même après un rechargement.
+// ---------------------------------------------------------------------------
+const revealKey = 'roberto-ouverture';
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function playReveal() {
+  const box = $('[data-region="opening"]');
+  const id = box?.dataset.opening;
+  if (!id || localStorage.getItem(revealKey) === id || $('[data-window="aide"].open')) return;
+  localStorage.setItem(revealKey, id);
+  stopPlacing();
+  closeMenus();
+  box.classList.remove('opened');
+  box.classList.add('open');
+  $('[data-reveal-close]', box)?.focus({ preventScroll: true });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ($('.reveal-closed', box) && !reduce) await wait(1000);
+  box.classList.add('opened');
+}
+
+function closeReveal() {
+  $('.chest-reveal.open')?.classList.remove('open', 'opened');
+}
+
+// ---------------------------------------------------------------------------
+// Guide du musée : l’histoire puis une page par fonctionnalité.
+// ---------------------------------------------------------------------------
+const guideKey = 'roberto-guide';
+let helpIndex = 0;
+
+function showHelpPage(index) {
+  const win = $('[data-window="aide"]');
+  const pages = $$('[data-help-page]', win);
+  helpIndex = Math.max(0, Math.min(pages.length - 1, index));
+  pages.forEach((page, position) => { page.hidden = position !== helpIndex; });
+  $$('[data-help-go]', win).forEach((dot, position) => dot.setAttribute('aria-current', String(position === helpIndex)));
+  $('[data-help-step="-1"]', win).disabled = helpIndex === 0;
+  $('[data-help-step="1"]', win).textContent = helpIndex === pages.length - 1 ? 'Commencer ▸' : 'Suivant ▸';
+  $('.help-body', win).scrollTop = 0;
+}
+
+function openHelp(index = 0) {
+  localStorage.setItem(guideKey, '1');
+  stopPlacing();
+  const win = openWindow($('[data-window="aide"]'));
+  showHelpPage(index);
+  $('[data-help-step="1"]', win).focus({ preventScroll: true });
+}
+
+function stepHelp(step) {
+  const last = $$('[data-help-page]').length - 1;
+  if (step > 0 && helpIndex === last) return closeWindow($('[data-window="aide"]'));
+  showHelpPage(helpIndex + step);
+}
+
+function resetGame(form) {
+  if (!confirm('Recommencer la partie ? Le solde, les cases achetées et les œuvres seront effacés.')) return;
+  for (const key of [guideKey, revealKey, 'roberto-pingu']) localStorage.removeItem(key);
+  form.submit();
 }
 
 function closePopover() {
@@ -472,22 +545,6 @@ function buyPopover(form) {
     await send(form.action, new FormData(form));
   });
   $('[data-confirm]', pop).focus();
-}
-
-async function openChest(form) {
-  const button = $('button', form);
-  button.disabled = true;
-  form.classList.add('shaking');
-  await new Promise(resolve => setTimeout(resolve, 650));
-  const done = await send(form.action, new FormData(form));
-  if (!done) {
-    form.classList.remove('shaking');
-    button.disabled = false;
-    return;
-  }
-  const result = $('[data-chest-result]');
-  result?.classList.add('reveal');
-  openWindow($('[data-window="coffres"]'));
 }
 
 let filter = 'tout';
@@ -561,9 +618,16 @@ function showAnomaly() {
     }
     case 'text': {
       const text = $('[data-glitch-text]');
-      mark(text.closest('a'));
+      const target = text.closest('.hud-title');
+      mark(target);
+      target.setAttribute('role', 'button');
+      target.tabIndex = 0;
       text.classList.add('mirrored');
-      restoreEffects.push(() => { text.classList.remove('mirrored'); });
+      restoreEffects.push(() => {
+        target.removeAttribute('role');
+        target.removeAttribute('tabindex');
+        text.classList.remove('mirrored');
+      });
       break;
     }
     case 'swap':
@@ -629,6 +693,71 @@ async function playWheel(form) {
   if (spinButton) {
     spinButton.disabled = false;
     spinButton.focus();
+  }
+  // Un coffre gagné à la roue s’ouvre au centre de l’écran, une fois la roue arrêtée.
+  if ($('[data-region="opening"]')?.dataset.opening !== localStorage.getItem(revealKey)) {
+    await wait(reduce ? 0 : 700);
+    playReveal();
+  }
+}
+
+// Blackjack : le serveur renvoie la table entière ; le script n’anime que ce qui a changé.
+const tableCards = (panel, side) => $$(`[data-hand="${side}"] .playing-card`, panel);
+
+function tableSnapshot(panel) {
+  return {
+    player: tableCards(panel, 'player').length,
+    covered: Boolean($('[data-covered]', panel)),
+    stakes: $('.blackjack-stakes', panel)?.textContent.replace(/\s+/g, ' ')
+  };
+}
+
+function animateTable(panel, before, move) {
+  const player = tableCards(panel, 'player');
+  const dealer = tableCards(panel, 'dealer');
+  const steps = [];
+  if (move === 'deal') {
+    // Distribution alternée : joueur, croupier, joueur, croupier.
+    for (let index = 0; index < Math.max(player.length, dealer.length); index++) {
+      if (player[index]) steps.push([player[index], 'dealt']);
+      if (dealer[index]) steps.push([dealer[index], 'dealt']);
+    }
+  } else {
+    player.slice(before.player).forEach(card => steps.push([card, 'dealt']));
+    if (before.covered && !$('[data-covered]', panel)) {
+      if (dealer[1]) steps.push([dealer[1], 'flipped']);
+      dealer.slice(2).forEach(card => steps.push([card, 'dealt']));
+    }
+  }
+  const pace = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : .28;
+  steps.forEach(([card, kind], index) => {
+    card.classList.add(kind);
+    card.style.setProperty('--delay', `${index * pace}s`);
+  });
+  $('.blackjack-table', panel)?.style.setProperty('--result-delay', `${steps.length * pace + .1}s`);
+  const stakes = $('.blackjack-stakes', panel);
+  if (stakes && before.stakes !== stakes.textContent.replace(/\s+/g, ' ')) stakes.classList.add('changed');
+}
+
+async function playBlackjack(form, button) {
+  const panel = form.closest('.window');
+  if (!button || panel.dataset.busy) return;
+  const fields = new FormData(form, button);
+  const opening = $('[data-region="opening"]')?.dataset.opening;
+  panel.dataset.busy = 'true';
+  const before = tableSnapshot(panel);
+  const buttons = $$('[data-blackjack-action] button', panel);
+  buttons.forEach(control => { control.disabled = true; });
+  const done = await send(form.action, fields);
+  delete panel.dataset.busy;
+  buttons.forEach(control => { control.disabled = false; });
+  if (!done) return button.focus();
+  animateTable(panel, before, button.value);
+  if ($('[data-region="opening"]')?.dataset.opening !== opening) return playReveal();
+  if (panel.classList.contains('open')) {
+    const next = $('[data-blackjack-action] button[value="' + button.value + '"]', panel) ??
+      $('.blackjack-table button', panel);
+    next?.focus({ preventScroll: true });
   }
 }
 
@@ -725,16 +854,30 @@ function setupEvents() {
       return reportAnomaly();
     }
 
+    if (target.closest('[data-reveal-close]') || target.matches('.chest-reveal.open')) {
+      event.preventDefault();
+      return closeReveal();
+    }
+    if (target.closest('[data-help-step]')) return stepHelp(Number(target.closest('[data-help-step]').dataset.helpStep));
+    if (target.closest('[data-help-go]')) return showHelpPage(Number(target.closest('[data-help-go]').dataset.helpGo));
     const opener = target.closest('[data-open]');
+    if (opener?.dataset.open === 'aide') {
+      event.preventDefault();
+      const win = $('[data-window="aide"]');
+      return win.classList.contains('open') ? closeWindow(win) : openHelp();
+    }
     if (opener) {
       event.preventDefault();
       const win = $(`[data-window="${opener.dataset.open}"]`);
-      return win.classList.contains('open') && Number(win.style.zIndex) === zCounter ? closeWindow(win) : openWindow(win);
+      if (win.classList.contains('open') && Number(win.style.zIndex) === zCounter) return closeWindow(win, true);
+      openWindow(win);
+      if (casinoWindows.includes(opener.dataset.open)) $('.window-body a', win)?.focus();
+      return;
     }
     const close = target.closest('[data-close]');
     if (close) {
       event.preventDefault();
-      return closeWindow(close.closest('.window'));
+      return closeWindow(close.closest('.window'), true);
     }
     if (target.closest('[data-npc-open], [data-npc-toggle]')) {
       event.preventDefault();
@@ -775,6 +918,10 @@ function setupEvents() {
 
   document.addEventListener('submit', event => {
     const form = event.target;
+    if (form.matches('[data-blackjack-action]')) {
+      event.preventDefault();
+      return playBlackjack(form, event.submitter);
+    }
     if (form.matches('[data-wheel-action]')) {
       event.preventDefault();
       return playWheel(form);
@@ -787,18 +934,23 @@ function setupEvents() {
       event.preventDefault();
       return buyChest(form);
     }
-    if (form.matches('[data-chest]')) {
+    if (form.matches('[data-reset]')) {
       event.preventDefault();
-      return openChest(form);
+      return resetGame(form);
     }
   });
 
   document.addEventListener('keydown', event => {
+    if (['Enter', ' '].includes(event.key) && event.target.matches('.hud-title[data-anomaly-target]')) {
+      event.preventDefault();
+      return reportAnomaly();
+    }
     if (event.key !== 'Escape') return;
+    if ($('.chest-reveal.open')) return closeReveal();
     if (placing) return stopPlacing();
     if ($('.popover')) return closePopover();
     const top = $$('.window.open').sort((a, b) => Number(b.style.zIndex) - Number(a.style.zIndex))[0];
-    if (top) return closeWindow(top);
+    if (top) return closeWindow(top, true);
     chat.npc.classList.remove('open');
   });
 }
@@ -842,8 +994,9 @@ setupPingu();
 readAnomaly($('[data-region="anomaly"]'));
 refreshFilters();
 const initial = location.hash.match(/^#fenetre-(\w+)$/)?.[1];
-if (initial) {
-  history.replaceState(null, '', location.pathname);
-  openWindow($(`[data-window="${initial}"]`));
-}
+if (location.hash) history.replaceState(null, '', location.pathname);
+// Première visite : le guide s’ouvre d’abord ; la première invention s’affiche à sa fermeture.
+if (!localStorage.getItem(guideKey) || initial === 'aide') openHelp();
+else if (initial && $(`[data-window="${initial}"]`)) openWindow($(`[data-window="${initial}"]`));
+else playReveal();
 if (pollInterval > 0) setTimeout(poll, pollInterval);

@@ -2,13 +2,13 @@
 // Génère le pack de sprites pixel art du musée de Roberto, sans dépendance.
 // Usage : node tools/sprites/generer-sprites.js
 // Sorties : public/sprites/*.png (taille native) et docs/sprites/*.png (aperçus agrandis).
-'use strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import { fileURLToPath } from 'node:url';
+import { OEUVRES_AUTRES } from './oeuvres-autres.js';
 
-const fs = require('fs');
-const path = require('path');
-const zlib = require('zlib');
-
-const RACINE = path.resolve(__dirname, '..', '..');
+const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DOSSIER_SPRITES = path.join(RACINE, 'public', 'sprites');
 const DOSSIER_APERCUS = path.join(RACINE, 'docs', 'sprites');
 
@@ -424,6 +424,343 @@ const ICONE_ETOILE = [
   '.kyyyok.',
   'kyk..kok',
   'kk....kk',
+];
+
+// ---------------------------------------------------------------------------
+// Icônes 16 × 16 dessinées par formule : roue de la fortune et commandes de la carte.
+// ---------------------------------------------------------------------------
+function dessiner(nom, f, largeur = 16, hauteur = 16) {
+  const img = image(largeur, hauteur);
+  for (let y = 0; y < hauteur; y++) {
+    for (let x = 0; x < largeur; x++) {
+      const car = f(x, y);
+      if (car && car !== '.') poser(img, x, y, couleur(car));
+    }
+  }
+  return img;
+}
+
+// Roue de la fortune : huit secteurs colorés, jante en bois cloutée d'or, moyeu doré et curseur.
+function iconeRoue() {
+  const secteurs = ['r', 'y', 'u', 'e', 'R', 'g', 'P', 't'];
+  const roue = dessiner('icone-roue', (x, y) => {
+    const dx = x - 7.5;
+    const dy = y - 8.5;
+    const d = Math.hypot(dx, dy);
+    if (y <= 2 && Math.abs(dx) <= 2.5 - y) return y === 0 ? 'G' : 'g';
+    if (d > 7.4) return null;
+    if (d > 6.1) {
+      const clou = Math.round(Math.atan2(dy, dx) / (Math.PI / 4) * 2) % 2 === 0 && d < 7;
+      return clou ? 'G' : 'W';
+    }
+    if (d < 1.6) return 'G';
+    const angle = (Math.atan2(dx, -dy) + 2 * Math.PI) % (2 * Math.PI);
+    const index = Math.floor(angle / (Math.PI / 4));
+    return secteurs[index];
+  });
+  return contourner(roue);
+}
+
+// Recentrer : mire dorée, quatre flèches vers le centre et point central.
+function iconeRecentrer() {
+  return contourner(dessiner('icone-recentrer', (x, y) => {
+    const dx = x - 7.5;
+    const dy = y - 7.5;
+    const d = Math.hypot(dx, dy);
+    if (d < 1.3) return 'r';
+    if (d > 4.6 && d < 6.1) return 'W';
+    const axeX = Math.abs(dx) < 1;
+    const axeY = Math.abs(dy) < 1;
+    if ((axeX && Math.abs(dy) > 2.4 && Math.abs(dy) < 7.6) || (axeY && Math.abs(dx) > 2.4 && Math.abs(dx) < 7.6)) return 'g';
+    // Pointes des flèches, tournées vers le centre.
+    if (Math.abs(dx) < 2 && Math.abs(dy) > 2.4 && Math.abs(dy) < 4 && Math.abs(dx) <= 4 - Math.abs(dy)) return 'G';
+    if (Math.abs(dy) < 2 && Math.abs(dx) > 2.4 && Math.abs(dx) < 4 && Math.abs(dy) <= 4 - Math.abs(dx)) return 'G';
+    return null;
+  }));
+}
+
+// Zoom : loupe en bois au verre clair, marquée d'un plus ou d'un moins.
+function iconeZoom(plus) {
+  return contourner(dessiner(plus ? 'icone-zoom-plus' : 'icone-zoom-moins', (x, y) => {
+    const dx = x - 6.5;
+    const dy = y - 6.5;
+    const d = Math.hypot(dx, dy);
+    if (x >= 10 && y >= 10 && x <= 14 && y <= 14 && Math.abs(x - y) <= 1) return 'W';
+    if (d > 5.6) return null;
+    if (d > 4.2) return 'w';
+    if (Math.abs(dy) < 1 && Math.abs(dx) < 3) return 'g';
+    if (plus && Math.abs(dx) < 1 && Math.abs(dy) < 3) return 'g';
+    return dx + dy < -2 ? 'h' : 'c';
+  }));
+}
+
+// ---------------------------------------------------------------------------
+// Icônes 16 × 16 des menus du musée, une par fenêtre. Le contour est ajouté automatiquement.
+// ---------------------------------------------------------------------------
+// Boutique : échoppe à auvent rayé rouge et blanc, une pièce et un paquet sur le comptoir.
+const ICONE_BOUTIQUE = [
+  '................',
+  '.WWWWWWWWWWWWWW.',
+  '.rrhhrrhhrrhhrr.',
+  '.rrhhrrhhrrhhrr.',
+  '.rrhhrrhhrrhhrr.',
+  '.rrCCrrCCrrCCrr.',
+  '.wCCCCCCCCCCCCw.',
+  '.wCkkkkCCCkkkCw.',
+  '.wkGGygkCCkuukw.',
+  '.wkGygOkCCkUUkw.',
+  '.WWWWWWWWWWWWWW.',
+  '.bbbbbbbbbbbbbb.',
+  '.wwwwwwwwwwwwww.',
+  '.wwwwwwwwwwwwww.',
+  '.WWWWWWWWWWWWWW.',
+  '................',
+];
+
+// Réserve : trois caisses en bois empilées, renforcées d'une croix.
+const ICONE_RESERVE = [
+  '................',
+  '................',
+  '....bbbbbbbb....',
+  '....bWwwwwWb....',
+  '....bwWwwWwb....',
+  '....bwwWWwwb....',
+  '....bwWwwWwb....',
+  '....WWWWWWWW....',
+  '.bbbbbbkbbbbbbb.',
+  '.bWwwWbkbWwwwWb.',
+  '.bwWWwbkbwWwWwb.',
+  '.bwWWwbkbwwWwwb.',
+  '.bWwwWbkbwWwWwb.',
+  '.bbbbbbkbWwwwWb.',
+  '.WWWWWWkWWWWWWW.',
+  '................',
+];
+
+// Catalogue : livre ouvert aux pages lignées, couverture rouge.
+const ICONE_CATALOGUE = [
+  '................',
+  '................',
+  '................',
+  '..hhhhh..hhhhh..',
+  '.hhhhhhCChhhhhh.',
+  '.h33333CC33333h.',
+  '.hhhhhhCChhhhhh.',
+  '.h3333hCCh3333h.',
+  '.hhhhhhCChhhhhh.',
+  '.h33333CC33333h.',
+  '.hhhhhhCChhhhhh.',
+  '.chhhhhCChhhhhc.',
+  '.rrrrrrkkrrrrrr.',
+  '..RRRRR..RRRRR..',
+  '................',
+  '................',
+];
+
+// Chronologie : sablier en bois, sable doré qui s'écoule.
+const ICONE_CHRONOLOGIE = [
+  '................',
+  '..WWWWWWWWWWWW..',
+  '..bbbbbbbbbbbb..',
+  '...w.iiiiii.w...',
+  '...w.iyyyyi.w...',
+  '...w..iyyi..w...',
+  '...w...ii...w...',
+  '...w...iy...w...',
+  '...w..iiyi..w...',
+  '...w.iiiyii.w...',
+  '...w.iyyyyi.w...',
+  '...w.yyyyyy.w...',
+  '..bbbbbbbbbbbb..',
+  '..WWWWWWWWWWWW..',
+  '................',
+  '................',
+];
+
+// Enquête : dossier orange marqué d'un point d'interrogation rouge.
+const ICONE_ENQUETE = [
+  '................',
+  '................',
+  '..oooo..........',
+  '.oooooooooooooo.',
+  '.qqqqqqqqqqqqqq.',
+  '.qqqqqqrrqqqqqq.',
+  '.qqqqqrqqrqqqqq.',
+  '.qqqqqqqqrqqqqq.',
+  '.qqqqqqqrqqqqqq.',
+  '.qqqqqqrqqqqqqq.',
+  '.qqqqqqqqqqqqqq.',
+  '.qqqqqqrqqqqqqq.',
+  '.qqqqqqqqqqqqqq.',
+  '.oooooooooooooo.',
+  '................',
+  '................',
+];
+
+// Aide : bulle bleue ronde marquée d'un point d'interrogation blanc.
+const ICONE_AIDE = [
+  '................',
+  '.....uuuuuu.....',
+  '...uuiiuuuuuu...',
+  '..uiiuhhhhuuuu..',
+  '..uiuhhUUhhuuU..',
+  '.uiuuhhUuhhuuuU.',
+  '.uuuuuUUuhhuuuU.',
+  '.uuuuuuuhhUuuuU.',
+  '.uuuuuuhhUuuuuU.',
+  '.uuuuuuhhUuuuuU.',
+  '..uuuuuuUUuuuU..',
+  '..uuuuuhhuuuuU..',
+  '...uuuuhhUuuU...',
+  '.....UUUUUU.....',
+  '................',
+  '................',
+];
+
+// ---------------------------------------------------------------------------
+// Casino : jeton, icône du blackjack et cartes à jouer de 20 × 28 pixels.
+// ---------------------------------------------------------------------------
+// Jeton de casino rouge : encoches crème sur la tranche, anneau doré et centre clair.
+function iconeCasino() {
+  return contourner(dessiner('icone-casino', (x, y) => {
+    const dx = x - 7.5;
+    const dy = y - 7.5;
+    const d = Math.hypot(dx, dy);
+    if (d > 7.2) return null;
+    if (d > 5.4) {
+      const encoche = Math.floor(((Math.atan2(dy, dx) + Math.PI) / (2 * Math.PI)) * 8) % 2 === 0;
+      return encoche ? 'c' : (dy > 2 ? 'R' : 'r');
+    }
+    if (d > 4.4) return 'g';
+    if (d > 3.4) return dy > 1 ? 'C' : 'c';
+    return Math.abs(dx) + Math.abs(dy) < 2.6 ? 'r' : 'c';
+  }));
+}
+
+// Formes des couleurs, en 5 × 5 pour le coin et en 9 × 9 au centre de la carte.
+const COULEURS_PETITES = {
+  pique: ['..#..', '.###.', '#####', '#####', '..#..'],
+  coeur: ['.#.#.', '#####', '#####', '.###.', '..#..'],
+  carreau: ['..#..', '.###.', '#####', '.###.', '..#..'],
+  trefle: ['.###.', '.###.', '#####', '#####', '..#..'],
+};
+const COULEURS_GRANDES = {
+  pique: ['....#....', '...###...', '..#####..', '.#######.', '#########', '#########', '.##.#.##.', '....#....', '...###...'],
+  coeur: ['.##...##.', '####.####', '#########', '#########', '.#######.', '..#####..', '...###...', '....#....', '.........'],
+  carreau: ['....#....', '...###...', '..#####..', '.#######.', '#########', '.#######.', '..#####..', '...###...', '....#....'],
+  trefle: ['...###...', '..#####..', '..#####..', '.##.#.##.', '#########', '#########', '.##.#.##.', '....#....', '...###...'],
+};
+// Chiffres et figures en 3 × 5 (le 10 en fait 5) : As, 2 à 10, Valet, Dame, Roi.
+const RANGS = {
+  A: ['.#.', '#.#', '###', '#.#', '#.#'],
+  2: ['##.', '..#', '.#.', '#..', '###'],
+  3: ['##.', '..#', '.#.', '..#', '##.'],
+  4: ['#.#', '#.#', '###', '..#', '..#'],
+  5: ['###', '#..', '##.', '..#', '##.'],
+  6: ['.##', '#..', '###', '#.#', '###'],
+  7: ['###', '..#', '.#.', '.#.', '.#.'],
+  8: ['###', '#.#', '###', '#.#', '###'],
+  9: ['###', '#.#', '###', '..#', '##.'],
+  10: ['#.###', '#.#.#', '#.#.#', '#.#.#', '#.###'],
+  V: ['#.#', '#.#', '#.#', '#.#', '.#.'],
+  D: ['##.', '#.#', '#.#', '#.#', '##.'],
+  R: ['##.', '#.#', '##.', '#.#', '#.#'],
+};
+const ORDRE_RANGS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R'];
+// Même ordre que src/blackjack.js : carte = couleur × 13 + rang.
+const ORDRE_COULEURS = ['pique', 'coeur', 'carreau', 'trefle'];
+
+function motif(img, lignes, x0, y0, car, retourne = false) {
+  const h = lignes.length;
+  const w = lignes[0].length;
+  lignes.forEach((ligne, y) => [...ligne].forEach((c, x) => {
+    if (c === '#') poser(img, retourne ? x0 + w - 1 - x : x0 + x, retourne ? y0 + h - 1 - y : y0 + y, couleur(car));
+  }));
+}
+
+// Fond de carte : contour, coins arrondis, papier crème et ombre intérieure en bas à droite.
+function fondCarte() {
+  const img = image(20, 28);
+  for (let y = 0; y < 28; y++) {
+    for (let x = 0; x < 20; x++) {
+      const coin = (x === 0 || x === 19) && (y === 0 || y === 27);
+      if (coin) continue;
+      const bord = x === 0 || x === 19 || y === 0 || y === 27 || ((x === 1 || x === 18) && (y === 1 || y === 26));
+      poser(img, x, y, couleur(bord ? 'k' : (x === 18 || y === 26) ? 'C' : 'h'));
+    }
+  }
+  return img;
+}
+
+function carteFace(rang, nomCouleur) {
+  const img = fondCarte();
+  const encre = nomCouleur === 'coeur' || nomCouleur === 'carreau' ? 'r' : 'n';
+  const figure = rang === 'V' || rang === 'D' || rang === 'R';
+  if (figure) {
+    // Cadre doré des figures, avec une couronne pour le roi et un diadème pour la dame.
+    for (let y = 8; y <= 23; y++) for (let x = 7; x <= 17; x++) {
+      if (x === 7 || x === 17 || y === 8 || y === 23) poser(img, x, y, couleur('g'));
+      else poser(img, x, y, couleur(encre === 'r' ? 'p' : '1'));
+    }
+    if (rang === 'R') motif(img, ['#.#.#', '#####', '#####'], 10, 9, 'g');
+    if (rang === 'D') motif(img, ['.#.', '###'], 11, 10, 'g');
+    if (rang === 'V') motif(img, ['###'], 11, 11, 'g');
+  }
+  motif(img, RANGS[rang], 2, 2, encre);
+  motif(img, COULEURS_PETITES[nomCouleur], 2, 8, encre);
+  motif(img, COULEURS_GRANDES[nomCouleur], figure ? 8 : 7, figure ? 13 : 11, encre);
+  // Rang retourné en bas à droite, sauf sur les figures dont le cadre occupe le bas de la carte.
+  if (!figure) motif(img, RANGS[rang], 18 - RANGS[rang][0].length, 21, encre, true);
+  return img;
+}
+
+// Dos : treillis rouge, liseré crème et losange doré au centre.
+function carteDos() {
+  const img = fondCarte();
+  for (let y = 2; y <= 25; y++) for (let x = 2; x <= 17; x++) {
+    const treillis = (x + y) % 4 === 0 || (x - y + 40) % 4 === 0;
+    poser(img, x, y, couleur(x === 2 || x === 17 || y === 2 || y === 25 ? 'R' : treillis ? 'r' : 'R'));
+  }
+  for (let y = 9; y <= 18; y++) for (let x = 5; x <= 14; x++) {
+    const d = Math.abs(x - 9.5) + Math.abs(y - 13.5);
+    if (d <= 4.5) poser(img, x, y, couleur(d > 3.5 ? 'k' : d > 2.5 ? 'g' : d > 1.5 ? 'G' : 'y'));
+  }
+  return img;
+}
+
+// Blackjack : un dos de carte en retrait et un as de pique devant.
+function iconeBlackjack() {
+  const img = image(16, 16);
+  const rect = (x0, y0, x1, y1, f) => {
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) poser(img, x, y, couleur(f(x, y, x === x0 || x === x1 || y === y0 || y === y1)));
+  };
+  rect(1, 1, 9, 13, (x, y, bord) => bord ? 'k' : (x + y) % 3 === 0 ? 'r' : 'R');
+  rect(6, 3, 14, 15, (x, y, bord) => bord ? 'k' : x === 13 || y === 14 ? 'C' : 'h');
+  motif(img, RANGS.A, 7, 4, 'n');
+  motif(img, COULEURS_PETITES.pique, 8, 9, 'n');
+  return img;
+}
+
+// ---------------------------------------------------------------------------
+// Pingu, le contrôleur du musée : casquette à insigne, écharpe et porte-documents.
+// ---------------------------------------------------------------------------
+const PNJ_PINGU = [
+  '.....kkkkkk.....',
+  '....kUuuuuUk....',
+  '...kUuugGuuUk...',
+  '..kkkkkkkkkkkk..',
+  '...knnnnnnnnk...',
+  '..knnhhnnhhnnk..',
+  '..knnhknnhknnk..',
+  '..knnnhoohnnnk..',
+  '..knnhhoohhnnk..',
+  '.krrrrrrrrrrrrk.',
+  '.knRhhhhhhhhnnk.',
+  'kwwwknhhhhhhnnk.',
+  'kcc2knhhhhhhhnk.',
+  'kc2ckhhhhhhhhnk.',
+  'kwwwknhhhhhhnk..',
+  '.kkk.kook.kook..',
 ];
 
 // ---------------------------------------------------------------------------
@@ -1060,6 +1397,21 @@ const OEUVRES = [
   },
 ];
 
+// Lit la liste annotée : référence (H1…H50, F1…F50) → titre et élément exposé.
+function lireListe() {
+  const texte = fs.readFileSync(path.join(RACINE, 'docs', 'liste-inventions_annote.md'), 'utf8');
+  const entrees = new Map();
+  let prefixe = null;
+  for (const ligne of texte.split(/\r?\n/)) {
+    if (ligne.startsWith('## ')) prefixe = ligne.includes('2006') ? 'H' : 'F';
+    const m = ligne.match(/^(\d+)\. (?:#1 )?\*\*(.+?)\.?\*\*/);
+    if (!m || !prefixe) continue;
+    const expo = ligne.match(/À exposer · (.+?)\.?\*/);
+    entrees.set(`${prefixe}${m[1]}`, { titre: m[2], expo: expo ? expo[1] : '' });
+  }
+  return entrees;
+}
+
 function oeuvre(def) {
   const img = depuisCarte('socle', SOCLE);
   let objet = depuisCarte(def.id, def.carte);
@@ -1093,7 +1445,34 @@ function main() {
   ajouter('socle-vide', depuisCarte('socle', SOCLE));
   ajouter('icone-piece', depuisCarte('icone-piece', ICONE_PIECE, 8, 8));
   ajouter('icone-etoile', depuisCarte('icone-etoile', ICONE_ETOILE, 8, 8));
-  for (const def of OEUVRES) ajouter(`oeuvre-${def.id}`, oeuvre(def));
+  ajouter('icone-roue', iconeRoue());
+  ajouter('icone-recentrer', iconeRecentrer());
+  ajouter('icone-zoom-plus', iconeZoom(true));
+  ajouter('icone-zoom-moins', iconeZoom(false));
+  for (const [nom, carte] of Object.entries({ boutique: ICONE_BOUTIQUE, reserve: ICONE_RESERVE,
+    catalogue: ICONE_CATALOGUE, chronologie: ICONE_CHRONOLOGIE, enquete: ICONE_ENQUETE, aide: ICONE_AIDE })) {
+    ajouter(`icone-${nom}`, contourner(depuisCarte(`icone-${nom}`, carte)));
+  }
+  ajouter('icone-casino', iconeCasino());
+  ajouter('icone-blackjack', iconeBlackjack());
+  ajouter('pnj-pingu', depuisCarte('pnj-pingu', PNJ_PINGU));
+  // Œuvres marquées #1 : l'id de l'élément (h4, f37…) termine aussi le nom du fichier.
+  const marquees = OEUVRES.map((d) => ({ ...d, id: `${d.id}-${d.numero.toLowerCase()}` }));
+  for (const def of marquees) ajouter(`oeuvre-${def.id}`, oeuvre(def));
+
+  // Autres éléments de la liste : la référence (h2, f4…) termine le nom du fichier.
+  const inventions = lireListe();
+  const autres = OEUVRES_AUTRES.map((d) => {
+    const entree = inventions.get(d.ref);
+    if (!entree) throw new Error(`Référence absente de la liste : ${d.ref}`);
+    return { ...d, id: `${d.slug}-${d.ref.toLowerCase()}`, titre: entree.titre, objet: entree.expo, contour: true };
+  });
+  for (const def of autres) ajouter(`oeuvre-${def.id}`, oeuvre(def));
+  const couvertes = new Set([...OEUVRES.map((d) => d.numero), ...autres.map((d) => d.ref)]);
+  const manquantes = [...inventions.keys()].filter((ref) => !couvertes.has(ref));
+  if (manquantes.length || couvertes.size !== OEUVRES.length + autres.length) {
+    throw new Error(`Couverture de la liste incorrecte. Manquantes : ${manquantes.join(', ') || 'aucune'}`);
+  }
 
   for (const [nom, img] of sprites) fs.writeFileSync(path.join(DOSSIER_SPRITES, `${nom}.png`), png(img));
 
@@ -1101,14 +1480,21 @@ function main() {
   const manifeste = {
     case: 16,
     affichage: 32,
-    oeuvres: OEUVRES.map((d) => ({
+    oeuvres: marquees.map((d) => ({
       id: d.id,
       fichier: `oeuvre-${d.id}.png`,
       reference: d.numero,
       titre: d.titre,
       objet: d.objet,
       emprise: { largeur: 1, hauteur: 1, provisoire: true },
-    })),
+    })).concat(autres.map((d) => ({
+      id: d.id,
+      fichier: `oeuvre-${d.id}.png`,
+      reference: d.ref,
+      titre: d.titre,
+      objet: d.objet,
+      emprise: { largeur: 1, hauteur: 1, provisoire: true },
+    }))),
   };
   fs.writeFileSync(path.join(DOSSIER_SPRITES, 'sprites.json'), `${JSON.stringify(manifeste, null, 2)}\n`);
 
@@ -1116,10 +1502,10 @@ function main() {
   const S = (n) => sprites.get(n);
   const grille = [
     ['mur-angle-gauche', 'mur', 'porte-entree', 'mur', 'mur-angle-droit'],
-    [['sol-salle', 'oeuvre-iphone'], ['sol-salle', 'oeuvre-burger-cultive'], 'sol-couloir', ['sol-salle', 'oeuvre-kepler'], ['sol-salle', 'oeuvre-borne-chatgpt']],
-    [['sol-salle', 'coffre-rare-ferme'], 'sol-couloir', 'sol-couloir', 'sol-couloir', ['sol-salle', 'oeuvre-plateau-go']],
-    [['sol-salle', 'socle-vide'], ['sol-salle', 'oeuvre-falcon-9'], 'sol-couloir', ['sol-salle', 'coffre-legendaire-ouvert'], ['sol-salle', 'oeuvre-musee-malle']],
-    ['case-verrouillee', 'case-verrouillee', ['sol-salle', 'coffre-commun-ferme'], ['sol-salle', 'oeuvre-robot-tri'], 'case-verrouillee'],
+    [['sol-salle', 'oeuvre-iphone-h4'], ['sol-salle', 'oeuvre-burger-cultive-h17'], 'sol-couloir', ['sol-salle', 'oeuvre-kepler-h7'], ['sol-salle', 'oeuvre-borne-chatgpt-h41']],
+    [['sol-salle', 'coffre-rare-ferme'], 'sol-couloir', 'sol-couloir', 'sol-couloir', ['sol-salle', 'oeuvre-plateau-go-h24']],
+    [['sol-salle', 'socle-vide'], ['sol-salle', 'oeuvre-falcon-9-h23'], 'sol-couloir', ['sol-salle', 'coffre-legendaire-ouvert'], ['sol-salle', 'oeuvre-musee-malle-f37']],
+    ['case-verrouillee', 'case-verrouillee', ['sol-salle', 'coffre-commun-ferme'], ['sol-salle', 'oeuvre-robot-tri-f40'], 'case-verrouillee'],
   ];
   const apercu = image(80, 80);
   grille.forEach((ligne, gy) =>
@@ -1145,7 +1531,24 @@ function main() {
   fs.writeFileSync(path.join(DOSSIER_APERCUS, 'planche-sprites-x4.png'), png(agrandir(planche, 4)));
   fs.writeFileSync(path.join(DOSSIER_APERCUS, 'planche-ordre.txt'), `${liste.map((n, i) => `${String(i + 1).padStart(2, '0')}. ${n}.png`).join('\n')}\n`);
 
-  console.log(`${sprites.size} sprites écrits dans ${path.relative(RACINE, DOSSIER_SPRITES)}`);
+  // Cartes à jouer du blackjack, dans leur dossier : carte-<couleur>-<rang>.png et carte-dos.png.
+  const dossierCartes = path.join(DOSSIER_SPRITES, 'cartes');
+  fs.mkdirSync(dossierCartes, { recursive: true });
+  const cartes = image(14 * 22 + 2, 4 * 30 + 2);
+  remplir(cartes, '#2a6f68');
+  ORDRE_COULEURS.forEach((nomCouleur, ligne) => {
+    ORDRE_RANGS.forEach((rang, colonne) => {
+      const img = carteFace(rang, nomCouleur);
+      fs.writeFileSync(path.join(dossierCartes, `carte-${nomCouleur}-${rang.toLowerCase()}.png`), png(img));
+      coller(cartes, img, 2 + colonne * 22, 2 + ligne * 30);
+    });
+  });
+  const dos = carteDos();
+  fs.writeFileSync(path.join(dossierCartes, 'carte-dos.png'), png(dos));
+  coller(cartes, dos, 2 + 13 * 22, 2);
+  fs.writeFileSync(path.join(DOSSIER_APERCUS, 'planche-cartes-x4.png'), png(agrandir(cartes, 4)));
+
+  console.log(`${sprites.size} sprites et 53 cartes écrits dans ${path.relative(RACINE, DOSSIER_SPRITES)}`);
   console.log(`Aperçus écrits dans ${path.relative(RACINE, DOSSIER_APERCUS)}`);
 }
 

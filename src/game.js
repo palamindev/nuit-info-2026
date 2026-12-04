@@ -2,16 +2,15 @@ import { randomUUID } from 'node:crypto';
 import { createEconomy, accrue } from './economy.js';
 import { entrance, exhibitions, footprint, key, layout } from './grid.js';
 import { loadBalance, loadCasino, loadEnquiry } from './game-config.js';
-import { spinWheel, wheelChoices } from './wheel.js';
+import { applyWheelEvent, spinWheel, wheelChoices } from './wheel.js';
+import { advanceBlackjack, createBlackjack, newOffer } from './blackjack.js';
 import { activeAnomaly } from './enquiry.js';
 import { startDate } from './clock.js';
 
-const makeChest = rarity => ({ id: randomUUID(), rarity });
-
 export function createGame({
-  catalogue, store, startingBalance = null, tileOffer, tilePrice = null, initialChest = false,
+  catalogue, store, startingBalance = null, tileOffer, tilePrice = null, initialWork = false,
   inspectionDelay = null, now = Date.now, random = Math.random,
-  inspectionRandom = Math.random, balanceConfig, casinoConfig, enquiryConfig
+  inspectionRandom = Math.random, blackjackRandom = Math.random, balanceConfig, casinoConfig, enquiryConfig
 }) {
   const config = loadBalance(balanceConfig);
   const casino = loadCasino(casinoConfig);
@@ -31,8 +30,27 @@ export function createGame({
     return state.balance === null && startingBalance !== null;
   }
 
-  function needsStarterChest(state) {
-    return initialChest && catalogue.entries.length > 0 && !state.starterChestGranted;
+  // La première invention est offerte directement, sans coffre à ouvrir.
+  function needsStarterWork(state) {
+    return initialWork && catalogue.entries.length > 0 && !state.starterChestGranted && !state.starterWorkGranted;
+  }
+
+  // Ouvre aussitôt un coffre : les œuvres tirées rejoignent la réserve, les doublons deviennent des pièces.
+  // lastOpening porte un identifiant pour que l’écran ne joue l’animation qu’une fois.
+  function openChest(state, rarity) {
+    const works = [];
+    let coins = 0;
+    for (let draw = 0; draw < casino.chests.rarities[rarity].workDraws; draw++) {
+      const entry = catalogue.entries[Math.floor(random() * catalogue.entries.length)];
+      if (state.unlocked.includes(entry.id)) coins += casino.chests.duplicates.coinsPerDuplicate;
+      else {
+        state.unlocked.push(entry.id);
+        works.push(entry.id);
+      }
+    }
+    if (coins) state.balance = Math.min(Number.MAX_SAFE_INTEGER, (state.balance ?? 0) + coins);
+    state.lastOpening = { id: randomUUID(), rarity, works, coins };
+    return state.lastOpening;
   }
 
   function view(state, time) {
@@ -54,7 +72,7 @@ export function createGame({
       priceFor, automaticInspection, interval, chestOffers, enquiry, now: time,
       clock: { startedAt: state.clockStartedAt ?? time, startDate: state.clockStartDate ?? startDate(time), config: config.clock },
       anomaly: activeAnomaly(state, exhibition, time, enquiry),
-      wheel: { ...casino.wheel, choices: wheelChoices(state, catalogue) } };
+      wheel: { ...casino.wheel, choices: wheelChoices(state, catalogue) }, blackjack: casino.blackjack };
   }
 
   function update(id, apply) {
@@ -72,12 +90,19 @@ export function createGame({
       state.clockStartedAt ??= time;
       state.clockStartDate ??= startDate(state.clockStartedAt);
       if (enquiry && state.balance !== null) state.enquiryStartedAt ??= time;
-      if (needsStarterChest(state)) {
-        // Existing saves may already have received the chest before the flag was stored.
-        if (!state.chests.length && !state.lastOpening) {
-          state.chests.push(makeChest('commun'));
+      if (state.balance !== null) state.blackjack ??= createBlackjack(blackjackRandom);
+      if (needsStarterWork(state)) {
+        // Une ancienne sauvegarde a pu recevoir le coffre de départ avant l’ajout du drapeau.
+        if (!state.chests.length && !state.lastOpening && !state.unlocked.length) {
+          const entry = catalogue.entries[Math.floor(random() * catalogue.entries.length)];
+          state.unlocked.push(entry.id);
+          state.lastOpening = { id: randomUUID(), rarity: null, works: [entry.id], coins: 0 };
         }
-        state.starterChestGranted = true;
+        state.starterWorkGranted = true;
+      }
+      // Les coffres en attente des anciennes sauvegardes s’ouvrent d’eux-mêmes : il n’existe plus de menu des coffres.
+      if (state.chests.length && catalogue.entries.length && state.balance !== null) {
+        for (const { rarity } of state.chests.splice(0)) openChest(state, rarity);
       }
       const current = view(state, time);
       if (automaticInspection) {
@@ -102,8 +127,8 @@ export function createGame({
   function read(id) {
     const state = store.read(id, startingBalance);
     const time = now();
-    if (state.incomeClock && state.clockStartDate && !needsStartingBalance(state) && !needsStarterChest(state) &&
-        (!enquiry || state.balance === null || state.enquiryStartedAt !== undefined) &&
+    if (state.incomeClock && state.clockStartDate && !needsStartingBalance(state) && !needsStarterWork(state) && !state.chests?.length &&
+        (state.balance === null || state.blackjack && (!enquiry || state.enquiryStartedAt !== undefined)) &&
         (!state.wheelIncome || state.wheelIncome.until > time) &&
         (!automaticInspection || state.inspectionDueAt > time) &&
         (state.balance === null || time - state.incomeClock.paidThrough < interval)) {
@@ -126,34 +151,13 @@ export function createGame({
     }) ? 303 : 409;
   }
 
-  function openChest(id, chestId) {
-    return update(id, state => {
-      const index = state.chests.findIndex(chest => chest.id === chestId);
-      if (index < 0 || !catalogue.entries.length) return false;
-      const [{ rarity }] = state.chests.splice(index, 1);
-      const unlockedWorks = [];
-      let coins = 0;
-      for (let draw = 0; draw < casino.chests.rarities[rarity].workDraws; draw++) {
-        const entry = catalogue.entries[Math.floor(random() * catalogue.entries.length)];
-        if (state.unlocked.includes(entry.id)) coins += casino.chests.duplicates.coinsPerDuplicate;
-        else {
-          state.unlocked.push(entry.id);
-          unlockedWorks.push(entry.id);
-        }
-      }
-      if (coins && state.balance === null) return false;
-      if (coins) state.balance += coins;
-      state.lastOpening = { rarity, works: unlockedWorks, coins };
-    }) ? 303 : 409;
-  }
-
   function buyChest(id, rarity) {
     const price = Object.hasOwn(casino.chests.shop, rarity) ? casino.chests.shop[rarity] : null;
     if (price === null || !catalogue.entries.length) return 400;
     return update(id, state => {
       if (state.balance === null || state.balance < price) return false;
       state.balance -= price;
-      state.chests.push(makeChest(rarity));
+      openChest(state, rarity);
     }) ? 303 : 409;
   }
 
@@ -173,10 +177,44 @@ export function createGame({
     }) ? 303 : 409;
   }
 
+  function purchasable(current) {
+    return new Map([...current.map.locked].filter(([, cell]) => current.priceFor(cell) !== null));
+  }
+
   function spin(id) {
     return update(id, (state, current, time) => {
-      const purchasable = new Map([...current.map.locked].filter(([, cell]) => current.priceFor(cell) !== null));
-      return spinWheel(state, { purchasable }, casino, catalogue, random, time, makeChest);
+      return spinWheel(state, { purchasable: purchasable(current) }, casino, catalogue, random, time, rarity => openChest(state, rarity));
+    }) ? 303 : 409;
+  }
+
+  function playBlackjack(id, action, token) {
+    if (!['deal', 'hit', 'stand', 'reroll'].includes(action) || typeof token !== 'string') return 400;
+    return update(id, (state, current, time) => {
+      const table = state.blackjack;
+      if (!table || table.token !== token) return false;
+      if (action === 'reroll') {
+        const { rerollPrice } = casino.blackjack;
+        if (table.hand?.outcome === 'playing' || state.balance < rerollPrice) return false;
+        table.offer = newOffer(blackjackRandom, table.offer);
+        state.balance -= rerollPrice;
+      } else {
+        if (!advanceBlackjack(table, action, blackjackRandom)) return false;
+        const { outcome } = table.hand;
+        if (outcome === 'win' || outcome === 'loss') {
+          const event = table.offer[outcome];
+          table.hand.effect = applyWheelEvent(event, casino.wheel.events[event], {
+            state, current: { purchasable: purchasable(current) }, casino, catalogue, random, time,
+            openChest: rarity => openChest(state, rarity)
+          });
+        }
+        // Chaque main terminée tire une nouvelle mise, différente de la précédente :
+        // le joueur ne peut pas rejouer indéfiniment le même bonus contre le même malus.
+        if (outcome !== 'playing') {
+          table.hand.offer = table.offer;
+          table.offer = newOffer(blackjackRandom, table.offer);
+        }
+      }
+      table.token = randomUUID();
     }) ? 303 : 409;
   }
 
@@ -196,5 +234,11 @@ export function createGame({
     }) ? 303 : 409;
   }
 
-  return { catalogue, read, buy, buyChest, openChest, place, spin, chooseWork, reportAnomaly };
+  // Recommence la partie : la sauvegarde est effacée, la prochaine lecture repart de zéro.
+  function reset(id) {
+    store.remove(id);
+    return 303;
+  }
+
+  return { catalogue, read, buy, buyChest, place, spin, chooseWork, reportAnomaly, reset, playBlackjack };
 }

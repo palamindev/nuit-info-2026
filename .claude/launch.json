@@ -1,0 +1,22 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "demo-musee",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "tools/demo-musee.js"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "musee-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "import('./src/server.js').then(m => m.startServer({ port: 3101, databasePath: ':memory:', startingBalance: 1000 })).then(s => console.log('port', s.address().port))"
+      ],
+      "port": 3101
+    }
+  ]
+}

@@ -40,18 +40,18 @@ function changeZone(state, zones, factor, random) {
   return true;
 }
 
-export function spinWheel(state, current, casino, catalogue, random, time, makeChest) {
+export function spinWheel(state, current, casino, catalogue, random, time, openChest) {
   const free = (state.freeSpins ?? 0) > 0;
   const { spinPrice, events } = casino.wheel;
   if (state.balance === null || (!free && state.balance < spinPrice)) return false;
   if (free) state.freeSpins--;
   else state.balance -= spinPrice;
   const event = weightedKey(events, random);
-  state.lastSpin = { ...applyWheelEvent(event, events[event], { state, current, casino, catalogue, random, time, makeChest }), free };
+  state.lastSpin = { ...applyWheelEvent(event, events[event], { state, current, casino, catalogue, random, time, openChest }), free };
   return true;
 }
 
-function applyWheelEvent(event, options, { state, current, casino, catalogue, random, time, makeChest }) {
+export function applyWheelEvent(event, options, { state, current, casino, catalogue, random, time, openChest }) {
   const result = { event, applied: true };
   const lockedWorks = () => catalogue.entries.filter(entry => !state.unlocked.includes(entry.id));
   switch (event) {
@@ -82,7 +82,7 @@ function applyWheelEvent(event, options, { state, current, casino, catalogue, ra
     case 'freeChest':
       if (!catalogue.entries.length) { result.applied = false; break; }
       result.rarity = weightedKey(casino.chests.rarities, random);
-      state.chests.push(makeChest(result.rarity));
+      result.opening = openChest(result.rarity).id;
       break;
     case 'doubleBalance':
     case 'halveBalance':

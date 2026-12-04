@@ -1,2 +1,9 @@
 *.pdf
 node_modules/
+.env
+.env.*
+data/
+*.sqlite*
+*.db
+*.db-*
+.npm-cache/

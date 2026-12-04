@@ -24,7 +24,9 @@ export function createApp({ catalogue, store, publicOrigin, ...options }) {
   app.use(express.static(publicPath, { index: false }));
   app.use(negotiate);
 
-  app.get('/', (req, res) => sendPage(res, home(catalogue, publicOrigin)));
+  // Le navigateur arrive directement dans le musée ; curl garde l’accueil en texte.
+  app.get('/', (req, res) => res.locals.format === 'html'
+    ? res.redirect(303, '/musee') : sendPage(res, home(catalogue, publicOrigin)));
   app.get('/expositions', (req, res) => sendPage(res, listing('Catalogue', catalogue.entries)));
   app.get('/chronologie', (req, res) => sendPage(res, listing('Chronologie', catalogue.timeline)));
   app.get('/expositions/:id', (req, res) => {
@@ -73,11 +75,9 @@ export function createApp({ catalogue, store, publicOrigin, ...options }) {
     const cell = coordinates(body);
     return cell ? game.buy(id, cell) : 400;
   }, 'Achat refusé', 'Vérifiez que la case est disponible et que votre solde suffit.');
-  action('/musee/coffres', (id, { coffre }) =>
-    typeof coffre === 'string' && /^[a-f0-9-]{36}$/.test(coffre) ? game.openChest(id, coffre) : 400,
-  'Ouverture refusée', 'Ce coffre est indisponible.');
   action('/musee/boutique', (id, { rarete }) => typeof rarete === 'string' ? game.buyChest(id, rarete) : 400,
-  'Achat refusé', 'Votre solde ne suffit pas pour ce coffre.');
+  'Achat refusé', 'Votre solde ne suffit pas pour ce coffre.', '/musee#ouverture');
+  action('/musee/reinitialiser', id => game.reset(id), 'Réinitialisation refusée', 'La partie n’a pas pu être effacée.');
   action('/musee/placements', (id, { oeuvre, case: cell }) => {
     if (typeof cell !== 'string') return 400;
     const [x, y, extra] = cell.split(',');
@@ -88,6 +88,8 @@ export function createApp({ catalogue, store, publicOrigin, ...options }) {
   action('/musee/roue/oeuvre', (id, { oeuvre }) =>
     typeof oeuvre === 'string' ? game.chooseWork(id, oeuvre) : 400,
   'Choix refusé', 'Cette œuvre ne fait plus partie du choix proposé.', '/musee#fenetre-roue');
+  action('/musee/blackjack', (id, { coup, tour }) => game.playBlackjack(id, coup, tour),
+    'Action refusée', 'Vérifiez votre solde ou rouvrez le blackjack pour actualiser la table.', '/musee#fenetre-blackjack');
   action('/musee/anomalies', (id, { type, occurrence }) =>
     typeof type === 'string' && typeof occurrence === 'string' && /^\d+$/.test(occurrence)
       ? game.reportAnomaly(id, type, Number(occurrence)) : 400,

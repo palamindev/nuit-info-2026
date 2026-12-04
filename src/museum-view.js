@@ -1,7 +1,10 @@
 import { entrance, key } from './grid.js';
 import { escapeHtml, sprite } from './html.js';
 import { wheelLabels } from './wheel.js';
+import { blackjackPanel, casinoBack, stakePlaque } from './blackjack-view.js';
+import { face } from './wheel-faces.js';
 import { formatGameTime, gameTime } from './clock.js';
+import { story } from './story.js';
 
 // Écran de jeu : la grille occupe toute la page, les menus s’ouvrent en fenêtres flottantes.
 // Sans JavaScript, les fenêtres s’ouvrent par leur ancre (:target) et les formulaires restent utilisables.
@@ -46,9 +49,8 @@ function clockPill({ clock, now }) {
 }
 
 function hud(view) {
-  const { state, rate, map, evaluation } = view;
+  const { state, rate, evaluation } = view;
   const stars = evaluation.stars;
-  const size = state.initialSize;
   const income = hourly(view, rate);
   return `<div class="hud-stats" data-region="hud">
     ${clockPill(view)}
@@ -59,11 +61,6 @@ function hud(view) {
     <button type="button" class="hud-pill" data-stars data-npc-open title="Note de Pingu en direct · ${number.format(stars)} / 5 étoiles">
       <span class="rating">${starMeter(stars)}<strong>${number.format(stars)}</strong><span class="sr-only">étoiles sur 5</span></span>
       <span class="rating" data-false-stars hidden>${starMeter(7, 7)}<strong>7</strong><span class="sr-only">étoiles sur 5</span></span></button>
-    <span class="hud-pill" data-plan
-      title="Zone initiale de ${size} × ${size} cases · Cases achetées · ${state.purchasedTiles.length} · Salles · ${map.roomCount} · Couloirs · ${map.corridors.length}">
-      ${sprite('sol-salle.png', 'Salles')}<strong>${map.roomCount}</strong>
-      ${sprite('sol-couloir.png', 'Couloirs')}<strong>${map.corridors.length}</strong>
-      ${sprite('case-verrouillee.png', 'Cases achetées')}<strong>${state.purchasedTiles.length}</strong></span>
   </div>`;
 }
 
@@ -165,28 +162,88 @@ function inventory({ state, map, exhibition }, catalogue) {
       <label>Emplacement <select name="case">${locations.map(cell =>
         `<option value="${key(cell)}">Salle ${map.roomByTile.get(key(cell)) + 1} · ${cellLabel(cell)}</option>`).join('')}</select></label>
       <button>Placer l’œuvre</button>
-    </form>` : `<p class="empty">${sprite('socle-vide.png')} Aucune œuvre débloquée. Ouvrez un coffre pour remplir la réserve.</p>`;
+    </form>` : `<p class="empty">${sprite('socle-vide.png')} Aucune œuvre débloquée. Achetez un coffre dans la boutique pour remplir la réserve.</p>`;
   return { body, count: reserve };
 }
 
-function chests(state, catalogue) {
-  const { chests: available = [], lastOpening } = state;
-  const opened = lastOpening ? `<div class="chest-result" data-chest-result>
-      <div class="chest-open">${sprite(`coffre-${lastOpening.rarity}-ouvert.png`, '', 'big')}
-        <p>Coffre ${rarityLabel[lastOpening.rarity]} ouvert.</p></div>
-      <ul class="loot">${lastOpening.works.map(id => catalogue.byId.get(id)).filter(Boolean).map(entry =>
-        `<li>${sprite(entry.sprite)}<a href="/expositions/${entry.id}" data-fiche>${escapeHtml(entry.title)}</a></li>`).join('')}
-        ${lastOpening.coins ? `<li class="coins">${sprite('icone-piece.png')} Doublons convertis en ${lastOpening.coins} pièces.</li>` : ''}</ul>
-    </div>` : '';
-  const list = available.map(({ id, rarity }) => `<form class="chest rarity-${rarity}" action="/musee/coffres" method="post" data-chest>
-      <input type="hidden" name="coffre" value="${id}">
-      <button title="Ouvrir le coffre ${rarityLabel[rarity]}">${sprite(`coffre-${rarity}-ferme.png`, '', 'big')}
-        <span>Ouvrir le coffre ${rarityLabel[rarity]}</span></button>
-    </form>`).join('');
-  return {
-    body: `${list ? `<div class="chest-list">${list}</div>` : '<p class="empty">Aucun coffre disponible.</p>'}${opened}`,
-    count: available.length
-  };
+// Ouverture d’un coffre au centre de l’écran. Le script la joue une seule fois par ouverture (data-opening) ;
+// sans JavaScript, la redirection vers #ouverture l’affiche directement.
+function chestReveal({ lastOpening }, catalogue) {
+  if (!lastOpening) return '<section class="chest-reveal" id="ouverture" data-region="opening" hidden></section>';
+  const { id = '', rarity, works, coins } = lastOpening;
+  const entries = works.map(work => catalogue.byId.get(work)).filter(Boolean);
+  const title = rarity ? `Coffre ${rarityLabel[rarity]} ouvert !` : 'Votre première invention !';
+  const intro = rarity ? (entries.length ? 'La machine de Roberto a fourni :' : 'Rien de nouveau cette fois-ci.')
+    : 'La machine de Roberto vous offre une première invention. Placez-la dans une salle pour l’exposer.';
+  const chest = rarity
+    ? `${sprite(`coffre-${rarity}-ferme.png`, '', 'reveal-closed')}${sprite(`coffre-${rarity}-ouvert.png`, '', 'reveal-open')}`
+    : sprite(entries[0]?.sprite ?? 'socle-vide.png', '', 'reveal-open');
+  const loot = entries.map((entry, index) => `<li style="--i:${index}">${sprite(entry.sprite)}
+      <span><a href="/expositions/${entry.id}" data-fiche>${escapeHtml(entry.title)}</a><small>${entry.year}</small></span></li>`).join('');
+  const bonus = coins ? `<li class="coins" style="--i:${entries.length}">${sprite('icone-piece.png')}
+      <span>Doublons convertis en ${coins} pièces</span></li>` : '';
+  return `<section class="chest-reveal rarity-${rarity ?? 'depart'}" id="ouverture" data-region="opening" data-opening="${escapeHtml(id)}"
+      role="dialog" aria-modal="true" aria-labelledby="titre-ouverture">
+    <div class="reveal-card">
+      <div class="reveal-chest" aria-hidden="true"><span class="reveal-rays"></span>${chest}</div>
+      <h2 id="titre-ouverture">${title}</h2>
+      <p>${intro}</p>
+      <ul class="reveal-loot">${loot}${bonus}</ul>
+      <p class="reveal-actions"><a class="primary" href="#" data-reveal-close>Continuer</a>
+        ${entries.length ? '<a class="secondary" href="#fenetre-reserve" data-open="reserve">Voir la réserve</a>' : ''}</p>
+    </div>
+  </section>`;
+}
+
+// Fenêtre d’aide : l’histoire puis une page par fonctionnalité. Affichée à la première visite, puis par le bouton ?.
+function helpPages(withWheel, withEnquiry) {
+  const page = (icon, title, body) => ({ icon, title, body });
+  return [
+    page('porte-entree.png', 'Le musée de Roberto', story.map(paragraph => `<p>${paragraph}</p>`).join('')),
+    page('sol-salle.png', 'Votre musée', `<p>Le plan occupe tout l’écran. Les <strong>salles</strong> au parquet accueillent les œuvres,
+      les <strong>couloirs</strong> en dalles relient les salles à l’entrée.</p>
+      <p>Glissez le plan pour vous déplacer, utilisez la molette ou les boutons ${sprite('icone-zoom-plus.png')} ${sprite('icone-zoom-moins.png')} pour zoomer
+      et ${sprite('icone-recentrer.png')} pour revenir à l’entrée.</p>
+      <p>Cliquez sur une case ${sprite('case-verrouillee.png')} affichant un prix pour agrandir le musée.</p>`),
+    page('icone-boutique.png', 'La boutique de coffres', `<p>La machine de Roberto fournit des coffres d’inventions contre des pièces.
+      Un coffre acheté s’ouvre aussitôt et ses œuvres rejoignent la réserve.</p>
+      <p>${sprite('coffre-commun-ferme.png')} ${sprite('coffre-rare-ferme.png')} ${sprite('coffre-legendaire-ferme.png')}
+      Plus le coffre est rare, plus il contient d’œuvres. Une œuvre déjà obtenue est convertie en pièces.</p>`),
+    page('icone-reserve.png', 'Exposer les œuvres', `<p>Ouvrez la <strong>réserve</strong>, puis cliquez sur une œuvre ou glissez-la sur une salle.</p>
+      <p>Une œuvre exposée doit rester accessible depuis l’entrée. Cliquez sur une œuvre du plan pour la déplacer ou lire sa fiche.</p>`),
+    page('icone-piece.png', 'Revenus et bonus', `<p>Chaque œuvre accessible rapporte des pièces chaque heure du musée.</p>
+      <p>Réunissez des œuvres d’une même décennie dans une salle, complétez des décennies et des suites d’inventions
+      pour multiplier vos revenus. La fenêtre ${sprite('icone-etoile.png')} <strong>Bonus</strong> détaille le calcul.</p>`),
+    page('pnj-pingu.png', 'Pingu, le contrôleur', `<p>Pingu note votre musée de 0 à 5 étoiles. Chaque étoile augmente vos revenus.</p>
+      <p>Il passe régulièrement inspecter les salles. Cliquez sur lui pour connaître sa note et ses conseils.</p>`),
+    withWheel && page('icone-roue.png', 'Le casino', `<p>Ouvrez Casino pour jouer à la roue ou au blackjack. La roue offre coffres, œuvres, tours gratuits ou bonus…</p>
+      <p>Mais elle peut aussi faire perdre des pièces ou une œuvre. À vous de jouer avec prudence.</p>`),
+    page('icone-catalogue.png', 'Catalogue et chronologie', `<p>Le <strong>catalogue</strong> et la ${sprite('icone-chronologie.png')} <strong>chronologie</strong>
+      rassemblent les œuvres découvertes. Les autres restent des silhouettes à découvrir.</p>
+      ${withEnquiry ? '<p>Ouvrez l’œil : si quelque chose vous paraît impossible, la fenêtre <strong>Enquête</strong> vous dira quoi faire.</p>' : ''}
+      <p>Bonne visite ! Le bouton ${sprite('icone-aide.png')} rouvre ce guide à tout moment.</p>`)
+  ].filter(Boolean);
+}
+
+function helpWindow(withWheel, withEnquiry) {
+  const pages = helpPages(withWheel, withEnquiry);
+  const body = pages.map(({ icon, title, body }, index) => `<article class="help-page" data-help-page="${index}">
+      <div class="help-art" aria-hidden="true">${sprite(icon)}</div>
+      <h3>${title}</h3>${body}</article>`).join('');
+  return `<section class="window help" id="fenetre-aide" data-window="aide" role="dialog" aria-modal="true" aria-labelledby="titre-aide">
+    <header class="window-bar">${sprite('icone-aide.png')}<h2 id="titre-aide">Guide du musée</h2>
+      <a class="window-close" href="#" data-close aria-label="Fermer">×</a></header>
+    <div class="window-body help-body">${body}</div>
+    <footer class="help-nav js-only">
+      <button type="button" data-help-step="-1">◂ Précédent</button>
+      <span class="help-dots">${pages.map((_, index) => `<button type="button" data-help-go="${index}" aria-label="Page ${index + 1}"></button>`).join('')}</span>
+      <button type="button" class="primary" data-help-step="1">Suivant ▸</button>
+    </footer>
+    <form class="help-reset" action="/musee/reinitialiser" method="post" data-reset>
+      <button type="submit">Recommencer la partie</button>
+      <small>Efface la progression : solde, cases, œuvres et salles.</small>
+    </form>
+  </section>`;
 }
 
 function pingu({ state, automaticInspection, evaluation }) {
@@ -323,24 +380,8 @@ function collection(entries, unlocked, { withYear }) {
     <ul class="collection">${items}</ul>`;
 }
 
-// Faces de la roue : icône du musée, marque courte et nature de l’effet (gain ou perte).
-const wheelFaces = {
-  loseWork: { tone: 'loss', icon: 'socle-vide.png', mark: '−1' },
-  raiseZonePrice: { tone: 'loss', icon: 'case-verrouillee.png', mark: '+' },
-  lowerZonePrice: { tone: 'gain', icon: 'case-verrouillee.png', mark: '−' },
-  unlockSetWork: { tone: 'gain', icon: 'oeuvre-musee-malle-f37.png', mark: '+1' },
-  freeSpin: { tone: 'gain', icon: 'icone-roue.png', mark: '+1' },
-  freeChest: { tone: 'gain', icon: 'coffre-rare-ferme.png', mark: '+1' },
-  doubleBalance: { tone: 'gain', icon: 'icone-piece.png', mark: '×2' },
-  incomeBoost: { tone: 'gain', icon: 'icone-etoile.png', mark: '×2' },
-  incomePenalty: { tone: 'loss', icon: 'icone-etoile.png', mark: '÷2' },
-  choosePeriodWork: { tone: 'gain', icon: 'oeuvre-kepler-h7.png', mark: '?' },
-  halveBalance: { tone: 'loss', icon: 'icone-piece.png', mark: '÷2' },
-  resetBalance: { tone: 'loss', icon: 'icone-piece.png', mark: '0' }
-};
 // Couleurs de la palette des sprites, alternées d’un secteur à l’autre.
 const wheelColors = ['#c94f4f', '#d9a336', '#3e7cb1', '#5e9e4a', '#7a5ca8', '#e08a3c'];
-const face = event => wheelFaces[event] ?? { tone: 'gain', icon: 'icone-etoile.png', mark: '' };
 const fixed = value => Number(value.toFixed(2));
 const polar = (radius, degrees) => {
   const radians = degrees * Math.PI / 180;
@@ -392,7 +433,7 @@ function wheelPanel({ state, wheel }, catalogue) {
   const workTitle = last?.work ? catalogue.byId.get(last.work)?.title : '';
   // Œuvre au choix : la roue tire une décennie, le joueur choisit ensuite l’une de ses œuvres encore verrouillées.
   const decade = state.wheelPeriod ? periodLabel(state.wheelPeriod) : '';
-  const detail = last?.rarity ? `Coffre ${rarityLabel[last.rarity]} ajouté à vos coffres`
+  const detail = last?.rarity ? `Coffre ${rarityLabel[last.rarity]} ouvert`
     : workTitle ? escapeHtml(workTitle)
     : last?.event === 'choosePeriodWork' && decade ? `Décennie tirée : ${decade}` : '';
   const result = last ? `<div class="wheel-result ${last.applied ? face(last.event).tone : 'none'}" data-wheel-result aria-live="polite">
@@ -403,7 +444,7 @@ function wheelPanel({ state, wheel }, catalogue) {
       `<option value="${id}">${escapeHtml(title)}</option>`).join('')}</select></label>
     <button class="primary" type="submit">Ajouter à la réserve</button></form>` : '';
   const free = state.freeSpins > 0;
-  return `<div class="wheel-stage">
+  return `${casinoBack()}<div class="wheel-stage">
       <div class="wheel" data-wheel-angle="${angle}">
         <div class="wheel-disc" style="transform:rotate(${angle}deg)">${wheelSvg(segments)}</div>
         <svg class="wheel-pointer" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1H13V7L7 15L1 7Z"/><path class="shine" d="M3 3H6V6H3Z"/></svg>
@@ -420,12 +461,44 @@ function wheelPanel({ state, wheel }, catalogue) {
     <details class="wheel-odds"><summary>Chances de tirage</summary><ul class="wheel-legend">${legend}</ul></details>`;
 }
 
-function toolbar(chestCount, reserveCount, withWheel, withEnquiry) {
+// Menu du casino : une enseigne lumineuse puis une table par jeu, avec son prix et ce qui est en jeu.
+function casinoPanel({ state, wheel }) {
+  const free = state.freeSpins > 0;
+  const { offer, hand } = state.blackjack ?? {};
+  const playing = hand?.outcome === 'playing';
+  const game = (id, icon, title, text, price, stakes, cta) => `<article class="casino-game casino-${id}">
+      <div class="casino-art" aria-hidden="true">${sprite(icon)}</div>
+      <h3>${title}</h3>
+      <p>${text}</p>
+      ${stakes}
+      <p class="casino-price">${price}</p>
+      <a class="primary casino-play" href="#fenetre-${id}" data-open="${id}">${cta} ▸</a>
+    </article>`;
+  // Chance de gain : part des poids de la roue portée par les issues favorables.
+  const events = Object.entries(wheel.events).filter(([, { weight }]) => weight > 0);
+  const total = events.reduce((sum, [, { weight }]) => sum + weight, 0);
+  const gains = events.filter(([event]) => face(event).tone === 'gain').reduce((sum, [, { weight }]) => sum + weight, 0);
+  const odds = total ? `<div class="casino-odds"><span class="stake win"><small>Gain</small><strong>${number.format(100 * gains / total)} %</strong></span>
+      <span class="stake loss"><small>Perte</small><strong>${number.format(100 - 100 * gains / total)} %</strong></span></div>` : '';
+  const wheelGame = game('roue', 'icone-roue.png', 'Roue de la fortune',
+    `${events.length} issues : coffres, œuvres, tours gratuits… ou pertes.`,
+    free ? `${sprite('icone-roue.png')} ${state.freeSpins} tour${state.freeSpins > 1 ? 's' : ''} gratuit${state.freeSpins > 1 ? 's' : ''}`
+      : `${sprite('icone-piece.png')} ${wheel.spinPrice} pièces le tour`, odds, 'Tourner');
+  const blackjackGame = offer ? game('blackjack', 'icone-blackjack.png', 'Blackjack',
+    'Battez le croupier sans dépasser 21. Mise tirée au hasard.',
+    `${sprite('icone-piece.png')} Partie gratuite`,
+    `<div class="casino-stakes">${stakePlaque('win', offer.win)}${stakePlaque('loss', offer.loss)}</div>`,
+    playing ? 'Reprendre la main' : 'Jouer') : '';
+  return `<header class="casino-sign" aria-hidden="true"><span>Casino</span><small>de Roberto</small></header>
+    <p class="casino-intro">Tentez votre chance avec la monnaie du musée. Chaque jeu agit sur tout le musée.</p>
+    <div class="casino-games">${wheelGame}${blackjackGame}</div>`;
+}
+
+function toolbar(reserveCount, withWheel, withEnquiry) {
   const badge = count => count ? `<b class="badge">${count}</b>` : '';
   return `<nav class="toolbar" aria-label="Menus du musée" data-region="toolbar">
     <a class="tool" href="#fenetre-boutique" data-open="boutique">${sprite('icone-boutique.png')}<span>Boutique</span></a>
-    ${withWheel ? `<a class="tool" href="#fenetre-roue" data-open="roue">${sprite('icone-roue.png')}<span>Roue</span></a>` : ''}
-    <a class="tool" href="#fenetre-coffres" data-open="coffres">${sprite('coffre-rare-ferme.png')}<span>Coffres</span>${badge(chestCount)}</a>
+    ${withWheel ? `<a class="tool" href="#fenetre-casino" data-open="casino">${sprite('icone-casino.png')}<span>Casino</span></a>` : ''}
     <a class="tool" href="#fenetre-reserve" data-open="reserve">${sprite('icone-reserve.png')}<span>Réserve</span>${badge(reserveCount)}</a>
     <a class="tool" href="#fenetre-bonus" data-open="bonus">${sprite('icone-etoile.png')}<span>Bonus</span></a>
     <a class="tool" href="#fenetre-catalogue" data-open="catalogue">${sprite('icone-catalogue.png')}<span>Catalogue</span></a>
@@ -446,7 +519,6 @@ function anomalyMarker({ anomaly }) {
 export function museum(view, catalogue) {
   const { interval, rate, state, automaticInspection, enquiry } = view;
   const reserve = inventory(view, catalogue);
-  const chest = chests(state, catalogue);
   const unlocked = new Set(state.unlocked ?? []);
   const withWheel = state.balance !== null;
   const poll = automaticInspection || withWheel && (rate > 0 || enquiry) ? interval : 0;
@@ -456,20 +528,22 @@ export function museum(view, catalogue) {
     html: `<div class="game" data-game data-poll-interval="${poll}">
       <div class="map-scroll" data-map tabindex="0" role="region" aria-label="Plan du musée">${mapGrid(view)}</div>
       <header class="hud">
-        <a class="hud-title" href="/" title="Retour à l’accueil">${sprite('porte-entree.png')}<span data-glitch-text>Musée de Roberto</span></a>
+        <span class="hud-title">${sprite('porte-entree.png')}<span data-glitch-text>Musée de Roberto</span></span>
         ${hud(view)}
+        <a class="hud-help" href="#fenetre-aide" data-open="aide" title="Guide du musée" aria-label="Ouvrir le guide du musée">${sprite('icone-aide.png')}</a>
       </header>
       <div class="zoom js-only" role="group" aria-label="Zoom">
         <button type="button" data-zoom="1" aria-label="Zoomer" title="Zoomer">${sprite('icone-zoom-plus.png')}</button>
         <button type="button" data-zoom="-1" aria-label="Dézoomer" title="Dézoomer">${sprite('icone-zoom-moins.png')}</button>
         <button type="button" data-zoom="0" aria-label="Recentrer sur l’entrée" title="Recentrer sur l’entrée">${sprite('icone-recentrer.png')}</button>
       </div>
-      ${toolbar(chest.count, reserve.count, withWheel, withWheel && enquiry)}
-      ${withWheel ? gameWindow('roue', 'Roue de la fortune', 'icone-roue.png', wheelPanel(view, catalogue)) : ''}
+      ${toolbar(reserve.count, withWheel, withWheel && enquiry)}
+      ${withWheel ? `${gameWindow('casino', 'Casino', 'icone-casino.png', casinoPanel(view))}
+        ${gameWindow('roue', 'Roue de la fortune', 'icone-roue.png', wheelPanel(view, catalogue))}
+        ${gameWindow('blackjack', 'Blackjack', 'icone-blackjack.png', blackjackPanel(view))}` : ''}
       ${withWheel && enquiry ? gameWindow('enquete', 'Enquête', 'icone-enquete.png', `
         <p>Quatre anomalies se manifestent par intermittence. Si quelque chose vous paraît impossible, cliquez dessus avant que tout reprenne son apparence habituelle.</p>
         <p>Comparez ce que disent les affichages avec ce que vous voyez. Une fois plusieurs œuvres obtenues, observez aussi les salles et essayez la recherche dans la réserve.</p>`) : ''}
-      ${gameWindow('coffres', 'Coffres', 'coffre-commun-ferme.png', chest.body)}
       ${gameWindow('reserve', 'Réserve des œuvres', 'icone-reserve.png', reserve.body)}
       ${gameWindow('bonus', 'Revenus et bonus', 'icone-etoile.png', bonusPanel(view))}
       ${gameWindow('boutique', 'Boutique de coffres', 'icone-boutique.png', shop(view))}
@@ -479,6 +553,8 @@ export function museum(view, catalogue) {
         collection(catalogue.timeline, unlocked, { withYear: true }))}
       ${pingu(view)}
       ${anomalyMarker(view)}
+      ${helpWindow(withWheel, withWheel && enquiry)}
+      ${chestReveal(state, catalogue)}
       <div class="placing-bar" data-placing-bar hidden></div>
       <div class="toasts" data-toasts aria-live="polite"></div>
       <template data-window-template>${gameWindow('fiche', 'Fiche', 'socle-vide.png', '', ' data-remote-window')}</template>

@@ -400,7 +400,7 @@ html:not(.js) .js-only, .js .no-js-only {
 /* ------------------------------------------------------------------------
    Panneaux communs : bois et crème.
    ------------------------------------------------------------------------ */
-.hud-title, .hud-pill, .toolbar, .zoom button, .window, .popover, .toast, .placing-bar {
+.hud-title, .hud-pill, .hud-help, .toolbar, .zoom button, .window, .popover, .toast, .placing-bar, .reveal-card {
   border: 3px solid var(--ink);
   border-radius: 8px;
   background: var(--panel);
@@ -413,7 +413,7 @@ html:not(.js) .js-only, .js .no-js-only {
 }
 
 .game .primary, .window-actions button, .npc-choices button, .tab, .placing-bar button, .popover button,
-.chest button {
+.help-nav button, .help-reset button, .reveal-actions a {
   display: inline-flex;
   align-items: center;
   gap: .4rem;
@@ -837,90 +837,6 @@ button.hud-pill {
   text-align: center;
 }
 
-.chest-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.chest button {
-  display: grid;
-  justify-items: center;
-  min-width: 120px;
-  padding: 8px;
-}
-
-.chest img.big, .chest-open img.big {
-  width: 72px;
-  height: 72px;
-}
-
-.chest.rarity-rare button {
-  background: #e6effa;
-}
-
-.chest.rarity-legendaire button {
-  background: #fbefc8;
-}
-
-.chest.shaking img {
-  animation: shake .16s linear infinite;
-}
-
-.chest-result {
-  margin-top: 12px;
-  padding: 10px;
-  border: 2px dashed var(--wood);
-  border-radius: 8px;
-}
-
-.chest-open {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.chest-open p {
-  margin: 0;
-  font: 700 1.05rem Georgia, serif;
-}
-
-.loot {
-  display: grid;
-  gap: 6px;
-  margin: .5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.loot li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.loot img {
-  width: 40px;
-  height: 40px;
-}
-
-.loot .coins img {
-  width: 24px;
-  height: 24px;
-}
-
-.chest-result.reveal .chest-open img {
-  animation: pop .5s ease-out;
-}
-
-.chest-result.reveal .loot li {
-  animation: open .4s ease-out backwards;
-}
-
-.chest-result.reveal .loot li:nth-child(2) { animation-delay: .15s; }
-.chest-result.reveal .loot li:nth-child(3) { animation-delay: .3s; }
-.chest-result.reveal .loot li:nth-child(4) { animation-delay: .45s; }
-
 .loading {
   opacity: .6;
 }
@@ -1169,6 +1085,310 @@ html:not(.js) .npc-panel, .npc.open .npc-panel {
 }
 
 /* ------------------------------------------------------------------------
+   Bouton d’aide et guide du musée.
+   ------------------------------------------------------------------------ */
+.hud-help {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0 0 3px;
+  cursor: pointer;
+}
+
+.hud-help img {
+  width: 32px;
+  height: 32px;
+  transition: transform .12s;
+}
+
+.hud-help:hover img {
+  transform: rotate(-12deg) scale(1.12);
+}
+
+.window.help {
+  inset: 0;
+  z-index: 70;
+  width: min(560px, calc(100vw - 24px));
+  height: min(600px, calc(100dvh - 48px));
+  max-height: none;
+  margin: auto;
+  box-shadow: inset 0 -4px 0 var(--panel-dark), 0 4px 0 var(--wood), 0 0 0 100vmax rgb(20 14 18 / 55%);
+  animation: open .2s ease-out;
+}
+
+.window.help .window-bar {
+  cursor: default;
+}
+
+.help-body {
+  flex: 1;
+}
+
+.help-page h3 {
+  margin: .2rem 0 .6rem;
+  font: 700 1.3rem Georgia, serif;
+  text-align: center;
+}
+
+.help-page p {
+  margin: 0 0 .7rem;
+  line-height: 1.55;
+}
+
+.help-page p img {
+  width: 24px;
+  height: 24px;
+  vertical-align: -6px;
+}
+
+.js .help-page {
+  animation: type .25s ease-out;
+}
+
+html:not(.js) .help-page + .help-page {
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 2px dashed var(--panel-dark);
+}
+
+.help-art {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto .4rem;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7e7 55%, var(--panel-dark));
+}
+
+.help-art img {
+  width: 64px;
+  height: 64px;
+  animation: idle 2.4s ease-in-out infinite;
+}
+
+.help-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 3px solid var(--ink);
+}
+
+.help-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.game .help-dots button {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  background: #fff7e7;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.game .help-dots button[aria-current="true"] {
+  background: var(--gold);
+  transform: scale(1.25);
+}
+
+.help-reset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 8px 14px 12px;
+  border-top: 2px dashed var(--panel-dark);
+  font-size: .8rem;
+}
+
+.game .help-reset button {
+  padding: .2em .7em;
+  background: #f8d7d2;
+  font-size: .8rem;
+}
+
+.help-reset small {
+  opacity: .7;
+}
+
+/* ------------------------------------------------------------------------
+   Ouverture d’un coffre au centre de l’écran.
+   ------------------------------------------------------------------------ */
+.chest-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  place-items: center;
+  padding: 16px;
+  background: rgb(20 14 18 / 62%);
+  user-select: text;
+}
+
+.chest-reveal:target, .chest-reveal.open {
+  display: grid;
+}
+
+.reveal-card {
+  width: min(420px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 18px 20px 16px;
+  text-align: center;
+  animation: pop .35s ease-out;
+}
+
+.reveal-card h2 {
+  margin: .2rem 0 .2rem;
+  font: 700 1.4rem Georgia, serif;
+}
+
+.reveal-card > p {
+  margin: 0 0 .6rem;
+  font-weight: 400;
+}
+
+.reveal-chest {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 150px;
+}
+
+.reveal-chest img {
+  position: relative;
+  grid-area: 1 / 1;
+  width: 128px;
+  height: 128px;
+}
+
+.reveal-rays {
+  grid-area: 1 / 1;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgb(246 220 122 / 75%) 0 12deg, transparent 12deg 30deg);
+  mask: radial-gradient(circle, #000 30%, transparent 70%);
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity .3s, transform .4s ease-out;
+}
+
+.rarity-rare .reveal-rays {
+  background: repeating-conic-gradient(rgb(143 211 255 / 75%) 0 12deg, transparent 12deg 30deg);
+}
+
+.rarity-legendaire .reveal-rays {
+  background: repeating-conic-gradient(rgb(185 163 227 / 85%) 0 12deg, rgb(246 220 122 / 45%) 12deg 18deg, transparent 18deg 30deg);
+}
+
+.reveal-loot {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 .8rem;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.reveal-loot li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 2px solid var(--panel-dark);
+  border-radius: 8px;
+  background: #fff7e7;
+}
+
+.reveal-loot img {
+  width: 48px;
+  height: 48px;
+}
+
+.reveal-loot span {
+  display: grid;
+}
+
+.reveal-loot small {
+  opacity: .65;
+  font-size: .8rem;
+}
+
+.reveal-loot .coins img {
+  width: 28px;
+  height: 28px;
+}
+
+.reveal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.reveal-actions a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* État ouvert, par défaut sans JavaScript ; le script joue d’abord le coffre fermé qui tremble. */
+.reveal-closed {
+  display: none;
+}
+
+.chest-reveal:target .reveal-rays, .chest-reveal.opened .reveal-rays {
+  opacity: 1;
+  transform: scale(1);
+  animation: spin 9s linear infinite;
+}
+
+.js .chest-reveal.open:not(.opened) .reveal-closed {
+  display: block;
+  animation: shake .16s linear infinite;
+}
+
+.js .chest-reveal.open:not(.opened) .reveal-open,
+.js .chest-reveal.open:not(.opened) h2,
+.js .chest-reveal.open:not(.opened) .reveal-card > p:not(.reveal-actions),
+.js .chest-reveal.open:not(.opened) .reveal-loot,
+.js .chest-reveal.open:not(.opened) .reveal-actions {
+  visibility: hidden;
+}
+
+.chest-reveal.opened .reveal-open {
+  animation: pop .5s ease-out;
+}
+
+.chest-reveal.opened h2, .chest-reveal.opened .reveal-card > p:not(.reveal-actions) {
+  animation: type .3s ease-out .15s backwards;
+}
+
+.chest-reveal.opened .reveal-loot li {
+  animation: open .4s ease-out backwards;
+  animation-delay: calc(.35s + var(--i, 0) * .18s);
+}
+
+.chest-reveal.opened .reveal-actions {
+  animation: type .3s ease-out .5s backwards;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ------------------------------------------------------------------------
    Animations.
    ------------------------------------------------------------------------ */
 @keyframes open {
@@ -1390,10 +1610,6 @@ img.silhouette {
 .work-menu-title img {
   width: 32px;
   height: 32px;
-}
-
-.tool.bump img {
-  animation: pop .45s ease-out;
 }
 
 /* ------------------------------------------------------------------------
@@ -1835,4 +2051,614 @@ img.silhouette {
 .wheel-legend small {
   font-variant-numeric: tabular-nums;
   opacity: .75;
+}
+
+/* ------------------------------------------------------------------------
+   Casino : enseigne, tables de jeu et retour au menu.
+   ------------------------------------------------------------------------ */
+[data-window="casino"] {
+  width: min(560px, calc(100vw - 24px));
+}
+
+[data-window="casino"] .window-body, [data-window="blackjack"] .window-body {
+  background:
+    radial-gradient(circle at 50% 0, rgb(255 255 255 / 35%), transparent 60%),
+    var(--panel);
+}
+
+.casino-sign {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  margin: 0 auto .6rem;
+  padding: .45rem 1.4rem .5rem;
+  width: max-content;
+  max-width: 100%;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #4b3670;
+  box-shadow: 0 4px 0 #2b2128, inset 0 0 0 3px #7a5ca8;
+  color: #f6dc7a;
+  text-align: center;
+}
+
+/* Ampoules de l’enseigne, allumées en alternance. */
+.casino-sign::before, .casino-sign::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 6px;
+  background: radial-gradient(circle, #f6dc7a 0 2px, transparent 2.5px) 0 0 / 12px 12px;
+  mask: linear-gradient(#000 0 0) top / 100% 5px no-repeat, linear-gradient(#000 0 0) bottom / 100% 5px no-repeat;
+  animation: lights 1s steps(1) infinite;
+  pointer-events: none;
+}
+
+.casino-sign::after {
+  background-position: 6px 0;
+  animation-delay: .5s;
+}
+
+.casino-sign span {
+  font: 700 1.9rem/1 Georgia, serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px rgb(246 220 122 / 75%), 2px 2px 0 #8e3341;
+}
+
+.casino-sign small {
+  color: #e8dcff;
+  font-size: .75rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.casino-intro {
+  margin: 0 0 .8rem;
+  font-size: .9rem;
+  text-align: center;
+  opacity: .8;
+}
+
+.casino-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.casino-game {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  justify-items: center;
+  gap: 4px;
+  padding: 12px 12px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: repeating-linear-gradient(45deg, #2f7a52 0 6px, #2c7350 6px 12px);
+  box-shadow: inset 0 0 0 3px #6b4129, inset 0 0 0 5px #d9a336, 0 4px 0 var(--wood);
+  color: #fff4d8;
+  text-align: center;
+}
+
+.casino-roue {
+  background: repeating-linear-gradient(45deg, #8e3341 0 6px, #86303d 6px 12px);
+}
+
+.casino-art {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7e7 55%, #dcc79c);
+}
+
+.casino-art img {
+  width: 64px;
+  height: 64px;
+  transition: transform .2s;
+}
+
+.casino-game:hover .casino-art img {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.casino-roue:hover .casino-art img {
+  transform: rotate(180deg);
+  transition-duration: .6s;
+}
+
+.casino-game h3 {
+  margin: .2rem 0 0;
+  font: 700 1.2rem Georgia, serif;
+  text-shadow: 2px 2px 0 rgb(0 0 0 / 35%);
+}
+
+.casino-game p {
+  margin: 0;
+  font-size: .85rem;
+  line-height: 1.35;
+}
+
+.casino-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: rgb(0 0 0 / 30%);
+  font-weight: 700;
+}
+
+.casino-price img {
+  width: 18px;
+  height: 18px;
+}
+
+.casino-play {
+  margin-top: 4px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.casino-odds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 100%;
+}
+
+.casino-odds .stake {
+  text-align: center;
+}
+
+.casino-odds strong {
+  font-size: 1.2rem;
+}
+
+.casino-stakes {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+}
+
+.casino-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 2px 10px 2px 4px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #fff7e7;
+  box-shadow: 0 2px 0 var(--wood);
+  color: var(--ink);
+  font-size: .85rem;
+  text-decoration: none;
+}
+
+.casino-back::before {
+  content: "◂";
+}
+
+.casino-back img {
+  width: 22px;
+  height: 22px;
+}
+
+/* ------------------------------------------------------------------------
+   Blackjack : plaques de mise, tapis et cartes en pixel art.
+   ------------------------------------------------------------------------ */
+[data-window="blackjack"] {
+  width: min(700px, calc(100vw - 24px));
+}
+
+[data-region="window-blackjack"] {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 12px;
+}
+
+[data-region="window-blackjack"] > .casino-back,
+[data-region="window-blackjack"] > .blackjack-rules {
+  grid-column: 1 / -1;
+}
+
+.stake {
+  display: grid;
+  gap: 2px;
+  padding: 5px 10px 6px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  color: var(--ink);
+  text-align: left;
+}
+
+.stake.win {
+  background: #e3f2d3;
+  box-shadow: inset 4px 0 0 #5e9e4a;
+}
+
+.stake.loss {
+  background: #f8d7d2;
+  box-shadow: inset 4px 0 0 #c94f4f;
+}
+
+.stake small {
+  font-size: .7rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  opacity: .7;
+}
+
+.stake span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.2;
+}
+
+.stake img {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.blackjack-stakes {
+  display: grid;
+  gap: 8px;
+}
+
+.blackjack-reroll {
+  display: flex;
+  margin: 0;
+}
+
+.stakes-note {
+  grid-column: 1 / -1;
+  margin: 0 0 -2px;
+  font-size: .75rem;
+  letter-spacing: .06em;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: .7;
+}
+
+.game .blackjack-reroll button {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  padding: 2px 10px;
+  border-radius: 8px;
+  line-height: 1.15;
+}
+
+.blackjack-stakes.changed .stake {
+  animation: flip-in .45s ease-out backwards;
+}
+
+.blackjack-stakes.changed .stake.loss {
+  animation-delay: .1s;
+}
+
+.blackjack-table {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 50% 50% 16px 16px / 70px 70px 16px 16px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgb(255 255 255 / 12%), transparent 70%),
+    repeating-linear-gradient(45deg, #2f7a52 0 4px, #2c7350 4px 8px);
+  box-shadow: inset 0 0 0 5px #6b4129, inset 0 0 0 7px #d9a336, inset 0 0 24px 10px rgb(0 0 0 / 25%), 0 4px 0 var(--wood);
+  color: #fff4d8;
+}
+
+.blackjack-hand {
+  display: grid;
+  justify-items: center;
+}
+
+.blackjack-hand h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 2px;
+  font: 700 .85rem/1.2 "Trebuchet MS", system-ui, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0 rgb(0 0 0 / 45%);
+}
+
+.hand-score {
+  min-width: 2.2em;
+  padding: 1px 7px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #fff7e7;
+  color: var(--ink);
+  font-size: .9rem;
+  letter-spacing: 0;
+  text-align: center;
+  text-shadow: none;
+}
+
+.hand-score.blackjack {
+  background: var(--gold);
+}
+
+.hand-score.bust {
+  background: #c94f4f;
+  color: #fff;
+}
+
+.window-body .playing-cards {
+  display: flex;
+  justify-content: center;
+  min-height: 76px;
+  margin: 2px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.playing-card {
+  position: relative;
+  width: 54px;
+  height: 76px;
+  filter: drop-shadow(2px 3px 0 rgb(0 0 0 / 35%));
+}
+
+.playing-card + .playing-card {
+  margin-left: -22px;
+}
+
+.playing-card img {
+  width: 54px;
+  height: 76px;
+}
+
+.playing-cards:hover .playing-card + .playing-card {
+  margin-left: -14px;
+}
+
+.playing-card, .playing-cards:hover .playing-card + .playing-card {
+  transition: margin .15s;
+}
+
+/* Distribution animée : le script marque les nouvelles cartes et la carte retournée du croupier. */
+.playing-card.dealt {
+  animation: deal .35s ease-out backwards;
+  animation-delay: var(--delay, 0s);
+}
+
+.playing-card.flipped {
+  animation: flip-in .35s ease-out backwards;
+  animation-delay: var(--delay, 0s);
+}
+
+.table-rule {
+  margin: 2px auto;
+  padding: 1px 14px;
+  border-top: 2px solid rgb(246 220 122 / 45%);
+  border-bottom: 2px solid rgb(246 220 122 / 45%);
+  color: #f6dc7a;
+  font: italic 700 .75rem Georgia, serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .85;
+}
+
+.table-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 18px 0 6px;
+  text-align: center;
+}
+
+.table-empty p {
+  margin: 0;
+  font-size: .9rem;
+}
+
+.deck {
+  position: relative;
+  width: 60px;
+  height: 92px;
+}
+
+.deck img {
+  position: absolute;
+  left: 0;
+  width: 60px;
+  height: 84px;
+  filter: drop-shadow(1px 2px 0 rgb(0 0 0 / 35%));
+}
+
+.deck img:nth-child(1) { top: 8px; }
+.deck img:nth-child(2) { top: 4px; }
+.deck img:nth-child(3) { top: 0; animation: idle 2.4s ease-in-out infinite; }
+
+/* Bandeau du résultat posé sur le tapis, entre les deux mains. */
+.blackjack-result {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  height: fit-content;
+  margin: auto;
+  padding: 8px 18px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: 0 4px 0 var(--wood);
+  color: var(--ink);
+  text-align: center;
+  animation: pop .4s ease-out backwards;
+  animation-delay: var(--result-delay, 0s);
+}
+
+.blackjack-result strong {
+  font: 700 1.4rem Georgia, serif;
+}
+
+.blackjack-result.win strong {
+  color: #3f7a32;
+}
+
+.blackjack-result.loss strong {
+  color: #8e3341;
+}
+
+.blackjack-result > span:not(.result-effect) {
+  font-size: .85rem;
+  opacity: .75;
+}
+
+.result-effect {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: #e3f2d3;
+}
+
+.result-effect.loss {
+  background: #f8d7d2;
+}
+
+.result-effect.none {
+  background: #ece7e4;
+}
+
+.result-effect img {
+  width: 22px;
+  height: 22px;
+}
+
+.blackjack-result .primary {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.blackjack-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px 0 0;
+}
+
+.game .blackjack-actions button, .game .blackjack-reroll button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: .35em 1em .35em .45em;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #fff7e7;
+  box-shadow: 0 3px 0 var(--wood);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.game .blackjack-actions .primary {
+  background: var(--gold);
+}
+
+.game .blackjack-reroll button span {
+  font-size: .8rem;
+}
+
+.blackjack-reroll img {
+  width: 18px;
+  height: 18px;
+}
+
+/* Marque de jeton sur les boutons de la table. */
+.chip-mark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px dashed #fff7e7;
+  border-radius: 50%;
+  background: #c94f4f;
+  box-shadow: 0 0 0 2px var(--ink);
+  color: #fff7e7;
+  font-style: normal;
+  font-size: .85rem;
+  line-height: 1;
+}
+
+.secondary .chip-mark {
+  background: #3e7cb1;
+}
+
+.blackjack-rules {
+  margin-top: 10px;
+  font-size: .85rem;
+}
+
+.blackjack-rules p {
+  margin: .4rem 0 0;
+}
+
+@keyframes deal {
+  from { opacity: 0; transform: translate(60px, -90px) rotate(18deg) scale(.8); }
+  70% { opacity: 1; }
+}
+
+@keyframes flip-in {
+  from { transform: perspective(300px) rotateY(90deg); }
+}
+
+@keyframes lights {
+  50% { opacity: .25; }
+}
+
+/* Une fois la main jouée, le tapis s’assombrit sous le bandeau. */
+.blackjack-table:has(.blackjack-result) .blackjack-hand, .blackjack-table:has(.blackjack-result) .table-rule {
+  opacity: .55;
+  transition: opacity .3s var(--result-delay, 0s);
+}
+
+@media (max-width: 520px) {
+  [data-region="window-blackjack"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .blackjack-stakes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .blackjack-reroll {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+
+  .game .blackjack-reroll button {
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .playing-card, .playing-card img {
+    width: 48px;
+    height: 67px;
+  }
+
+  .window-body .playing-cards {
+    min-height: 67px;
+  }
+
+  .playing-card + .playing-card {
+    margin-left: -20px;
+  }
 }

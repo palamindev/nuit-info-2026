@@ -22,7 +22,7 @@ Une œuvre peut occuper une ou plusieurs cases d’une salle. Après chaque plac
 
 ## Revenus et collections
 
-Les œuvres et le casino sont les deux sources de monnaie. Les revenus des œuvres sont ajoutés directement au solde. Les valeurs de départ utilisent un versement toutes les cinq secondes. L’intervalle peut passer à une seconde après mesure. Les [paramètres d’équilibrage](../config/equilibrage.json) fixent les seuils, les modificateurs et leurs règles de cumul.
+Les œuvres génèrent des revenus. Le casino et la détection d’anomalies peuvent aussi rapporter de la monnaie. Les revenus des œuvres sont ajoutés directement au solde. Les valeurs de départ utilisent un versement toutes les cinq secondes. L’intervalle peut passer à une seconde après mesure. Les [paramètres d’équilibrage](../config/equilibrage.json) fixent les seuils, les modificateurs et leurs règles de cumul.
 
 | Règle | Effet attendu |
 |---|---|
@@ -36,29 +36,29 @@ Les valeurs initiales et la façon de calculer les gains sont détaillées dans 
 
 ## Coffres et roue de la fortune
 
-Les coffres sont au cœur de la progression. La machine fournit des inventions et des créations en échange de monnaie du jeu, et le joueur débloque les œuvres en ouvrant les coffres. Les coffres peuvent avoir différentes raretés. Le parcours d’obtention, notamment celui du premier coffre, et le contenu de chaque rareté restent à préciser en [H6](../TASKS.md#h6-mécanique-casino).
+Les coffres débloquent des œuvres. Le premier coffre est un coffre commun attribué automatiquement au joueur. Les suivants s’achètent dans la boutique du musée, par défaut 40, 120 ou 300 pièces selon la rareté. Les coffres communs, rares et légendaires tirent par défaut une, deux ou trois œuvres du catalogue, respectivement. Chaque tirage qui donne une œuvre déjà possédée rapporte cinq pièces à la place, y compris si l’œuvre vient d’être obtenue dans le même coffre. [Décisions H6](../TASKS.md#h6-mécanique-casino)
 
-Le joueur paie en monnaie du jeu pour lancer la roue de la fortune. À chaque tour, la roue tire un événement au hasard. Les événements du brainstorming ci-dessous peuvent toucher le solde, les revenus, les collections ou le coût d’agrandissement. [H6](../TASKS.md#h6-mécanique-casino) fixe le prix du tour, les événements de la première version et leurs probabilités.
+Le joueur paie en monnaie du jeu pour lancer la roue de la fortune. Par défaut, un tour coûte 25 pièces et les poids de tirage totalisent 100. Le [JSON du casino](../config/casino.json) permet de modifier le prix, les poids, les effets paramétrables, le contenu des coffres et la compensation des doublons.
 
-| Événement proposé | Conséquence envisagée |
+| Événement | Conséquence |
 |---|---|
 | Perte d’une œuvre | Retirer une œuvre de la collection du joueur. |
-| Variation du prix d’une zone | Augmenter ou réduire le prix d’une zone de cases encore verrouillées qui touche des cases déjà débloquées par le joueur. |
-| Œuvre d’un ensemble | Donner accès à une œuvre d’un ensemble disponible. S’il n’y en a pas, tirer une œuvre au hasard. |
+| Hausse ou baisse du prix d’une zone | Modifier le prix d’une zone de cases verrouillées adjacente aux cases débloquées. Les facteurs initiaux sont respectivement ×1,25 et ×0,75. |
+| Œuvre d’un ensemble | Débloquer une œuvre d’un set disponible. À défaut, tirer au hasard parmi les œuvres encore à débloquer. |
 | Tour gratuit | Offrir un tour de roue sans dépenser de monnaie du jeu. |
-| Coffre gratuit | Accorder un coffre dont la rareté est tirée avec des probabilités propres à chaque rareté. |
-| Solde ×2 | Doubler immédiatement le solde, avec une occurrence très rare. |
-| Revenus ×2 | Doubler temporairement les gains pendant trois minutes. |
-| Revenus ×0,5 | Diviser temporairement les gains par deux pendant trois minutes. |
+| Coffre gratuit | Tirer la rareté du coffre avec les poids initiaux 75 pour le commun, 20 pour le rare et 5 pour le légendaire. |
+| Solde ×2 | Doubler immédiatement le solde. Cette issue est très rare. |
+| Revenus ×2 | Doubler les revenus pendant trois minutes. |
+| Revenus ×0,5 | Diviser les revenus par deux pendant trois minutes. |
 | Œuvre au choix | Laisser le joueur choisir une œuvre d’une période donnée. |
-| Solde ×0,5 | Diviser immédiatement le solde par deux, avec une occurrence assez fréquente. |
-| Solde remis à zéro | Ramener le solde à zéro, avec une occurrence peu fréquente. |
+| Solde ×0,5 | Diviser immédiatement le solde par deux. Cette issue est assez fréquente. |
+| Solde remis à zéro | Ramener le solde à zéro. Cette issue est peu fréquente. |
 
-Les indications de fréquence orientent l’équilibrage. L’équipe doit encore préciser comment les événements qui donnent accès à une œuvre passent par les coffres, comment le joueur obtient son premier coffre et ce qu’il peut faire après une perte ou une remise à zéro. L’adaptation par IA du [défi All in](defis/defi-all_in.md) fait l’objet de [H7](../TASKS.md#h7-adaptation-all-in).
+Le bouton Casino ouvre la roue et le blackjack. La main de blackjack est gratuite. Deux cartes sont distribuées au joueur et au croupier, dont une carte cachée du côté du croupier. Le joueur peut tirer ou rester. Le croupier joue selon la valeur de sa main et reste dès 17. Le joueur voit les deux événements de mise avant la distribution. Chaque main terminée tire une nouvelle mise, différente de la précédente. Entre deux mains, le joueur peut aussi payer 400 pièces par défaut pour changer les deux événements. Une égalité laisse la mise sans effet. Une main commencée reprend quand le joueur rouvre la fenêtre. [Décisions H6 et H7](../TASKS.md#h6-mécanique-casino)
 
 ## Inspection de Pingu
 
-Un événement annonce l’arrivée de Pingu, le contrôleur du musée. Quelques bulles de dialogue introduisent l’inspection. Pingu commente ensuite chaque critère, montre la note correspondante et termine par le score total. Le résultat peut être fractionnaire, par exemple 3,57 étoiles. La note augmente les revenus du musée.
+Un événement annonce l’arrivée de Pingu, le contrôleur du musée. Quelques bulles de dialogue introduisent l’inspection. Pingu commente ensuite chaque critère, montre la note correspondante et termine par le score total. Le résultat peut être fractionnaire, par exemple 3,57 étoiles. La note est recalculée en direct et augmente aussitôt les revenus du musée. Les visites de Pingu, espacées de trois à sept minutes, l’annoncent au joueur.
 
 L’inspection repose sur cinq critères.
 
@@ -70,6 +70,6 @@ L’inspection repose sur cinq critères.
 
 ## Mini-jeu de Pingu et enquête
 
-Pingu, la mascotte de KPS, pourrait aussi lancer le mini-jeu. Ce mini-jeu doit se dérouler sur la page principale et faire jouer le pingouin avec des éléments HTML de cette page. Ses règles seront décidées dans [H4](../TASKS.md#h4-jeu-pingu). [Consignes du défi Pingu](defis/defi-pingouin.md)
+Pingu, la mascotte de KPS, annonce au joueur sa nouvelle note après l’inspection. Le mini-jeu est reporté. Quand il sera développé, cliquer sur Pingu pendant son dialogue lancera la partie sur la page principale. [Décisions H4](../TASKS.md#h4-jeu-pingu) · [Consignes du défi Pingu](defis/defi-pingouin.md)
 
-Les anomalies, leurs indices et leur résolution seront définis dans [H5](../TASKS.md#h5-enquête). [Consignes du défi Bug dans la matrice](defis/defi-bug_matrice.md)
+Deux inventions exposées peuvent changer brièvement, la recherche en stock peut répéter la même image, la note affichée peut dépasser le maximum et du texte du jeu peut s’afficher à l’envers. Cliquer sur une anomalie rapporte de la monnaie du jeu. [Décisions H5](../TASKS.md#h5-enquête) · [Consignes du défi Bug dans la matrice](defis/defi-bug_matrice.md)

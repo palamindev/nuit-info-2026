@@ -35,6 +35,8 @@ export function openStore(path) {
       ON CONFLICT(museum_id) DO UPDATE SET progress = excluded.progress`);
     const setBalance = db.prepare('UPDATE museums SET balance = ? WHERE id = ?');
     const addTile = db.prepare('INSERT INTO purchased_tiles VALUES (?, ?, ?)');
+    const removeRows = ['museum_progress', 'purchased_tiles'].map(table =>
+      db.prepare(`DELETE FROM ${table} WHERE museum_id = ?`)).concat(db.prepare('DELETE FROM museums WHERE id = ?'));
 
     function read(id, startingBalance) {
       const museum = id && readMuseum.get(id);
@@ -64,6 +66,16 @@ export function openStore(path) {
           for (const { x, y } of purchasedTiles.slice(tileCount)) addTile.run(id, x, y);
           db.exec('COMMIT');
           return state;
+        } catch (error) {
+          db.exec('ROLLBACK');
+          throw error;
+        }
+      },
+      remove(id) {
+        db.exec('BEGIN IMMEDIATE');
+        try {
+          for (const statement of removeRows) statement.run(id);
+          db.exec('COMMIT');
         } catch (error) {
           db.exec('ROLLBACK');
           throw error;

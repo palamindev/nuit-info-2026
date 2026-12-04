@@ -1,6 +1,6 @@
 {
   "startingBalance": 20,
   "tilePrice": 10,
-  "initialChest": true,
+  "initialWork": true,
   "inspectionDelay": { "minSeconds": 180, "maxSeconds": 420 }
 }

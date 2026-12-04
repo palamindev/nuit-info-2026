@@ -19,17 +19,17 @@ export function loadEnquiry(config = read('enquete')) {
 }
 
 export function loadProgression(config = read('progression')) {
-  const { startingBalance, tilePrice, initialChest, inspectionDelay } = config ?? {};
+  const { startingBalance, tilePrice, initialWork, inspectionDelay } = config ?? {};
   if ((startingBalance !== null && !integer(startingBalance, 0)) ||
       (tilePrice !== null && !integer(tilePrice, 0)) ||
-      typeof initialChest !== 'boolean' ||
+      typeof initialWork !== 'boolean' ||
       (inspectionDelay !== null && (!integer(inspectionDelay?.minSeconds) ||
         !integer(inspectionDelay.maxSeconds, inspectionDelay.minSeconds) ||
         inspectionDelay.maxSeconds > Math.floor(Number.MAX_SAFE_INTEGER / 1000))) ||
-      (startingBalance === null && (initialChest || tilePrice !== null))) {
+      (startingBalance === null && (initialWork || tilePrice !== null))) {
     throw new Error('Configuration de progression invalide.');
   }
-  return { startingBalance, tilePrice, initialChest, inspectionDelay };
+  return { startingBalance, tilePrice, initialWork, inspectionDelay };
 }
 
 export function loadBalance(config = read('equilibrage')) {
@@ -75,12 +75,12 @@ function exactKeys(object, keys) {
 }
 
 export function loadCasino(config = read('casino')) {
-  const { chests, wheel } = config ?? {};
+  const { chests, wheel, blackjack } = config ?? {};
   if (!exactKeys(chests?.rarities, rarities) || !weights(Object.values(chests.rarities)) ||
       !Object.values(chests.rarities).every(r => integer(r.workDraws)) ||
       !exactKeys(chests.shop, rarities) || !Object.values(chests.shop).every(price => integer(price, 0)) ||
       chests.duplicates?.policy !== 'convertToCoins' || !integer(chests.duplicates.coinsPerDuplicate, 0) ||
-      !integer(wheel?.spinPrice) || !exactKeys(wheel.events, Object.keys(events)) ||
+      !integer(blackjack?.rerollPrice) || !integer(wheel?.spinPrice) || !exactKeys(wheel.events, Object.keys(events)) ||
       !weights(Object.values(wheel.events)) ||
       !Object.entries(events).every(([key, check]) => check(wheel.events[key]))) {
     throw new Error('Configuration du casino invalide.');

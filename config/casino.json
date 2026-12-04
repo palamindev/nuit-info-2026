@@ -8,6 +8,7 @@
     "duplicates": { "policy": "convertToCoins", "coinsPerDuplicate": 5 },
     "shop": { "commun": 40, "rare": 120, "legendaire": 300 }
   },
+  "blackjack": { "rerollPrice": 400 },
   "wheel": {
     "spinPrice": 25,
     "events": {
